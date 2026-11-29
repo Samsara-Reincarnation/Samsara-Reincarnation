@@ -633,82 +633,9 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
 				doommode = middle(0, GetUserCVar(pln, "samsara_cl_doommode"), 3);
 
-				if(doommode == 2)
-				{
-					if(CheckInventory("SamsaraDoomguyStrInStronghold") || CheckInventory("Super Shotgun") || CheckInventory("ComplexDoom_AssaultShotgun")) // loadout still checked because we haven't hit that point yet
-					{
-						if (CheckInventory("DGStrHasAutoShotgun")) { GiveInventory("Automatic Shotgun", 1); }
-					}
-					else
-					{
-						if(CheckWeapon("Automatic Shotgun"))
-						{
-							SetWeapon("Super Shotgun");
-						}
-						TakeInventory("Automatic Shotgun", 1);
-					}
-
-					if(CheckInventory("SamsaraDoomguyStrInStronghold") || CheckInventory(" Chaingun ") || CheckInventory(" Machine Gun ")) // loadout still checked because we haven't hit that point yet
-					{
-						if (CheckInventory("DGStrHasFlamethrower")) { GiveInventory(" Flamer ", 1); }
-					}
-					else
-					{
-						if(CheckWeapon(" Flamer "))
-						{
-							SetWeapon(" Chaingun ");
-						}
-						TakeInventory(" Flamer ", 1);
-					}
-
-					if(CheckInventory("SamsaraDoomguyStrInStronghold") || CheckInventory("Rocket Launcher"))
-					{
-						if (CheckInventory("DGStrHasLandMines")) { GiveInventory("Land Mine Layer", 1); }
-					}
-					else
-					{
-						if(CheckWeapon("Land Mine Layer"))
-						{
-							SetWeapon("Rocket Launcher");
-						}
-						TakeInventory("Land Mine Layer", 1);
-					}
-
-					if(CheckInventory("SamsaraDoomguyStrInStronghold") || CheckInventory("Plasma Rifle") || CheckInventory(" Incinerator ")) // loadout still checked because we haven't hit that point yet
-					{
-						if (CheckInventory("DGStrHasStunnerRifle")) { GiveInventory("Stunner Rifle", 1); }
-					}
-					else
-					{
-						if(CheckWeapon("Stunner Rifle"))
-						{
-							SetWeapon("Plasma Rifle");
-						}
-						TakeInventory("Stunner Rifle", 1);
-					}
-
-					if(CheckInventory("SamsaraDoomguyStrInStronghold") || CheckInventory("B.F.G. 9000") || CheckInventory("B.F.G. 2704") || CheckInventory("Calamity Blade")) // loadout still checked because we haven't hit that point yet
-					{
-						if (CheckInventory("DGStrHasPyroCannon")) { GiveInventory("Pyro Cannon", 1); }
-					}
-					else
-					{
-						if(CheckWeapon("Pyro Cannon"))
-						{
-							SetWeapon("B.F.G. 9000");
-						}
-						TakeInventory("Pyro Cannon", 1);
-					}
-					SetInventory("SamsaraAlternateSoundToken", GetUserCVar(pln, "samsara_cl_strongholddoomsounds"));
-				}
-				else if (doommode == 1 || doommode == 3)
-				{
-					SetInventory("SamsaraAlternateSoundToken", 0);
-				}
-				else
-				{
-					SetInventory("SamsaraAlternateSoundToken", GetUserCVar(pln, "samsara_cl_originaldoomsounds"));
-				}
+                if (doommode == 2) { SetInventory("SamsaraAlternateSoundToken", GetUserCVar(pln, "samsara_cl_strongholddoomsounds")); }
+                else if (doommode == 1 || doommode == 3) { SetInventory("SamsaraAlternateSoundToken", 0); }
+                else { SetInventory("SamsaraAlternateSoundToken", GetUserCVar(pln, "samsara_cl_originaldoomsounds")); }
 
 				if(doommode != previousvalue || CheckInventory("Samsara_ModeWeaponChange"))
 				{
@@ -730,60 +657,56 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
 						if(doommode == 1)
 						{
-							if(CheckInventory("Doom64_IHaveUnmaker") && !CheckInventory(" Unmaker "))
-								GiveInventory(" Unmaker ", 1);
+                            SetInventory("Super Shotgun", CheckInventory("DGHasSuperShotgun"));
+                            SetInventory(" Chaingun ", CheckInventory("DGHasChaingun"));
+                            SetInventory("Rocket Launcher", CheckInventory("DGHasRocketLauncher"));
+                            SetInventory("Plasma Rifle", CheckInventory("DGHasPlasmaRifle"));
+                            SetInventory("B.F.G. 9000", CheckInventory("Doom64_IHaveBFG9000"));
+                            SetInventory(" Unmaker ", CheckInventory("Doom64_IHaveUnmaker"));
 
-							if(CheckInventory("DGStrHasAutoShotgun"))
-							{
-								if(CheckWeapon("Automatic Shotgun"))
-									SetWeapon("Super Shotgun");
-							}
-							if(CheckInventory("DGStrHasFlamethrower"))
-							{
-								if(CheckWeapon(" Flamer "))
-									SetWeapon(" Chaingun ");
-							}
-							if(CheckInventory("DGStrHasLandMines"))
-							{
-								if(CheckWeapon("Land Mine Layer"))
-									SetWeapon("Rocket Launcher");
-							}
-							if(CheckInventory("DGStrHasStunnerRifle"))
-							{
-								if(CheckWeapon("Stunner Rifle"))
-									SetWeapon("Plasma Rifle");
-							}
-							if(CheckInventory("DGStrHasPyroCannon"))
-							{
-								if(CheckWeapon("Pyro Cannon"))
-									SetWeapon(" Unmaker ");
-							}
-							if(CheckInventory("DGStrHasHomingRocketLauncher"))
-							{
-								if(CheckWeapon("Homing Rocket Launcher"))
-									SetWeapon(" Fist ");
-							}
-							if(CheckInventory("DGStrHasPlasmaRepeater"))
-							{
-								if(CheckWeapon("Plasma Repeater"))
-									SetWeapon(" Fist ");
-							}
+                            if (CheckWeapon("Automatic Shotgun")) { SetWeapon("Super Shotgun"); }
+                            else if (CheckWeapon(" Flamer ")) { SetWeapon(" Chaingun "); }
+                            else if (CheckWeapon("Land Mine Layer")) { SetWeapon("Rocket Launcher"); }
+                            else if (CheckWeapon("Stunner Rifle")) { SetWeapon("Plasma Rifle"); }
+                            else if (CheckWeapon("Pyro Cannon"))
+                            {
+                                if (CheckInventory(" Unmaker ")) { SetWeapon(" Unmaker "); }
+                                else { SetWeapon("B.F.G. 9000"); }
+                            }
+                            else if (CheckWeapon("Homing Rocket Launcher") || CheckWeapon("Plasma Repeater")) { SetWeapon(" Fist "); }
 
-							TakeInventory("Automatic Shotgun", 1);
-							TakeInventory(" Flamer ", 1);
-							TakeInventory("Land Mine Layer", 1);
-							TakeInventory("Stunner Rifle", 1);
-							TakeInventory("Pyro Cannon", 1);
-							TakeInventory("Homing Rocket Launcher", 1);
-							TakeInventory("Plasma Repeater", 1);
-							SetInventory("SamsaraDoomguyStrWeaponPowerItem", 0);
-							TakeInventory("ComplexDoom_HandGrenade", 1);
+                            SetInventory("Automatic Shotgun", 0);
+                            SetInventory(" Flamer ", 0);
+                            SetInventory("Land Mine Layer", 0);
+                            SetInventory("Stunner Rifle", 0);
+                            SetInventory("Pyro Cannon", 0);
+                            SetInventory("Homing Rocket Launcher", 0);
+                            SetInventory("Plasma Repeater", 0);
+                            SetInventory("SamsaraDoomguyStrWeaponPowerItem", 0);
+                            SetInventory("ComplexDoom_HandGrenade", 0);
+
+                            SetInventory("GotWeapon3", CheckInventory("DGHasSuperShotgun"));
+                            SetInventory("GotWeapon4", CheckInventory("DGHasChaingun"));
+                            SetInventory("GotWeapon5", CheckInventory("DGHasRocketLauncher"));
+                            SetInventory("GotWeapon6", CheckInventory("DGHasPlasmaRifle"));
+                            SetInventory("GotWeapon7", CheckInventory("Doom64_IHaveBFG9000"));
 
 							GiveInventory("Doom64GuyScalar",1);
 							SetActorProperty(0,APROP_SoundClass,"Doom64Guy");
 						}
 						else if(doommode == 2)
 						{
+                            SetInventory("Super Shotgun", CheckInventory("DGStrHasSuperShotgun"));
+                            SetInventory("Automatic Shotgun", CheckInventory("DGStrHasAutoShotgun"));
+                            SetInventory(" Chaingun ", CheckInventory("DGStrHasChaingun"));
+                            SetInventory(" Flamer ", CheckInventory("DGStrHasFlamethrower"));
+                            SetInventory("Rocket Launcher", CheckInventory("DGStrHasRocketLauncher"));
+                            SetInventory("Land Mine Layer", CheckInventory("DGStrHasLandMines"));
+                            SetInventory("Plasma Rifle", CheckInventory("DGStrHasPlasmaRifle"));
+                            SetInventory("Stunner Rifle", CheckInventory("DGStrHasStunnerRifle"));
+                            SetInventory("B.F.G. 9000", CheckInventory("DGStrHasBFG9000"));
+                            SetInventory("Pyro Cannon", CheckInventory("DGStrHasPyroCannon"));
+
                             if (CheckInventory("DGStrHasHomingRocketLauncher") && !CheckInventory("Homing Rocket Launcher"))
                             {
                                 storedammopriname = "RocketAmmo", storedammopri = CheckInventory(storedammopriname);
@@ -800,19 +723,54 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                             if (CheckInventory("DGStrHasWPK")) { SetInventory("SamsaraDoomguyStrWeaponPowerItem", CheckInventory("DGStrHasWPK")); }
 
-							if(CheckInventory("Doom64_IHaveUnmaker"))
-							{
-								if(CheckWeapon(" Unmaker ")) { SetWeapon("Pyro Cannon"); }
-							}
+                            if (!CheckInventory("DGStrHasSuperShotgun") && CheckWeapon("Super Shotgun")) { SetWeapon("Automatic Shotgun"); }
+                            else if (!CheckInventory("DGStrHasAutoShotgun") && CheckWeapon("Automatic Shotgun")) { SetWeapon("Super Shotgun"); }
+                            else if (!CheckInventory("DGStrHasChaingun") && CheckWeapon(" Chaingun ")) { SetWeapon(" Flamer "); }
+                            else if (!CheckInventory("DGStrHasFlamethrower") && CheckWeapon(" Flamer ")) { SetWeapon(" Chaingun "); }
+                            else if (!CheckInventory("DGStrHasRocketLauncher") && CheckWeapon("Rocket Launcher")) { SetWeapon("Land Mine Layer"); }
+                            else if (!CheckInventory("DGStrHasLandMines") && CheckWeapon("Land Mine Layer")) { SetWeapon("Rocket Launcher"); }
+                            else if (!CheckInventory("DGStrHasPlasmaRifle") && CheckWeapon("Plasma Rifle")) { SetWeapon("Stunner Rifle"); }
+                            else if (!CheckInventory("DGStrHasStunnerRifle") && CheckWeapon("Stunner Rifle")) { SetWeapon("Plasma Rifle"); }
+                            else if (!CheckInventory("DGStrHasBFG9000") && CheckWeapon("B.F.G. 9000")) { SetWeapon("Pyro Cannon"); }
+                            else if (!CheckInventory("DGStrHasPyroCannon") && CheckWeapon("Pyro Cannon")) { SetWeapon("B.F.G. 9000"); }
+                            else if (CheckWeapon(" Unmaker "))
+                            {
+                                if (CheckInventory("Pyro Cannon")) { SetWeapon("Pyro Cannon"); }
+                                else { SetWeapon("B.F.G. 9000"); }
+                            }
+                            else if ((!CheckInventory("DGStrHasHomingRocketLauncher") && CheckWeapon("Homing Rocket Launcher")) || (!CheckInventory("DGStrHasPlasmaRepeater") && CheckWeapon("Plasma Repeater"))) { SetWeapon(" Fist "); }
 
-							TakeInventory(" Unmaker ", 0x7FFFFFFF);
-							TakeInventory("ComplexDoom_HandGrenade", 1);
+							SetInventory(" Unmaker ", 0);
+							SetInventory("ComplexDoom_HandGrenade", 0);
+
+                            SetInventory("GotWeapon3", CheckInventory("DGStrHasSuperShotgun"));
+                            SetInventory("GotWeapon4", CheckInventory("DGStrHasChaingun"));
+                            SetInventory("GotWeapon5", CheckInventory("DGStrHasRocketLauncher"));
+                            SetInventory("GotWeapon6", CheckInventory("DGStrHasPlasmaRifle"));
+                            SetInventory("GotWeapon7", CheckInventory("DGStrHasBFG9000"));
 
 							GiveInventory("DoomGuyScalar",1);
 							SetActorProperty(0,APROP_SoundClass,"Doomguy");
 						}
 						else if(doommode == 3)
 						{
+                            SetInventory("Super Shotgun", CheckInventory("DGHasSuperShotgun"));
+                            SetInventory(" Chaingun ", CheckInventory("DGHasChaingun"));
+                            SetInventory("Rocket Launcher", CheckInventory("DGHasRocketLauncher"));
+                            SetInventory("Plasma Rifle", CheckInventory("DGHasPlasmaRifle"));
+                            SetInventory("B.F.G. 9000", CheckInventory("DGHasBFG9000"));
+
+                            if (CheckWeapon("Automatic Shotgun"))
+                            {
+                                SetWeapon("Super Shotgun");
+                                GiveInventory("SamsaraAltClassWeaponSwitchHackSlot3", 1);
+                            }
+                            else if (CheckWeapon(" Flamer ")) { SetWeapon(" Chaingun "); }
+                            else if (CheckWeapon("Land Mine Layer")) { SetWeapon("Rocket Launcher"); }
+                            else if (CheckWeapon("Stunner Rifle")) { SetWeapon("Plasma Rifle"); }
+                            else if (CheckWeapon(" Unmaker ") || CheckWeapon("Pyro Cannon"))  { SetWeapon("B.F.G. 9000"); }
+                            else if (CheckWeapon("Homing Rocket Launcher") || CheckWeapon("Plasma Repeater")) { SetWeapon(" Fist "); }
+
                             if (CheckInventory("SamsaraDoomguyComHasHandGrenade") && !CheckInventory("ComplexDoom_HandGrenade"))
                             {
                                 storedammopriname = "ComplexDoom_HandGrenadeAmmo", storedammopri = CheckInventory(storedammopriname);
@@ -820,128 +778,66 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                                 SetInventory(storedammopriname, storedammopri);
                             }
 
-							if(CheckInventory("Doom64_IHaveUnmaker"))
-							{
-								if(CheckWeapon(" Unmaker "))
-									SetWeapon("B.F.G. 9000");
-							}
-							if(CheckInventory("DGStrHasAutoShotgun"))
-							{
-								if(CheckWeapon("Automatic Shotgun"))
-								{
-									if (CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetWeapon("Super Shotgun"); }
-									else { GiveInventory("SamsaraAltClassWeaponSwitchHackSlot3", 1); }
-								}
-							}
-							if(CheckInventory("DGStrHasFlamethrower"))
-							{
-								if(CheckWeapon(" Flamer "))
-									SetWeapon(" Chaingun ");
-							}
-							if(CheckInventory("DGStrHasLandMines"))
-							{
-								if(CheckWeapon("Land Mine Layer"))
-									SetWeapon("Rocket Launcher");
-							}
-							if(CheckInventory("DGStrHasStunnerRifle"))
-							{
-								if(CheckWeapon("Stunner Rifle"))
-									SetWeapon("Plasma Rifle");
-							}
-							if(CheckInventory("DGStrHasPyroCannon"))
-							{
-								if(CheckWeapon("Pyro Cannon"))
-									SetWeapon("B.F.G. 9000");
-							}
-							if(CheckInventory("DGStrHasHomingRocketLauncher"))
-							{
-								if(CheckWeapon("Homing Rocket Launcher"))
-									SetWeapon(" Fist ");
-							}
-							if(CheckInventory("DGStrHasPlasmaRepeater"))
-							{
-								if(CheckWeapon("Plasma Repeater"))
-									SetWeapon(" Fist ");
-							}
+                            SetInventory("Automatic Shotgun", 0);
+                            SetInventory(" Flamer ", 0);
+                            SetInventory("Land Mine Layer", 0);
+                            SetInventory("Stunner Rifle", 0);
+                            SetInventory(" Unmaker ", 0);
+                            SetInventory("Pyro Cannon", 0);
+                            SetInventory("Homing Rocket Launcher", 0);
+                            SetInventory("Plasma Repeater", 0);
+                            SetInventory("SamsaraDoomguyStrWeaponPowerItem", 0);
 
-							TakeInventory("Automatic Shotgun", 1);
-							TakeInventory(" Flamer ", 1);
-							TakeInventory("Land Mine Layer", 1);
-							TakeInventory("Stunner Rifle", 1);
-							TakeInventory(" Unmaker ", 0x7FFFFFFF);
-							TakeInventory("Pyro Cannon", 1);
-							TakeInventory("Homing Rocket Launcher", 1);
-							TakeInventory("Plasma Repeater", 1);
-							SetInventory("SamsaraDoomguyStrWeaponPowerItem", 0);
+                            SetInventory("GotWeapon3", CheckInventory("DGHasSuperShotgun"));
+                            SetInventory("GotWeapon4", CheckInventory("DGHasChaingun"));
+                            SetInventory("GotWeapon5", CheckInventory("DGHasRocketLauncher"));
+                            SetInventory("GotWeapon6", CheckInventory("DGHasPlasmaRifle"));
+                            SetInventory("GotWeapon7", CheckInventory("DGHasBFG9000"));
 
 							GiveInventory("DoomGuyScalar",1);
 							SetActorProperty(0,APROP_SoundClass,"DoomguyCom");
 						}
 						else
 						{
-							if(CheckInventory("Doom64_IHaveUnmaker"))
-							{
-								if(CheckWeapon(" Unmaker "))
-								{
-									if (CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetWeapon("B.F.G. 9000"); }
-									else { GiveInventory("SamsaraAltClassWeaponSwitchHackSlot7", 1); }
-								}
-							}
-							if(CheckInventory("DGStrHasAutoShotgun"))
-							{
-								if(CheckWeapon("Automatic Shotgun"))
-									SetWeapon("Super Shotgun");
-							}
-							if(CheckInventory("DGStrHasFlamethrower"))
-							{
-								if(CheckWeapon(" Flamer "))
-								{
-									if (CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetWeapon(" Chaingun "); }
-									else { GiveInventory("SamsaraAltClassWeaponSwitchHackSlot4", 1); }
-								}
-							}
-							if(CheckInventory("DGStrHasLandMines"))
-							{
-								if(CheckWeapon("Land Mine Layer"))
-									SetWeapon("Rocket Launcher");
-							}
-							if(CheckInventory("DGStrHasStunnerRifle"))
-							{
-								if(CheckWeapon("Stunner Rifle"))
-								{
-									if (CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetWeapon("Plasma Rifle"); }
-									else { GiveInventory("SamsaraAltClassWeaponSwitchHackSlot6", 1); }
-								}
-							}
-							if(CheckInventory("DGStrHasPyroCannon"))
-							{
-								if(CheckWeapon("Pyro Cannon"))
-								{
-									if (CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetWeapon("B.F.G. 9000"); }
-									else { GiveInventory("SamsaraAltClassWeaponSwitchHackSlot7", 1); }
-								}
-							}
-							if(CheckInventory("DGStrHasHomingRocketLauncher"))
-							{
-								if(CheckWeapon("Homing Rocket Launcher"))
-									SetWeapon(" Fist ");
-							}
-							if(CheckInventory("DGStrHasPlasmaRepeater"))
-							{
-								if(CheckWeapon("Plasma Repeater"))
-									SetWeapon(" Fist ");
-							}
+                            SetInventory("Super Shotgun", CheckInventory("DGHasSuperShotgun"));
+                            SetInventory(" Chaingun ", CheckInventory("DGHasChaingun"));
+                            SetInventory("Rocket Launcher", CheckInventory("DGHasRocketLauncher"));
+                            SetInventory("Plasma Rifle", CheckInventory("DGHasPlasmaRifle"));
+                            SetInventory("B.F.G. 9000", CheckInventory("DGHasBFG9000"));
 
-							TakeInventory("Automatic Shotgun", 1);
-							TakeInventory(" Flamer ", 1);
-							TakeInventory("Land Mine Layer", 1);
-							TakeInventory("Stunner Rifle", 1);
-							TakeInventory(" Unmaker ", 0x7FFFFFFF);
-							TakeInventory("Pyro Cannon", 1);
-							TakeInventory("Homing Rocket Launcher", 1);
-							TakeInventory("Plasma Repeater", 1);
-							SetInventory("SamsaraDoomguyStrWeaponPowerItem", 0);
-							TakeInventory("ComplexDoom_HandGrenade", 1);
+                            if (CheckWeapon("Automatic Shotgun")) { SetWeapon("Super Shotgun"); }
+                            else if (CheckWeapon(" Flamer "))
+                            {
+                                SetWeapon(" Chaingun ");
+                                GiveInventory("SamsaraAltClassWeaponSwitchHackSlot4", 1);
+                            }
+                            else if (CheckWeapon("Land Mine Layer")) { SetWeapon("Rocket Launcher"); }
+                            else if (CheckWeapon("Stunner Rifle"))
+                            {
+                                SetWeapon("Plasma Rifle");
+                                GiveInventory("SamsaraAltClassWeaponSwitchHackSlot6", 1);
+                            } else if (CheckWeapon(" Unmaker ") || CheckWeapon("Pyro Cannon")) {
+                                SetWeapon("B.F.G. 9000");
+                                GiveInventory("SamsaraAltClassWeaponSwitchHackSlot7", 1);
+                            }
+                            else if (CheckWeapon("Homing Rocket Launcher") || CheckWeapon("Plasma Repeater")) { SetWeapon(" Fist "); }
+
+                            SetInventory("Automatic Shotgun", 0);
+                            SetInventory(" Flamer ", 0);
+                            SetInventory("Land Mine Layer", 0);
+                            SetInventory("Stunner Rifle", 0);
+                            SetInventory(" Unmaker ", 0);
+                            SetInventory("Pyro Cannon", 0);
+                            SetInventory("Homing Rocket Launcher", 0);
+                            SetInventory("Plasma Repeater", 0);
+                            SetInventory("SamsaraDoomguyStrWeaponPowerItem", 0);
+                            SetInventory("ComplexDoom_HandGrenade", 0);
+
+                            SetInventory("GotWeapon3", CheckInventory("DGHasSuperShotgun"));
+                            SetInventory("GotWeapon4", CheckInventory("DGHasChaingun"));
+                            SetInventory("GotWeapon5", CheckInventory("DGHasRocketLauncher"));
+                            SetInventory("GotWeapon6", CheckInventory("DGHasPlasmaRifle"));
+                            SetInventory("GotWeapon7", CheckInventory("DGHasBFG9000"));
 
 							GiveInventory("DoomGuyScalar",1);
 							SetActorProperty(0,APROP_SoundClass,"Doomguy");
@@ -2390,8 +2286,8 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                             if (CheckWeapon("Fire Blast") || CheckWeapon("Timon's Axe"))
                             {
-                                if (CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetWeapon("Bishop's Shortsword"); }
-                                else { GiveInventory("SamsaraAltClassWeaponSwitchHackSlot3", 1); }
+                                SetWeapon("Bishop's Shortsword");
+                                GiveInventory("SamsaraAltClassWeaponSwitchHackSlot3", 1);
                             }
 
                             SetInventory("Fire Blast", 0);
@@ -4039,6 +3935,9 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 			case CLASS_BOND:
 				bondmode = middle(0, GetUserCVar(pln, "samsara_cl_bondmode"), 1);
 
+                if (bondmode) { SetInventory("SamsaraAlternateSoundToken", 0); }
+                else { SetInventory("SamsaraAlternateSoundToken", GetUserCVar(pln, "samsara_cl_goldeneyesounds")); }
+
 				SetInventory("Goldfinger_VehiclePreference",GetUserCvar(pln, "samsara_cl_usedb5"));
 
 				if(bondmode != previousvalue || CheckInventory("Samsara_ModeWeaponChange"))
@@ -4058,8 +3957,6 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
 				if(!bondmode)
 				{
-					SetInventory("SamsaraAlternateSoundToken", GetUserCVar(pln, "samsara_cl_goldeneyesounds"));
-
                     SetInventory("SamsaraGoldenEyeLoadoutSlot1", middle(0, cond(GetCVar("samsara_bond_slot1") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_bond_slot1") - 1, GetUserCVar(pln, "samsara_cl_bond_slot1")), 1));
                     SetInventory("SamsaraGoldenEyeLoadoutFallbackRanged", middle(0, cond(GetCVar("samsara_bond_fallbackranged") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_bond_fallbackranged") - 1, GetUserCVar(pln, "samsara_cl_bond_fallbackranged")), 3));
                     SetInventory("SamsaraGoldenEyeLoadoutSlot3", middle(0, cond(GetCVar("samsara_bond_slot3") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_bond_slot3") - 1, GetUserCVar(pln, "samsara_cl_bond_slot3")), 1));
@@ -4601,8 +4498,6 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 				}
 				else
 				{
-					SetInventory("SamsaraAlternateSoundToken", 0);
-
                     SetInventory("SamsaraGoldfingerLoadoutSlot1", middle(0, cond(GetCVar("samsara_bondgf_slot1") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_bondgf_slot1") - 1, GetUserCVar(pln, "samsara_cl_bondgf_slot1")), 1));
                     SetInventory("SamsaraGoldfingerLoadoutFallbackRanged", middle(0, cond(GetCVar("samsara_bondgf_fallbackranged") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_bondgf_fallbackranged") - 1, GetUserCVar(pln, "samsara_cl_bondgf_fallbackranged")), 4));
                     SetInventory("SamsaraGoldfingerLoadoutSlot3", middle(0, cond(GetCVar("samsara_bondgf_slot3") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_bondgf_slot3") - 1, GetUserCVar(pln, "samsara_cl_bondgf_slot3")), 1));

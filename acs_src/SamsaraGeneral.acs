@@ -2283,17 +2283,24 @@ Script "Samsara_ResetInventory" (int takexp)
 			TakeInventory("Plasma Repeater", INTMAX);
 			TakeInventory("SamsaraDoomguyStrWeaponPowerItem", INTMAX);
             TakeInventory("ComplexDoom_HandGrenade", INTMAX);
+			TakeInventory("DGHasSuperShotgun", INTMAX);
+			TakeInventory("DGStrHasSuperShotgun", INTMAX);
 			TakeInventory("DGStrHasAutoShotgun", INTMAX);
 			TakeInventory("DGHasChaingun", INTMAX);
+			TakeInventory("DGStrHasChaingun", INTMAX);
 			TakeInventory("DGStrHasFlamethrower", INTMAX);
 			TakeInventory("DGHasMinigun", INTMAX);
 			TakeInventory("DGHasRocketLauncher", INTMAX);
+			TakeInventory("DGStrHasRocketLauncher", INTMAX);
 			TakeInventory("DGStrHasLandMines", INTMAX);
 			TakeInventory("DGHasGrenadeLauncher", INTMAX);
 			TakeInventory("DGHasPlasmaRifle", INTMAX);
+			TakeInventory("DGStrHasPlasmaRifle", INTMAX);
 			TakeInventory("DGStrHasStunnerRifle", INTMAX);
 			TakeInventory("DGHasRailGun", INTMAX);
 			TakeInventory("DGHasBFG9000", INTMAX);
+			TakeInventory("Doom64_IHaveBFG9000", INTMAX);
+			TakeInventory("DGStrHasBFG9000", INTMAX);
 			TakeInventory("Doom64_IHaveUnmaker", INTMAX);
 			TakeInventory("DGStrHasPyroCannon", INTMAX);
 			TakeInventory("DGHasBFG10K", INTMAX);
@@ -3983,17 +3990,24 @@ script "Samsara_FillInventory" (void)
 
 		case CLASS_DOOM:
 			if (!CheckInventory("SamsaraDoomguyInDoom64CE")) { GiveInventory("SamsaraDoom64UnmakerArtifact",3); }
+			GiveInventory("DGHasSuperShotgun",1);
+			GiveInventory("DGStrHasSuperShotgun",1);
 			GiveInventory("DGStrHasAutoShotgun",1);
 			GiveInventory("DGHasChaingun",1);
+			GiveInventory("DGStrHasChaingun",1);
 			GiveInventory("DGStrHasFlamethrower",1);
 			GiveInventory("DGHasMinigun",1);
 			GiveInventory("DGHasRocketLauncher",1);
+			GiveInventory("DGStrHasRocketLauncher",1);
 			GiveInventory("DGStrHasLandMines",1);
 			GiveInventory("DGHasGrenadeLauncher",1);
 			GiveInventory("DGHasPlasmaRifle",1);
+			GiveInventory("DGStrHasPlasmaRifle",1);
 			GiveInventory("DGStrHasStunnerRifle",1);
 			GiveInventory("DGHasRailGun",1);
 			GiveInventory("DGHasBFG9000",1);
+			GiveInventory("Doom64_IHaveBFG9000",1);
+			GiveInventory("DGStrHasBFG9000",1);
 			GiveInventory("Doom64_IHaveUnmaker",1);
 			GiveInventory("DGStrHasPyroCannon",1);
 			GiveInventory("DGHasBFG10K",1);
@@ -4916,7 +4930,13 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (result == 1)
                 {
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasAutoShotgun", 1); }
+                    GiveInventory("DGHasSuperShotgun", 1);
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasSuperShotgun", 1);
+                        GiveInventory("DGStrHasAutoShotgun", 1);
+                    }
                 }
                 break;
 
@@ -4958,7 +4978,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasChaingun", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasFlamethrower", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasChaingun", 1);
+                        GiveInventory("DGStrHasFlamethrower", 1);
+                    }
                 }
                 break;
 
@@ -4978,7 +5003,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasRocketLauncher", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasLandMines", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasRocketLauncher", 1);
+                        GiveInventory("DGStrHasLandMines", 1);
+                    }
                 }
                 break;
 
@@ -5020,7 +5050,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasPlasmaRifle", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasStunnerRifle", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasPlasmaRifle", 1);
+                        GiveInventory("DGStrHasStunnerRifle", 1);
+                    }
                 }
                 break;
 
@@ -5077,8 +5112,18 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasBFG9000", 1);
-                    GiveInventory("Doom64_IHaveUnmaker", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasPyroCannon", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyInDoom64CE"))
+                    {
+                        GiveInventory("Doom64_IHaveBFG9000", 1);
+                        GiveInventory("Doom64_IHaveUnmaker", 1);
+                    }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasBFG9000", 1);
+                        GiveInventory("DGStrHasPyroCannon", 1);
+                    }
                 }
                 break;
 
@@ -5171,7 +5216,13 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (result == 1)
                 {
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasAutoShotgun", 1); }
+                    GiveInventory("DGHasSuperShotgun", 1);
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasSuperShotgun", 1);
+                        GiveInventory("DGStrHasAutoShotgun", 1);
+                    }
                 }
                 break;
 
@@ -5193,7 +5244,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasChaingun", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasFlamethrower", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasChaingun", 1);
+                        GiveInventory("DGStrHasFlamethrower", 1);
+                    }
                 }
                 break;
 
@@ -5213,7 +5269,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasRocketLauncher", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasLandMines", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasRocketLauncher", 1);
+                        GiveInventory("DGStrHasLandMines", 1);
+                    }
                 }
                 break;
 
@@ -5235,7 +5296,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasPlasmaRifle", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasStunnerRifle", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasPlasmaRifle", 1);
+                        GiveInventory("DGStrHasStunnerRifle", 1);
+                    }
                 }
                 break;
 
@@ -5269,8 +5335,18 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasBFG9000", 1);
-                    GiveInventory("Doom64_IHaveUnmaker", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasPyroCannon", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyInDoom64CE"))
+                    {
+                        GiveInventory("Doom64_IHaveBFG9000", 1);
+                        GiveInventory("Doom64_IHaveUnmaker", 1);
+                    }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasBFG9000", 1);
+                        GiveInventory("DGStrHasPyroCannon", 1);
+                    }
 
                     if (startmode == 0)
                     {
@@ -5385,9 +5461,15 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (result == 1)
                 {
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasAutoShotgun", 1); }
+                    GiveInventory("DGHasSuperShotgun", 1);
 
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold") && startmode == 0)
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasSuperShotgun", 1);
+                        GiveInventory("DGStrHasAutoShotgun", 1);
+                    }
+
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 5);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
@@ -5429,9 +5511,14 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasChaingun", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasFlamethrower", 1); }
 
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold") && startmode == 0)
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasChaingun", 1);
+                        GiveInventory("DGStrHasFlamethrower", 1);
+                    }
+
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 6);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
@@ -5471,9 +5558,14 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasRocketLauncher", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasLandMines", 1); }
 
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold") && startmode == 0)
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasRocketLauncher", 1);
+                        GiveInventory("DGStrHasLandMines", 1);
+                    }
+
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 7);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
@@ -5515,9 +5607,14 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasPlasmaRifle", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasStunnerRifle", 1); }
 
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold") && startmode == 0)
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasPlasmaRifle", 1);
+                        GiveInventory("DGStrHasStunnerRifle", 1);
+                    }
+
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 8);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
@@ -5559,10 +5656,20 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasBFG9000", 1);
-                    GiveInventory("Doom64_IHaveUnmaker", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasPyroCannon", 1); }
 
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold") && startmode == 0)
+                    if (!CheckInventory("SamsaraDoomguyInDoom64CE"))
+                    {
+                        GiveInventory("Doom64_IHaveBFG9000", 1);
+                        GiveInventory("Doom64_IHaveUnmaker", 1);
+                    }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasBFG9000", 1);
+                        GiveInventory("DGStrHasPyroCannon", 1);
+                    }
+
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 9);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
@@ -5680,7 +5787,13 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (result == 1)
                 {
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasAutoShotgun", 1); }
+                    GiveInventory("DGHasSuperShotgun", 1);
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasSuperShotgun", 1);
+                        GiveInventory("DGStrHasAutoShotgun", 1);
+                    }
                 }
                 break;
 
@@ -5702,7 +5815,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasChaingun", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasFlamethrower", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasChaingun", 1);
+                        GiveInventory("DGStrHasFlamethrower", 1);
+                    }
                 }
                 break;
 
@@ -5722,7 +5840,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasRocketLauncher", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasLandMines", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasRocketLauncher", 1);
+                        GiveInventory("DGStrHasLandMines", 1);
+                    }
                 }
                 break;
 
@@ -5744,7 +5867,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasPlasmaRifle", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasStunnerRifle", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasPlasmaRifle", 1);
+                        GiveInventory("DGStrHasStunnerRifle", 1);
+                    }
                 }
                 break;
 
@@ -5766,8 +5894,18 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (result == 1)
                 {
                     GiveInventory("DGHasBFG9000", 1);
-                    GiveInventory("Doom64_IHaveUnmaker", 1);
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasPyroCannon", 1); }
+
+                    if (!CheckInventory("SamsaraDoomguyInDoom64CE"))
+                    {
+                        GiveInventory("Doom64_IHaveBFG9000", 1);
+                        GiveInventory("Doom64_IHaveUnmaker", 1);
+                    }
+
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    {
+                        GiveInventory("DGStrHasBFG9000", 1);
+                        GiveInventory("DGStrHasPyroCannon", 1);
+                    }
                 }
                 break;
 
@@ -11565,7 +11703,7 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                 {
                     if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasHomingRocketLauncher", 1); }
 
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold") && startmode == 0)
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 10);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
@@ -11610,7 +11748,7 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                 {
                     if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasPlasmaRepeater", 1); }
 
-                    if (!CheckInventory("SamsaraDoomguyStrInStronghold") && startmode == 0)
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 11);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
