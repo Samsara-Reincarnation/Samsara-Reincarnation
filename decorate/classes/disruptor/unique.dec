@@ -253,16 +253,24 @@ actor DisruptorHealBall : CustomInventory
 
       Pickup:
         TNT1 A 0 A_JumpIfInventory("DisruptorClass",1,"PickupDisruptor")
+      PickupDefault:
+        TNT1 A 0 A_JumpIfHealthLower(CallACS("SamsaraPlayerHealer", -1, 200), 1)
+        fail
         TNT1 A 0 A_GiveInventory("SamsaraHealthPickupBlend")
         TNT1 A 0 A_PlaySound("Disruptor/EnergyBallC",CHAN_ITEM|CHAN_MAYBE_LOCAL)
         TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 2, 200)
         stop
 
       PickupDisruptor:
+        TNT1 A 0 A_JumpIfInventory("DisruptorPSIEnergy",0,"PickupFail")
         TNT1 A 0 A_GiveInventory("SamsaraHealthPickupBlend")
         TNT1 A 0 A_PlaySound("Disruptor/EnergyBallC",CHAN_ITEM|CHAN_MAYBE_LOCAL)
         TNT1 A 0 A_GiveInventory("DisruptorPSIEnergy",2)
         stop
+
+      PickupFail:
+        TNT1 A 0
+        fail
 
       Death:
         SQ91 M 6 Bright A_PlaySound("Disruptor/HealBD",CHAN_VOICE)
@@ -583,12 +591,16 @@ actor DisruptorHealBallSmall : DisruptorHealBall
     {
       Pickup:
         TNT1 A 0 A_JumpIfInventory("DisruptorClass",1,"PickupDisruptor")
+      PickupDefault:
+        TNT1 A 0 A_JumpIfHealthLower(CallACS("SamsaraPlayerHealer", -1, 200), 1)
+        fail
         TNT1 A 0 A_GiveInventory("SamsaraHealthPickupBlend")
         TNT1 A 0 A_PlaySound("Disruptor/EnergyBallC",CHAN_ITEM|CHAN_MAYBE_LOCAL)
         TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 1, 200)
         stop
 
       PickupDisruptor:
+        TNT1 A 0 A_JumpIfInventory("DisruptorPSIEnergy",0,"PickupFail")
         TNT1 A 0 A_GiveInventory("SamsaraHealthPickupBlend")
         TNT1 A 0 A_PlaySound("Disruptor/EnergyBallC",CHAN_ITEM|CHAN_MAYBE_LOCAL)
         TNT1 A 0 A_GiveInventory("DisruptorPSIEnergy",1)
