@@ -5318,17 +5318,20 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode <= -1 || startmode >= 2) { GiveInventory("Cell", GetAmmoCapacity("Cell")); }
 
-                if (!CheckInventory(" Unmaker "))
+                if (!CheckInventory("SamsaraDoomguyInDoom64CE"))
                 {
-                    GiveInventory(" Unmaker ", 1);
-                    GiveInventory("Cell", cond(dmextraammo, 40 / tossedammo * 5 / 2, 40 / tossedammo));
-                    result = 1;
-                } else if (CheckInventory("Cell") < GetAmmoCapacity("Cell") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
-                    GiveInventory("Cell", 40 / tossedammo);
-                    result = 1;
-                }
+                    if (!CheckInventory(" Unmaker "))
+                    {
+                        GiveInventory(" Unmaker ", 1);
+                        GiveInventory("Cell", cond(dmextraammo, 40 / tossedammo * 5 / 2, 40 / tossedammo));
+                        result = 1;
+                    } else if (CheckInventory("Cell") < GetAmmoCapacity("Cell") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                        GiveInventory("Cell", 40 / tossedammo);
+                        result = 1;
+                    }
 
-                if (startmode <= -1 || startmode >= 2) { GiveInventory("Cell", GetAmmoCapacity("Cell")); }
+                    if (startmode <= -1 || startmode >= 2) { GiveInventory("Cell", GetAmmoCapacity("Cell")); }
+                }
 
                 if (startmode != 0) { result = 1; }
 
@@ -5348,7 +5351,7 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                         GiveInventory("DGStrHasPyroCannon", 1);
                     }
 
-                    if (startmode == 0)
+                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyInDoom64CE"))
                     {
                         SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 1);
                         SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
@@ -13715,7 +13718,7 @@ script "Samsara_SpawnSlotSkulltag" (int slot, int toss)
 //                                            Spawn Slots that are dropped
 //======================================================================================================================
 
-script "Samsara_SpawnSlotDropped" (int slot, int droptype, int standing)
+script "Samsara_SpawnSlotDropped" (int slot, int droptype, int standing, int compat)
 {
     int origTID = ActivatorTID();
     int newTID = UniqueTID();
@@ -13745,7 +13748,15 @@ script "Samsara_SpawnSlotDropped" (int slot, int droptype, int standing)
           case SLOT_GRENADELAUNCHER: slotweapon = "SamsaraSlotFiveSkulltagDrop"; break;
           case SLOT_PLASMARIFLE: slotweapon = "SamsaraSlotSixDrop"; break;
           case SLOT_RAILGUN: slotweapon = "SamsaraSlotSixSkulltagDrop"; break;
-          case SLOT_BFG9000: slotweapon = "SamsaraSlotSevenDrop"; break;
+
+          case SLOT_BFG9000:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotSevenDrop"; break;
+              case 1: slotweapon = "SamsaraSlotSevenDrop_Doom64"; break;
+            }
+            break;
+            
           case SLOT_BFG10K: slotweapon = "SamsaraSlotSevenSkulltagDrop"; break;
         }
     } else {
@@ -13765,7 +13776,15 @@ script "Samsara_SpawnSlotDropped" (int slot, int droptype, int standing)
           case SLOT_GRENADELAUNCHER: slotweapon = "SamsaraSlotFiveSkulltagNoStay"; break;
           case SLOT_PLASMARIFLE: slotweapon = "SamsaraSlotSixNoStay"; break;
           case SLOT_RAILGUN: slotweapon = "SamsaraSlotSixSkulltagNoStay"; break;
-          case SLOT_BFG9000: slotweapon = "SamsaraSlotSevenNoStay"; break;
+
+          case SLOT_BFG9000:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotSevenNoStay"; break;
+              case 1: slotweapon = "SamsaraSlotSevenNoStay_Doom64"; break;
+            }
+            break;
+
           case SLOT_BFG10K: slotweapon = "SamsaraSlotSevenSkulltagNoStay"; break;
         }
     }
@@ -19455,4 +19474,23 @@ script "SamsaraEquipmentStartCall" (int type, int respawning)
         HandleInstagib(GetCVar("instagib") != oldInstagib);
         oldInstagib = GetCVar("instagib");
     }
+}
+
+script "SamsaraWeaponAmmoPickup" (int ammotype, int amount, int dropped, int extra)
+{
+    int currentiwad = GetCVar("samsara_currentgame");
+    str ammoname = "Placeholder";
+    int tossedammo = cond(dropped >= 2, 2, 1);
+    bool dmextraammo = extra && !isSinglePlayer() && !isCoop() && (currentiwad == GAME_DOOM || currentiwad == GAME_CHEX) && !GetCVar("sv_noextraammo");
+
+    switch (ammotype)
+    {
+      case 0: ammoname = "Clip"; break;
+      case 1: ammoname = "Shell"; break;
+      case 2: ammoname = "RocketAmmo"; break;
+      case 3: ammoname = "Cell"; break;
+      default: terminate;
+    }
+
+    GiveInventory(ammoname, cond(dmextraammo, amount / tossedammo * 5 / 2, amount / tossedammo));
 }
