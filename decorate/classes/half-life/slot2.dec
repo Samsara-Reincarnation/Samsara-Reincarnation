@@ -104,7 +104,7 @@ Actor "Assault Shotgun" : HLWeapon
 
       Ready: // our "Select" state
         HW30 M 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"ReadyShephard")
-        HW30 MABCDEFGHIJKLN 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        HW30 MABCDEFGHIJKLN 1 A_WeaponReady(WRF_NOFIRE)
         goto ReadyActual
 
       Fire:
@@ -165,14 +165,12 @@ Actor "Assault Shotgun" : HLWeapon
         HW33 ABCDEFGHI 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         HW33 J 0 A_GiveInventory("SamsaraHalfLifeShotgunPumpSoundPlayer")
         HW33 JKLMN 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 O 0 A_ReFire HW33 O 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 P 0 A_ReFire HW33 P 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 Q 0 A_ReFire HW33 Q 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 R 0 A_ReFire HW33 R 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 S 0 A_ReFire HW33 S 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 T 0 A_ReFire HW33 T 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 U 0 A_ReFire HW33 U 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW33 V 0 A_ReFire HW33 V 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireEnd:
+        HW33 O 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireEndReloadable")
+        HW33 OPQRSTUV 1 A_WeaponReady
+        goto ReadyActual
+      FireEndReloadable:
+        HW33 OPQRSTUV 1 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       AltFire:
@@ -336,7 +334,7 @@ Actor "Assault Shotgun" : HLWeapon
         goto ReadyActual
 
       ReadyShephard:
-        OP30 MABCDEFGHIJKLN 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        OP30 MABCDEFGHIJKLN 1 A_WeaponReady(WRF_NOFIRE)
         goto ReadyActual
 
       FireDryShephard:
@@ -353,14 +351,12 @@ Actor "Assault Shotgun" : HLWeapon
         OP33 ABCDEFGHI 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         OP33 J 0 A_GiveInventory("SamsaraHalfLifeShotgunPumpSoundPlayer")
         OP33 JKLMN 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 O 0 A_ReFire OP33 O 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 P 0 A_ReFire OP33 P 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 Q 0 A_ReFire OP33 Q 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 R 0 A_ReFire OP33 R 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 S 0 A_ReFire OP33 S 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 T 0 A_ReFire OP33 T 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 U 0 A_ReFire OP33 U 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP33 V 0 A_ReFire OP33 V 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireEndShephard:
+        OP33 O 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireEndReloadableShephard")	  
+        OP33 OPQRSTUV 1 A_WeaponReady
+		goto ReadyActual
+      FireEndReloadableShephard:
+		OP33 OPQRSTUV 1 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       AltFireDryShephard:

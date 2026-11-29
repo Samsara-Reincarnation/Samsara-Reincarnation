@@ -82,7 +82,7 @@ Actor "MP5" : HLWeapon
 
       Ready: // our "Select" state
         HW40 A 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"ReadyShephard")
-        HW40 ABCDEFGHIJK 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        HW40 ABCDEFGHIJK 1 A_WeaponReady(WRF_NOFIRE)
         goto ReadyActual
 
       Fire:
@@ -168,34 +168,36 @@ Actor "MP5" : HLWeapon
         HW41 A 0 A_JumpIfInventory("SamsaraHalfLife9mmAutomaticFireState",2,"FireAnim2")
       FireAnim1:
         HW44 A 2 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW44 B 0 A_ReFire HW44 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW44 C 0 A_ReFire HW44 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW44 D 0 A_ReFire HW44 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW44 E 0 A_ReFire HW44 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW44 F 0 A_ReFire HW44 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW44 G 0 A_ReFire HW44 G 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireAnim1End:
+	    HW44 B 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireAnim1EndReloadable")
+	    HW44 BCDEFG 4 A_WeaponReady
+		goto ReadyActual
+	  FireAnim1EndReloadable:
+        HW44 BCDEFG 4 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       FireAnim2:
         HW45 A 2 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW45 B 0 A_ReFire HW45 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW45 C 0 A_ReFire HW45 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW45 D 0 A_ReFire HW45 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW45 E 0 A_ReFire HW45 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW45 F 0 A_ReFire HW45 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW41 A 0 A_ReFire HW41 A 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireAnim2End:
+	    HW45 B 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireAnim2EndReloadable")
+	    HW45 BCDEF 4 A_WeaponReady
+		HW41 A 4 A_WeaponReady
+		goto ReadyActual
+	  FireAnim2EndReloadable:
+        HW45 BCDEF 4 A_WeaponReady(WRF_ALLOWRELOAD)
+		HW41 A 4 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       FireAnim3:
         HW46 A 2 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW46 B 0 A_ReFire HW46 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW46 C 0 A_ReFire HW46 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW46 D 0 A_ReFire HW46 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW46 E 0 A_ReFire HW46 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW46 F 0 A_ReFire HW46 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW46 G 0 A_ReFire HW46 G 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireAnim3End:
+	    HW46 B 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireAnim3EndReloadable")
+        HW46 BCDEFG 4 A_WeaponReady
         goto ReadyActual
-
+	  FireAnim3EndReloadable:
+        HW46 BCDEFG 4 A_WeaponReady(WRF_ALLOWRELOAD)
+        goto ReadyActual
+		
       AltFire:
         HW42 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireWaterCheck")
         HW42 A 0 A_JumpIfInventory("RocketAmmo",1,"AltFireWaterCheck")
@@ -230,14 +232,7 @@ Actor "MP5" : HLWeapon
         HW42 A 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"AltFireStartShephard")
         HW42 A 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         HW42 BCDEFGHIJKLMNOPQRSTUVWXYZ 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 A 0 A_ReFire HW43 A 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 B 0 A_ReFire HW43 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 C 0 A_ReFire HW43 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 D 0 A_ReFire HW43 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 E 0 A_ReFire HW43 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 F 0 A_ReFire HW43 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 G 0 A_ReFire HW43 G 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW43 H 0 A_ReFire HW43 H 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+        HW43 ABCDEFGH 1 A_WeaponReady
         goto ReadyActual
 
       Reload:
@@ -301,7 +296,7 @@ Actor "MP5" : HLWeapon
         goto ReadyActual
 
       ReadyShephard:
-        OP40 ABCDEFGHIJK 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        OP40 ABCDEFGHIJK 1 A_WeaponReady(WRF_NOFIRE)
         goto ReadyActual
 
       FireDryShephard:
@@ -338,32 +333,34 @@ Actor "MP5" : HLWeapon
         OP41 A 0 A_JumpIfInventory("SamsaraHalfLife9mmAutomaticFireState",2,"FireAnim2Shephard")
       FireAnim1Shephard:
         OP44 A 2 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP44 B 0 A_ReFire OP44 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP44 C 0 A_ReFire OP44 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP44 D 0 A_ReFire OP44 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP44 E 0 A_ReFire OP44 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP44 F 0 A_ReFire OP44 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP44 G 0 A_ReFire OP44 G 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireAnim1EndShephard:
+        OP44 B 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireAnim1EndReloadableShephard")
+        OP44 BCDEFG 4 A_WeaponReady
+		goto ReadyActual
+      FireAnim1EndReloadableShephard:
+	    OP44 BCDEFG 4 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       FireAnim2Shephard:
         OP45 A 2 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP45 B 0 A_ReFire OP45 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP45 C 0 A_ReFire OP45 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP45 D 0 A_ReFire OP45 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP45 E 0 A_ReFire OP45 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP45 F 0 A_ReFire OP45 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP41 A 0 A_ReFire OP41 A 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireAnim2EndShephard:
+        OP45 B 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireAnim2EndReloadableShephard")
+        OP45 BCDEF 4 A_WeaponReady
+        OP41 A 4 A_WeaponReady
         goto ReadyActual
-
+      FireAnim2EndReloadableShephard:
+        OP45 BCDEF 4 A_WeaponReady(WRF_ALLOWRELOAD)
+        OP41 A 4 A_WeaponReady(WRF_ALLOWRELOAD)
+        goto ReadyActual
+		
       FireAnim3Shephard:
         OP46 A 2 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP46 B 0 A_ReFire OP46 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP46 C 0 A_ReFire OP46 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP46 D 0 A_ReFire OP46 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP46 E 0 A_ReFire OP46 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP46 F 0 A_ReFire OP46 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP46 G 0 A_ReFire OP46 G 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireAnim3EndShephard:
+        OP46 B 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireAnim3EndReloadableShephard")
+        OP46 BCDEFG 4 A_WeaponReady
+		goto ReadyActual
+      FireAnim3EndReloadableShephard:
+        OP46 BCDEFG 4 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       AltHoldDryShephard:
@@ -374,14 +371,7 @@ Actor "MP5" : HLWeapon
       AltFireStartShephard:
         OP42 A 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         OP42 BCDEFGHIJKLMNOPQRSTUVWXYZ 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 A 0 A_ReFire OP43 A 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 B 0 A_ReFire OP43 B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 C 0 A_ReFire OP43 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 D 0 A_ReFire OP43 D 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 E 0 A_ReFire OP43 E 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 F 0 A_ReFire OP43 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 G 0 A_ReFire OP43 G 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        OP43 H 0 A_ReFire OP43 H 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+        OP43 ABCDEFGH 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         goto ReadyActual
 
       ReloadStartShephard:

@@ -99,10 +99,10 @@ Actor HLUzi : HLWeapon
       Ready: // our "Select" state
         // deploy sound played every time single uzi (both animations) is brought up in sc 3.0, let's not do that for this state
         TNT1 A 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"ReadyShephard")
-        HW11 GIKMO 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        HW11 GIKMO 1 A_WeaponReady(WRF_NOFIRE)
         HW11 Q 0 A_PlaySound("halflife/uzi_deploy1")
-        HW11 "QSUWY[]" 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
-        HW12 "BDFHJLNPRTVXZ\" 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        HW11 "QSUWY[]" 1 A_WeaponReady(WRF_NOFIRE)
+        HW12 "BDFHJLNPRTVXZ\" 1 A_WeaponReady(WRF_NOFIRE)
         goto ReadyActual
 
       Fire:
@@ -161,15 +161,12 @@ Actor HLUzi : HLWeapon
         HW00 A 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"FireStartShephard")
         HW10 I 1 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         HW10 J 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 L 0 A_ReFire HW10 L 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 N 0 A_ReFire HW10 N 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 P 0 A_ReFire HW10 P 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 R 0 A_ReFire HW10 R 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 T 0 A_ReFire HW10 T 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 V 0 A_ReFire HW10 V 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 X 0 A_ReFire HW10 X 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 Z 0 A_ReFire HW10 Z 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW10 "\" 0 A_ReFire HW10 "\" 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireEnd:
+        HW10 L 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireEndReloadable")
+        HW10 "LNPRSTVXZ\" 1 A_WeaponReady
+        goto ReadyActual
+      FireEndReloadable:
+        HW10 "LNPRSTVXZ\" 1 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       Reload:
@@ -256,10 +253,10 @@ Actor HLUzi : HLWeapon
         goto ReadyActual
 
       ReadyShephard:
-        0P11 GIKMO 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        0P11 GIKMO 1 A_WeaponReady(WRF_NOFIRE)
         0P11 Q 0 A_PlaySound("halflife/uzi_deploy1")
-        0P11 "QSUWY[]" 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
-        0P12 "BDFHJLNPRTVXZ\" 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+        0P11 "QSUWY[]" 1 A_WeaponReady(WRF_NOFIRE)
+        0P12 "BDFHJLNPRTVXZ\" 1 A_WeaponReady(WRF_NOFIRE)
         goto ReadyActual
 
       FireDryShephard:
@@ -274,15 +271,12 @@ Actor HLUzi : HLWeapon
       FireStartShephard:
         0P10 I 1 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         0P10 J 2 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 L 0 A_ReFire 0P10 L 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 N 0 A_ReFire 0P10 N 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 P 0 A_ReFire 0P10 P 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 R 0 A_ReFire 0P10 R 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 T 0 A_ReFire 0P10 T 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 V 0 A_ReFire 0P10 V 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 X 0 A_ReFire 0P10 X 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 Z 0 A_ReFire 0P10 Z 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        0P10 "\" 0 A_ReFire 0P10 "\" 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+      FireEndShephard:
+        0P10 L 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireEndReloadableShephard")
+        0P10 "LNPRTVXZ\" 1 A_WeaponReady
+        goto ReadyActual
+      FireEndReloadableShephard:
+        0P10 "LNPRTVXZ\" 1 A_WeaponReady(WRF_ALLOWRELOAD)
         goto ReadyActual
 
       ReloadStartShephard:
