@@ -1792,9 +1792,6 @@ Script "Samsara_KillCount" (int override)
 	else
 		HasXDeath = 1;
 
-	if(SpawnForced("StrongHoldLoaded",0,0,0,0))
-		ACS_NamedExecuteWithResult("Stronghold_KillCount",0,0,0,0);
-
 	int noblood = CheckFlag(0,"NOBLOOD");
 	int health;
 	int currentHealth = GetActorProperty(0, APROP_Health);
@@ -1868,6 +1865,28 @@ Script "Samsara_KillCount" (int override)
 	if(override != 1)
 		GiveInventory("KillCount", 1);
 
+	// SamsaraHold compatibility
+	if(CheckInventory("StrAlreadyGotCredits"))
+	{
+		if(isBoss)
+			GiveInventory("AwardItem", max(1, (health / 60)));
+		else
+			GiveInventory("AwardItem", max(1, (health / 30)));
+	}
+
+	if(CheckInventory("StrifeClass") && !CheckInventory("BlackBirdTauntCooldown"))
+	{
+		if(isBoss)
+			GiveInventory("BlackBirdBossKill",1);
+		else if(HasXDeath && currentHealth < -health && random(0,20) <= 3)
+		{
+			GiveInventory("BlackBirdXDeath",1);
+		}
+	}
+
+	if(CheckInventory("WitchavenClass"))
+		GiveInventory("WTExperience", health*(1+(PlayerCount()/4))*(experience)/2);
+
 	if(CheckInventory("Hexen2Class"))
 	{
 		int chance = (0.05+((CheckInventory("Hexen2Level")-4)*0.03));
@@ -1878,19 +1897,6 @@ Script "Samsara_KillCount" (int override)
 
 		if(random(0.0,1.0) <= chance && !noblood)
 			SpawnForced("Hexen2SoulSphere",x,y,z,0,0);
-	}
-
-	if(CheckInventory("WitchavenClass"))
-		GiveInventory("WTExperience", health*(1+(PlayerCount()/4))*(experience)/2);
-
-	if(CheckInventory("StrifeClass") && !CheckInventory("BlackBirdTauntCooldown"))
-	{
-		if(isBoss)
-			GiveInventory("BlackBirdBossKill",1);
-		else if(HasXDeath && currentHealth < -health && random(0,20) <= 3)
-		{
-			GiveInventory("BlackBirdXDeath",1);
-		}
 	}
 }
 
