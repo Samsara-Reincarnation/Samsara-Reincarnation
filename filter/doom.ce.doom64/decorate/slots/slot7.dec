@@ -221,10 +221,17 @@ actor SamsaraSlotSevenPickup : SamsaraSlotPickup replaces BFG9000
         goto PickupFailure
 
       PickupDoom:
+        TNT1 A 0 A_JumpIf(CallACS("SamsaraDecorate", 17, 1), "PickupDoomStay")
         TNT1 A 0 A_JumpIf((CallACS("SamsaraGiveWeapon", 8, 0) & 3) == 1, 1)
         goto PickupFailure
         TNT1 A 0 A_GiveInventory("Doom64_IHaveBFG9000")
         goto PickupSuccess
+
+      PickupDoomStay:
+        TNT1 A 0 A_JumpIf((CallACS("SamsaraGiveWeapon", 8, 0) & 3) == 3, 1)
+        goto PickupFailure
+        TNT1 A 0 A_GiveInventory("Doom64_IHaveBFG9000")
+        goto PickupFailure
     }
 }
 
@@ -298,10 +305,17 @@ actor SamsaraSlotSeven_Doom64 : SamsaraSlotSevenPickup //replaces D64LaserRifle
       PickupDoom:
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,2)
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"PickupDoom64")
+        TNT1 A 0 A_JumpIf(CallACS("SamsaraDecorate", 17, 1), "PickupDoomStay")
         TNT1 A 0 A_JumpIf((CallACS("SamsaraGiveWeapon", 8, 0) & 3) == 1, 1)
         goto PickupFailure
         TNT1 A 0 A_GiveInventory("Doom64_IHaveUnmaker")
         goto PickupSuccess
+
+      PickupDoomStay:
+        TNT1 A 0 A_JumpIf((CallACS("SamsaraGiveWeapon", 8, 0) & 3) == 3, 1)
+        goto PickupFailure
+        TNT1 A 0 A_GiveInventory("Doom64_IHaveUnmaker")
+        goto PickupFailure
 
       PickupDoom64:
         TNT1 A 0 A_JumpIfInventory(" Unmaker ",1,1)
