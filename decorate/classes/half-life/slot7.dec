@@ -33,6 +33,7 @@ actor "E.G.O.N." : HLWeapon
       ReadyActual:
         HW80 A 0 A_TakeInventory("HLEGONSpriteLoop")
         HW80 A 0 A_TakeInventory("HLEGONSoundLoop")
+		HW80 A 0 A_TakeInventory("HLEGONFireRate")
         HW80 A 0 A_TakeInventory("HLEGONSoundActive")
         HW80 A 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"ReadyActualShephard")
         HW80 A 2 A_WeaponReady
@@ -89,6 +90,7 @@ actor "E.G.O.N." : HLWeapon
       Ready: // our "Select" state
         TNT1 A 0 A_TakeInventory("HLEGONSpriteLoop")
         TNT1 A 0 A_TakeInventory("HLEGONSoundLoop")
+		TNT1 A 0 A_TakeInventory("HLEGONFireRate")
         TNT1 A 0 A_TakeInventory("HLEGONSoundActive")
         TNT1 A 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"ReadyShephard")
         HW8A ABCDEFGHIJKLMN 2 A_WeaponReady(WRF_NOFIRE)
@@ -130,8 +132,8 @@ actor "E.G.O.N." : HLWeapon
         HW80 A 0 A_PlaySound("halflife/egon_cooldown",CHAN_WEAPON)
         HW80 A 0 A_ClearReFire
         HW80 A 0 A_JumpIfInventory("HalfLifeOpposingForce",1,"HoldDryShephard")
-        HW80 A 4 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        HW80 A 32 A_WeaponReady(WRF_NOFIRE)
+        HW80 A 20 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+        //HW80 A 32 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         goto ReadyActual
 
       FireStart:
@@ -562,7 +564,6 @@ actor "E.G.O.N." : HLWeapon
         HW80 A 0 A_TakeInventory("HLEGONSoundLoop")
         HW80 A 0 A_TakeInventory("HLEGONSoundActive")
         HW80 A 0 A_PlaySound("halflife/egon_cooldown",CHAN_WEAPON)
-		HW80 A 0 A_TakeInventory("HLEGONFireRate")
         HW80 A 20 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         //HW80 A 32 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         goto ReadyActual
@@ -594,8 +595,8 @@ actor "E.G.O.N." : HLWeapon
         goto ReadyActual
 
       HoldDryShephard:
-        SW80 A 4 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
-        SW80 A 32 A_WeaponReady(WRF_NOFIRE)
+        SW80 A 20 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+        //SW80 A 32 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         goto ReadyActual
 
       FireLoopStyleA0Shephard:
@@ -894,7 +895,6 @@ actor "E.G.O.N." : HLWeapon
         SW80 A 0 A_TakeInventory("HLEGONSoundLoop")
         SW80 A 0 A_TakeInventory("HLEGONSoundActive")
         SW80 A 0 A_PlaySound("halflife/egon_cooldown",CHAN_WEAPON)
-		SW80 A 0 A_TakeInventory("HLEGONFireRate")
         SW80 A 20 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         //SW80 A 32 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         goto ReadyActual
@@ -907,30 +907,38 @@ actor SamsaraHalfLifeEgonGunAttackHandler : Trigger
     {
       // Ammo checking/taking stuff
       Pickup:
-        TNT1 A 0 A_JumpIfInventory("HLEGONFireRate",1,"PickupAttackNoDamage")
         TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
         TNT1 A 0 A_JumpIfInventory("Cell",1,1)
         stop
+        TNT1 A 0 A_JumpIfInventory("HLEGONFireRate",1,"PickupAttack")
         TNT1 A 0 A_TakeInventory("Cell",1)
         goto PickupAttack
 
       // Attack stuff
       PickupAttack:
-        TNT1 A 0 A_GiveInventory("HLEGONFireRate")
         TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
         TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
       PickupAttackDM:
+        TNT1 A 0 A_JumpIfInventory("HLEGONFireRate",1,2)
         TNT1 A 0 A_FireCustomMissile("HLEgonKiller_DM",0,false,2,6)
-        stop
+        goto PickupFinish
+        TNT1 A 0 A_FireCustomMissile("HLEgonKiller_DM_NoDmg",0,false,2,6)
+        goto PickupFinish
 
       PickupAttackCoop:
+        TNT1 A 0 A_JumpIfInventory("HLEGONFireRate",1,2)
         TNT1 A 0 A_FireCustomMissile("HLEgonKiller_Coop",0,false,2,6)
+        goto PickupFinish
+        TNT1 A 0 A_FireCustomMissile("HLEgonKiller_Coop_NoDmg",0,false,2,6)
+        goto PickupFinish
+
+      // Finishing stuff
+      PickupFinish:
+        TNT1 A 0 A_JumpIfInventory("HLEGONFireRate",1,2)
+        TNT1 A 0 A_GiveInventory("HLEGONFireRate")
         stop
-		
-      PickupAttackNoDamage:
         TNT1 A 0 A_TakeInventory("HLEGONFireRate")
-        TNT1 A 0 A_FireCustomMissile("HLEgonKiller_NoDmg",0,false,2,6)
-        stop	  
+        stop
     }
 }
 
@@ -949,7 +957,7 @@ Actor HLEgonKiller : FastProjectile
     +CANNOTPUSH
     +NODAMAGETHRUST
     +DONTBLAST
-    //Args 35
+    //Args 40
     Speed 300
     Radius 3
     Height 6
@@ -959,8 +967,8 @@ Actor HLEgonKiller : FastProjectile
     States
     {
     Spawn:
-        TNT1 A 1
-        Loop
+        TNT1 A -1
+        stop
     XDeath:
         //TNT1 A 0 ACS_NamedExecuteWithResult("ScriptedBulletDamage", args[0])
 		TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraBloodGeneratorOffsetsWithBleedAngle")
@@ -973,11 +981,15 @@ Actor HLEgonKiller : FastProjectile
     }
 }
 
+Actor HLEgonKiller_NoDmg : HLEgonKiller { Damage (0) }
+
 Actor HLEgonKiller_Coop : HLEgonKiller { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
 
-Actor HLEgonKiller_DM : HLEgonKiller { Args 20 }
+Actor HLEgonKiller_Coop_NoDmg : HLEgonKiller_Coop { Damage (0) }
 
-Actor HLEgonKiller_NoDmg : HLEgonKiller { Damage (0) }
+Actor HLEgonKiller_DM : HLEgonKiller { Damage (20) }
+
+Actor HLEgonKiller_DM_NoDmg : HLEgonKiller_DM { Damage (0) }
 
 Actor HLEgonKillerPuff
 {
