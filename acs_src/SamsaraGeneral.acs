@@ -2289,6 +2289,8 @@ Script "Samsara_ResetInventory" (int takexp)
 			TakeInventory("Plasma Repeater", INTMAX);
 			TakeInventory("SamsaraDoomguyStrWeaponPowerItem", INTMAX);
             TakeInventory("ComplexDoom_HandGrenade", INTMAX);
+			TakeInventory("DGHasChainsaw", INTMAX);
+			TakeInventory("DGStrHasChainsaw", INTMAX);
 			TakeInventory("DGHasSuperShotgun", INTMAX);
 			TakeInventory("DGStrHasSuperShotgun", INTMAX);
 			TakeInventory("DGStrHasAutoShotgun", INTMAX);
@@ -2296,14 +2298,17 @@ Script "Samsara_ResetInventory" (int takexp)
 			TakeInventory("DGStrHasChaingun", INTMAX);
 			TakeInventory("DGStrHasFlamethrower", INTMAX);
 			TakeInventory("DGHasMinigun", INTMAX);
+			TakeInventory("DGStrHasMinigun", INTMAX);
 			TakeInventory("DGHasRocketLauncher", INTMAX);
 			TakeInventory("DGStrHasRocketLauncher", INTMAX);
 			TakeInventory("DGStrHasLandMines", INTMAX);
 			TakeInventory("DGHasGrenadeLauncher", INTMAX);
+			TakeInventory("DGStrHasGrenadeLauncher", INTMAX);
 			TakeInventory("DGHasPlasmaRifle", INTMAX);
 			TakeInventory("DGStrHasPlasmaRifle", INTMAX);
 			TakeInventory("DGStrHasStunnerRifle", INTMAX);
 			TakeInventory("DGHasRailGun", INTMAX);
+			TakeInventory("DGStrHasRailGun", INTMAX);
 			TakeInventory("DGHasBFG9000", INTMAX);
 			TakeInventory("Doom64_IHaveBFG9000", INTMAX);
 			TakeInventory("DGStrHasBFG9000", INTMAX);
@@ -3996,6 +4001,8 @@ script "Samsara_FillInventory" (void)
 
 		case CLASS_DOOM:
 			if (!CheckInventory("SamsaraDoomguyInDoom64CE")) { GiveInventory("SamsaraDoom64UnmakerArtifact",3); }
+			GiveInventory("DGHasChainsaw",1);
+			GiveInventory("DGStrHasChainsaw",1);
 			GiveInventory("DGHasSuperShotgun",1);
 			GiveInventory("DGStrHasSuperShotgun",1);
 			GiveInventory("DGStrHasAutoShotgun",1);
@@ -4003,14 +4010,17 @@ script "Samsara_FillInventory" (void)
 			GiveInventory("DGStrHasChaingun",1);
 			GiveInventory("DGStrHasFlamethrower",1);
 			GiveInventory("DGHasMinigun",1);
+			GiveInventory("DGStrHasMinigun",1);
 			GiveInventory("DGHasRocketLauncher",1);
 			GiveInventory("DGStrHasRocketLauncher",1);
 			GiveInventory("DGStrHasLandMines",1);
 			GiveInventory("DGHasGrenadeLauncher",1);
+			GiveInventory("DGStrHasGrenadeLauncher",1);
 			GiveInventory("DGHasPlasmaRifle",1);
 			GiveInventory("DGStrHasPlasmaRifle",1);
 			GiveInventory("DGStrHasStunnerRifle",1);
 			GiveInventory("DGHasRailGun",1);
+			GiveInventory("DGStrHasRailGun",1);
 			GiveInventory("DGHasBFG9000",1);
 			GiveInventory("Doom64_IHaveBFG9000",1);
 			GiveInventory("DGStrHasBFG9000",1);
@@ -4897,6 +4907,22 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 result = -1;
                 break;
 
+              case SLOT_CHAINSAW:
+                if (!CheckInventory(" Chainsaw "))
+                {
+                    GiveInventory(" Chainsaw ", 1);
+                    result = 1;
+                }
+
+                if (startmode != 0) { result = 1; }
+
+                if (result == 1)
+                {
+                    GiveInventory("DGHasChainsaw", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasChainsaw", 1); }
+                }
+                break;
+
               case SLOT_PISTOL:
                 hasweapon = CheckInventory(" Pistol ") || CheckInventory(" Rifle ");
 
@@ -5145,7 +5171,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasMinigun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasMinigun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasMinigun", 1); }
+                }
                 break;
 
               case SLOT_GRENADELAUNCHER:
@@ -5161,7 +5191,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasGrenadeLauncher", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasGrenadeLauncher", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasGrenadeLauncher", 1); }
+                }
                 break;
 
               case SLOT_RAILGUN:
@@ -5177,7 +5211,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasRailGun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasRailGun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasRailGun", 1); }
+                }
                 break;
 
               case SLOT_BFG10K:
@@ -5203,6 +5241,22 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
             {
               default:
                 result = -1;
+                break;
+
+              case SLOT_CHAINSAW:
+                if (!CheckInventory(" Chainsaw "))
+                {
+                    GiveInventory(" Chainsaw ", 1);
+                    result = 1;
+                }
+
+                if (startmode != 0) { result = 1; }
+
+                if (result == 1)
+                {
+                    GiveInventory("DGHasChainsaw", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasChainsaw", 1); }
+                }
                 break;
 
               case SLOT_SUPERSHOTGUN:
@@ -5378,7 +5432,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasMinigun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasMinigun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasMinigun", 1); }
+                }
                 break;
 
               case SLOT_GRENADELAUNCHER:
@@ -5394,7 +5452,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasGrenadeLauncher", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasGrenadeLauncher", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasGrenadeLauncher", 1); }
+                }
                 break;
 
               case SLOT_RAILGUN:
@@ -5410,7 +5472,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasRailGun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasRailGun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasRailGun", 1); }
+                }
                 break;
 
               case SLOT_BFG10K:
@@ -5436,6 +5502,22 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
             {
               default:
                 result = -1;
+                break;
+
+              case SLOT_CHAINSAW:
+                if (!CheckInventory(" Chainsaw "))
+                {
+                    GiveInventory(" Chainsaw ", 1);
+                    result = 1;
+                }
+
+                if (startmode != 0) { result = 1; }
+
+                if (result == 1)
+                {
+                    GiveInventory("DGHasChainsaw", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasChainsaw", 1); }
+                }
                 break;
 
               case SLOT_SUPERSHOTGUN:
@@ -5699,7 +5781,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasMinigun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasMinigun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasMinigun", 1); }
+                }
                 break;
 
               case SLOT_GRENADELAUNCHER:
@@ -5715,7 +5801,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasGrenadeLauncher", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasGrenadeLauncher", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasGrenadeLauncher", 1); }
+                }
                 break;
 
               case SLOT_RAILGUN:
@@ -5731,7 +5821,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasRailGun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasRailGun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasRailGun", 1); }
+                }
                 break;
 
               case SLOT_BFG10K:
@@ -5757,6 +5851,22 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
             {
               default:
                 result = -1;
+                break;
+
+              case SLOT_CHAINSAW:
+                if (!CheckInventory(" Chainsaw "))
+                {
+                    GiveInventory(" Chainsaw ", 1);
+                    result = 1;
+                }
+
+                if (startmode != 0) { result = 1; }
+
+                if (result == 1)
+                {
+                    GiveInventory("DGHasChainsaw", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasChainsaw", 1); }
+                }
                 break;
 
               case SLOT_SUPERSHOTGUN:
@@ -5930,7 +6040,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasMinigun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasMinigun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasMinigun", 1); }
+                }
                 break;
 
               case SLOT_GRENADELAUNCHER:
@@ -5946,7 +6060,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasGrenadeLauncher", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasMinigun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasMinigun", 1); }
+                }
                 break;
 
               case SLOT_RAILGUN:
@@ -5962,7 +6080,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
                 if (startmode != 0) { result = 1; }
 
-                if (result == 1) { GiveInventory("DGHasRailGun", 1); }
+                if (result == 1)
+                {
+                    GiveInventory("DGHasRailGun", 1);
+                    if (!CheckInventory("SamsaraDoomguyStrInStronghold")) { GiveInventory("DGStrHasRailGun", 1); }
+                }
                 break;
 
               case SLOT_BFG10K:
@@ -13741,25 +13863,71 @@ script "Samsara_SpawnSlotDropped" (int slot, int droptype, int standing, int com
         switch (slot)
         {
           case SLOT_FIST: slotweapon = "SamsaraFallbackMeleeDrop"; break;
-          case SLOT_CHAINSAW: slotweapon = "SamsaraSlotOneDrop"; break;
+
+          case SLOT_CHAINSAW:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotOneDrop"; break;
+              case 1: slotweapon = "SamsaraSlotOneDrop_Str"; break;
+            }
+            break;
+
           case SLOT_PISTOL: slotweapon = "SamsaraFallbackRangedDrop"; break;
           case SLOT_SHOTGUN: slotweapon = "SamsaraSlotTwoDrop"; break;
-          case SLOT_SUPERSHOTGUN: slotweapon = "SamsaraSlotThreeDrop"; break;
+
+          case SLOT_SUPERSHOTGUN:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotThreeDrop"; break;
+              case 1: slotweapon = "SamsaraSlotThreeDrop_Str"; break;
+            }
+            break;
+
           case SLOT_CHAINGUN:
             if (standing) { slotweapon = "SamsaraSlotFourDropStanding"; }
             else { slotweapon = "SamsaraSlotFourDrop"; }
             break;
-          case SLOT_MINIGUN: slotweapon = "SamsaraSlotFourSkulltagDrop"; break;
+
+          case SLOT_MINIGUN:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotFourSkulltagDrop"; break;
+              case 1: slotweapon = "SamsaraSlotFourSkulltagDrop_Str"; break;
+            }
+            break;
+
           case SLOT_ROCKETLAUNCHER: slotweapon = "SamsaraSlotFiveDrop"; break;
-          case SLOT_GRENADELAUNCHER: slotweapon = "SamsaraSlotFiveSkulltagDrop"; break;
-          case SLOT_PLASMARIFLE: slotweapon = "SamsaraSlotSixDrop"; break;
-          case SLOT_RAILGUN: slotweapon = "SamsaraSlotSixSkulltagDrop"; break;
+
+          case SLOT_GRENADELAUNCHER:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotFiveSkulltagDrop"; break;
+              case 1: slotweapon = "SamsaraSlotFiveSkulltagDrop_Str"; break;
+            }
+            break;
+
+          case SLOT_PLASMARIFLE:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotSixDrop"; break;
+              case 1: slotweapon = "SamsaraSlotSixDrop_Str"; break;
+            }
+            break;
+
+          case SLOT_RAILGUN:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotSixSkulltagDrop"; break;
+              case 1: slotweapon = "SamsaraSlotSixSkulltagDrop_Str"; break;
+            }
+            break;
 
           case SLOT_BFG9000:
             switch (compat)
             {
               default: slotweapon = "SamsaraSlotSevenDrop"; break;
               case 1: slotweapon = "SamsaraSlotSevenDrop_Doom64"; break;
+              case 2: slotweapon = "SamsaraSlotSevenDrop_Str"; break;
             }
             break;
             
@@ -13769,25 +13937,71 @@ script "Samsara_SpawnSlotDropped" (int slot, int droptype, int standing, int com
         switch (slot)
         {
           case SLOT_FIST: slotweapon = "SamsaraFallbackMeleeNoStay"; break;
-          case SLOT_CHAINSAW: slotweapon = "SamsaraSlotOneNoStay"; break;
+
+          case SLOT_CHAINSAW:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotOneNoStay"; break;
+              case 1: slotweapon = "SamsaraSlotOneNoStay_Str"; break;
+            }
+            break;
+
           case SLOT_PISTOL: slotweapon = "SamsaraFallbackRangedNoStay"; break;
           case SLOT_SHOTGUN: slotweapon = "SamsaraSlotTwoNoStay"; break;
-          case SLOT_SUPERSHOTGUN: slotweapon = "SamsaraSlotThreeNoStay"; break;
+
+          case SLOT_SUPERSHOTGUN:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotThreeNoStay"; break;
+              case 1: slotweapon = "SamsaraSlotThreeNoStay_Str"; break;
+            }
+            break;
+
           case SLOT_CHAINGUN:
             if (standing) { slotweapon = "SamsaraSlotFourNoStayStanding"; }
             else { slotweapon = "SamsaraSlotFourNoStay"; }
             break;
-          case SLOT_MINIGUN: slotweapon = "SamsaraSlotFourSkulltagNoStay"; break;
+
+          case SLOT_MINIGUN:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotFourSkulltagNoStay"; break;
+              case 1: slotweapon = "SamsaraSlotFourSkulltagNoStay_Str"; break;
+            }
+            break;
+
           case SLOT_ROCKETLAUNCHER: slotweapon = "SamsaraSlotFiveNoStay"; break;
-          case SLOT_GRENADELAUNCHER: slotweapon = "SamsaraSlotFiveSkulltagNoStay"; break;
-          case SLOT_PLASMARIFLE: slotweapon = "SamsaraSlotSixNoStay"; break;
-          case SLOT_RAILGUN: slotweapon = "SamsaraSlotSixSkulltagNoStay"; break;
+
+          case SLOT_GRENADELAUNCHER:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotFiveSkulltagNoStay"; break;
+              case 1: slotweapon = "SamsaraSlotFiveSkulltagNoStay_Str"; break;
+            }
+            break;
+
+          case SLOT_PLASMARIFLE:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotSixNoStay"; break;
+              case 1: slotweapon = "SamsaraSlotSixNoStay_Str"; break;
+            }
+            break;
+
+          case SLOT_RAILGUN:
+            switch (compat)
+            {
+              default: slotweapon = "SamsaraSlotSixSkulltagNoStay"; break;
+              case 1: slotweapon = "SamsaraSlotSixSkulltagNoStay_Str"; break;
+            }
+            break;
 
           case SLOT_BFG9000:
             switch (compat)
             {
               default: slotweapon = "SamsaraSlotSevenNoStay"; break;
               case 1: slotweapon = "SamsaraSlotSevenNoStay_Doom64"; break;
+              case 2: slotweapon = "SamsaraSlotSevenNoStay_Str"; break;
             }
             break;
 
