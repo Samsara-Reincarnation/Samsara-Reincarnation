@@ -1,9 +1,13 @@
+actor SamsaraSpaceActive : Boolean {}
+
 actor SamsaraSpaceReady: Trigger
 {
     States
     {
       Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraSpaceActive",1,"PickupStop")
         TNT1 A 0 A_ChangeFlag("NOINTERACTION",true)
+        TNT1 A 0 A_GiveInventory("SamsaraSpaceActive")
         stop
     }
 }
@@ -13,8 +17,11 @@ actor SamsaraSpaceRelease: Trigger
     States
     {
       Pickup:
-      TNT1 A 0 A_ChangeFlag("NOINTERACTION",false)
-      stop
+        TNT1 A 0 A_JumpIfInventory("SamsaraSpaceActive",1,1)
+        stop
+        TNT1 A 0 A_ChangeFlag("NOINTERACTION",false)
+        TNT1 A 0 A_TakeInventory("SamsaraSpaceActive")
+        stop
     }
 }
 
