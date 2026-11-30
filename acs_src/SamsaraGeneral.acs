@@ -19696,6 +19696,37 @@ script "SamsaraEquipmentStartCall" (int type, int respawning)
     }
 }
 
+script "SamsaraWeaponGiveAmmoHack" (int weapontype)
+{
+    str weaponname = "Placeholder", ammoname = "Placeholder";
+    int curammo = 0;
+
+    switch (weapontype)
+    {
+      case 0:
+       weaponname = " Minigun ";
+       ammoname = "Clip";
+       break;
+
+      case 1:
+       weaponname = "Homing Rocket Launcher";
+       ammoname = "RocketAmmo";
+       break;
+
+      case 2:
+       weaponname = "Plasma Repeater";
+       ammoname = "Cell";
+       break;
+
+      default:
+       terminate;
+    }
+
+    curammo = CheckInventory(ammoname);
+    GiveInventory(weaponname, 1);
+    SetInventory(ammoname, curammo);
+}
+
 script "SamsaraWeaponAmmoPickup" (int ammotype, int amount, int dropped, int extra)
 {
     int currentiwad = GetCVar("samsara_currentgame");
