@@ -16,13 +16,14 @@ actor "Taser" : Corridor7WeaponBase
 
       Ready:
         C7PS A 1 A_WeaponReady
+      ReadyFromFire:
         C7P1 A 1 A_WeaponReady
         C7P2 A 1 A_WeaponReady
         C7P3 A 1 A_WeaponReady
         C7P4 A 1 A_WeaponReady
         C7P5 A 1 A_WeaponReady
         C7P6 A 1 A_WeaponReady
-        loop
+        goto Ready
 
       Fire:
         C7PS B 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
@@ -31,6 +32,7 @@ actor "Taser" : Corridor7WeaponBase
         C7P3 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         C7P4 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         C7P5 C 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
+        TNT1 A 0 A_GunFlash
         TNT1 A 0 A_GiveInventory("SamsaraCorridor7TaserAttackHandler")
         C7P6 D 1 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         C7PS D 1 Bright A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
@@ -42,7 +44,7 @@ actor "Taser" : Corridor7WeaponBase
         C7P6 F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         C7PS F 1 A_WeaponReady(WRF_NOSWITCH|WRF_NOFIRE)
         TNT1 A 0 A_ReFire
-        goto Ready+1
+        goto ReadyFromFire
 
       AltFire:
         C7PS A 0
