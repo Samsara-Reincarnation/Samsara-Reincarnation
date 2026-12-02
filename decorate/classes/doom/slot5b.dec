@@ -33,9 +33,6 @@ actor "Land Mine Layer" : Weapon
 
 	// Unpowered
 	Deselect:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"DeselectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"DeselectPowered")
-	DeselectContinue:
 		TNT1 A 0 A_Lower
 		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"DeselectAmmo")
 		TNT1 A 0 A_JumpIfInventory("DoomguyStrMines",1,"DeselectAmmo")
@@ -50,9 +47,6 @@ actor "Land Mine Layer" : Weapon
 		goto Deselect
 
 	Select:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"SelectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"SelectPowered")
-	SelectContinue:
 		TNT1 A 0 A_Raise
 		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"SelectAmmo")
 		TNT1 A 0 A_JumpIfInventory("DoomguyStrMines",1,"SelectAmmo")
@@ -113,14 +107,6 @@ actor "Land Mine Layer" : Weapon
 		goto Ready
 
 	// Powered
-	DeselectPowered:
-		TNT1 A 0 A_Lower
-		goto DeselectContinue
-
-	SelectPowered:
-		TNT1 A 0 A_Raise
-		goto SelectContinue
-
 	FirePowered:
 		TNT1 A 3
 		TNT1 A 6 A_GiveInventory("SamsaraDoomguyStrLandMineLayerPoweredPrimaryAttackHandler")

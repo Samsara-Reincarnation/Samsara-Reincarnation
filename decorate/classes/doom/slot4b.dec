@@ -57,20 +57,14 @@ actor " Flamer " : Weapon
 		loop
 
 	Deselect:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"DeselectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"DeselectPowered")
-	DeselectContinue:
 		TNT1 A 0 A_Lower
 		SFLG A 1 A_Lower
-		goto Deselect
+		loop
 
 	Select:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"SelectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"SelectPowered")
-	SelectContinue:
 		TNT1 A 0 A_Raise
 		SFLG A 1 A_Raise
-		goto Select
+		loop
 
 	Fire:
 		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrFlamethrowerAttackAmount") // reset
@@ -108,14 +102,6 @@ actor " Flamer " : Weapon
 	ReadyPowered:
 		SFLG A 1 A_WeaponReady
 		goto Ready
-
-	DeselectPowered:
-		TNT1 A 0 A_Lower
-		goto DeselectContinue
-
-	SelectPowered:
-		TNT1 A 0 A_Raise
-		goto SelectContinue
 
 	FirePoweredLoop:
 		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FirePoweredLoopAttack")

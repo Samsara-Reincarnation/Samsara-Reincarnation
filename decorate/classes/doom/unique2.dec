@@ -33,21 +33,15 @@ actor "Plasma Repeater" : Weapon
 	// Unpowered
 	Deselect:
 		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrRepeaterHeatAmount")
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"DeselectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"DeselectPowered")
-	DeselectContinue:
 		TNT1 A 0 A_Lower
 		REPG I 1 A_Lower
-		goto Deselect
+		loop
 
 	Select:
 		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrRepeaterHeatAmount")
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"SelectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"SelectPowered")
-	SelectContinue:
 		TNT1 A 0 A_Raise
 		REPG I 1 A_Raise
-		goto Select
+		loop
 
 	Fire:
 		REPG I 4 A_PlaySound("doomguy/stronghold/repidl")
@@ -113,14 +107,6 @@ actor "Plasma Repeater" : Weapon
 		goto LightDone
 
 	// Powered
-	DeselectPowered:
-		TNT1 A 0 A_Lower
-		goto DeselectContinue
-
-	SelectPowered:
-		TNT1 A 0 A_Raise
-		goto SelectContinue
-
 	HoldPowered1:
 		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrRepeaterPoweredAttackAmount") // reset
 	HoldPowered1Loop1:

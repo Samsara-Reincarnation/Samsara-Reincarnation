@@ -28,21 +28,15 @@ actor "Stunner Rifle" : PlasmaRifle
 	// Unpowered
 	Deselect:
 		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrStunnerRifleReadySoundStopper")
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"DeselectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"DeselectPowered")
-	DeselectContinue:
 		TNT1 A 0 A_Lower
 		STPO E 1 A_Lower
-		goto Deselect
+		loop
 
 	Select:
 		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrStunnerRifleReadySoundCheck")
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"SelectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"SelectPowered")
-	SelectContinue:
 		TNT1 A 0 A_Raise
 		STPO E 1 A_Raise
-		goto Select
+		loop
 
 	Fire:
 		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrStunnerRifleReadySoundStopper")
@@ -63,14 +57,6 @@ actor "Stunner Rifle" : PlasmaRifle
 		goto LightDone
 
 	// Powered
-	DeselectPowered:
-		TNT1 A 0 A_Lower
-		goto DeselectContinue
-
-	SelectPowered:
-		TNT1 A 0 A_Raise
-		goto SelectContinue
-
 	FirePowered:
 		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrStunnerRiflePoweredAttackHandler")
 		STPO FGH 3 Bright

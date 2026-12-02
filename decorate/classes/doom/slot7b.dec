@@ -672,22 +672,15 @@ actor "Pyro Cannon" : Weapon
 		PYRG H 1 A_WeaponReady
 		loop
 
-	// Unpowered
 	Deselect:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"DeselectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"DeselectPowered")
-	DeselectContinue:
 		TNT1 A 0 A_Lower
 		PYRG H 1 A_Lower
-		goto Deselect
+		loop
 
 	Select:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"SelectPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"SelectPowered")
-	SelectContinue:
 		TNT1 A 0 A_Raise
 		PYRG H 1 A_Raise
-		goto Select
+		loop
 
 	Fire:
 		PYRG H 5
@@ -702,15 +695,6 @@ actor "Pyro Cannon" : Weapon
 		TNT1 A 10 A_Light2
 		TNT1 A 15 A_Light1
 		goto LightDone
-
-	// Powered
-	DeselectPowered:
-		TNT1 A 0 A_Lower
-		goto DeselectContinue
-
-	SelectPowered:
-		TNT1 A 0 A_Raise
-		goto SelectContinue
 	}
 }
 
