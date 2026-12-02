@@ -830,8 +830,16 @@ actor "Soundboard - Doug Huggem" : DukeSoundbox
 	States
 	{
 	Use:
+		TNT1 A 0 A_JumpIfInventory("DukeLegacyVoices", 1, "ActuallyOldDuke")
 		TNT1 A 0 A_JumpIfInventory("DukeTauntCooldown", 1, "UseStop")
 		TNT1 A 0 A_PlaySound("doug/huggem", CHAN_7)
+		TNT1 A 0 A_GiveInventory("DukeTauntCooldown", 5)
+		TNT1 A 0 ACS_NamedExecuteAlways("DukeTauntCooldown")
+		fail
+
+	ActuallyOldDuke:
+		TNT1 A 0 A_JumpIfInventory("DukeTauntCooldown", 1, "UseStop")
+		TNT1 A 0 A_PlaySound("doug/old_huggem", CHAN_7)
 		TNT1 A 0 A_GiveInventory("DukeTauntCooldown", 5)
 		TNT1 A 0 ACS_NamedExecuteAlways("DukeTauntCooldown")
 		fail
