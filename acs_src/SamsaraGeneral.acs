@@ -11734,10 +11734,18 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                     {
                       case SLOT_UNIQUE1:
                         if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasHomingRocketLauncher", 1); }
+                        else
+                        {
+                            if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                        }
                         break;
 
                       case SLOT_UNIQUE2:
                         if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasPlasmaRepeater", 1); }
+                        else
+                        {
+                            if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                        }
                         break;
 
                       case SLOT_UNIQUE3:
@@ -11776,10 +11784,18 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                     {
                       case SLOT_UNIQUE1:
                         if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasHomingRocketLauncher", 1); }
+                        else
+                        {
+                            if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                        }
                         break;
 
                       case SLOT_UNIQUE2:
                         if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasPlasmaRepeater", 1); }
+                        else
+                        {
+                            if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                        }
                         break;
 
                       case SLOT_UNIQUE3:
@@ -11822,6 +11838,12 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                     }
 
                     if (startmode <= -1) { GiveInventory("RocketAmmo", GetAmmoCapacity("RocketAmmo")); }
+                } else {
+                    if (CheckInventory("SamsaraDoomguyStrWeaponPowerItem") < 3)
+                    {
+                        GiveInventory("SamsaraDoomguyStrWeaponPowerItem", 1);
+                        result = 1;
+                    }
                 }
 
                 if (startmode != 0) { result = 1; }
@@ -11829,12 +11851,23 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                 if (result == 1)
                 {
                     if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasHomingRocketLauncher", 1); }
-
-                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    else
                     {
-                        SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 10);
-                        SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
-                        SetInventory("SamsaraMiscPickupDisplayExtraDropped1", 0);
+                        if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                    }
+
+                    if (startmode == 0)
+                    {
+                        if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                        {
+                            SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 10);
+                            SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
+                            SetInventory("SamsaraMiscPickupDisplayExtraDropped1", 0);
+                        } else {
+                            SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 12);
+                            SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
+                            SetInventory("SamsaraMiscPickupDisplayExtraDropped1", 0);
+                        }
                     }
                 }
                 break;
@@ -11842,7 +11875,8 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
               case SLOT_UNIQUE2:
                 if (startmode == 0)
                 {
-                    if (CheckInventory("Homing Rocket Launcher") && CheckInventory("Plasma Repeater") &&
+                    if (CheckInventory("SamsaraDoomguyStrInStronghold")) {} // always treated as weapon powerup kit
+                    else if (CheckInventory("Homing Rocket Launcher") && CheckInventory("Plasma Repeater") &&
                         CheckInventory("RocketAmmo") >= GetAmmoCapacity("RocketAmmo") && CheckInventory("Cell") >= GetAmmoCapacity("Cell"))
                     {} // if maxed out on everything, treat this unique as the giver
                     else if (CheckInventory("Plasma Repeater") && CheckInventory("Cell") >= GetAmmoCapacity("Cell")) { break; } // allow smart pickup to skip this unique
@@ -11867,6 +11901,12 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                     }
 
                     if (startmode <= -1) { GiveInventory("Cell", GetAmmoCapacity("Cell")); }
+                } else {
+                    if (CheckInventory("SamsaraDoomguyStrWeaponPowerItem") < 3)
+                    {
+                        GiveInventory("SamsaraDoomguyStrWeaponPowerItem", 1);
+                        result = 1;
+                    }
                 }
 
                 if (startmode != 0) { result = 1; }
@@ -11874,12 +11914,23 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                 if (result == 1)
                 {
                     if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasPlasmaRepeater", 1); }
-
-                    if (startmode == 0 && !CheckInventory("SamsaraDoomguyStrInStronghold"))
+                    else
                     {
-                        SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 11);
-                        SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
-                        SetInventory("SamsaraMiscPickupDisplayExtraDropped1", 0);
+                        if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                    }
+
+                    if (startmode == 0)
+                    {
+                        if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
+                        {
+                            SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 11);
+                            SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
+                            SetInventory("SamsaraMiscPickupDisplayExtraDropped1", 0);
+                        } else {
+                            SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 12);
+                            SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
+                            SetInventory("SamsaraMiscPickupDisplayExtraDropped1", 0);
+                        }
                     }
                 }
                 break;
@@ -11887,7 +11938,8 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
               case SLOT_UNIQUE3:
                 if (startmode == 0)
                 {
-                    if (CheckInventory("Homing Rocket Launcher") && CheckInventory("Plasma Repeater") &&
+                    if (CheckInventory("SamsaraDoomguyStrInStronghold")) {} // always treated as weapon powerup kit
+                    else if (CheckInventory("Homing Rocket Launcher") && CheckInventory("Plasma Repeater") &&
                         CheckInventory("RocketAmmo") >= GetAmmoCapacity("RocketAmmo") && CheckInventory("Cell") >= GetAmmoCapacity("Cell") &&
                         CheckInventory("SamsaraDoomguyStrWeaponPowerItem") >= 3)
                     {} // if maxed out on everything, treat this unique as the giver
@@ -11949,10 +12001,18 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                     {
                       case SLOT_UNIQUE1:
                         if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasHomingRocketLauncher", 1); }
+                        else
+                        {
+                            if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                        }
                         break;
 
                       case SLOT_UNIQUE2:
                         if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0) { GiveInventory("DGStrHasPlasmaRepeater", 1); }
+                        else
+                        {
+                            if (CheckInventory("DGStrHasWPK") < 3) { GiveInventory("DGStrHasWPK", 1); }
+                        }
                         break;
 
                       case SLOT_UNIQUE3:
