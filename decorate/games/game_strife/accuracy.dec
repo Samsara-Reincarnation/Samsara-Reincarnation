@@ -124,11 +124,18 @@ actor DoomStrifeUnique1 : Trigger
         goto PickupMessageInitDone
 
       PickupMessageInitStronghold:
-        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupMessageInitDone")
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupMessageInitStrongholdInStronghold")
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraChoice1")
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraLoadout1")
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraDropped1")
         TNT1 A 0 A_GiveInventory("SamsaraMiscPickupDisplayExtraChoice1",10)
+        goto PickupMessageInitDone
+
+      PickupMessageInitStrongholdInStronghold:
+        TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraChoice1")
+        TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraLoadout1")
+        TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraDropped1")
+        TNT1 A 0 A_GiveInventory("SamsaraMiscPickupDisplayExtraChoice1",12)
         goto PickupMessageInitDone
 
       PickupMessageInitDone:
@@ -143,13 +150,17 @@ actor DoomStrifeUnique1 : Trigger
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"PickupStronghold")
         TNT1 A 0 A_Jump(256,"PickupNotStronghold") // for inheriting actors
       PickupNotStronghold:
-        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupStop")
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupNotStrongholdInStronghold")
         TNT1 A 0 A_JumpIfInventory("DGStrHasHomingRocketLauncher",1,"PickupStop")
         TNT1 A 0 A_GiveInventory("DGStrHasHomingRocketLauncher")
         stop
 
+      PickupNotStrongholdInStronghold:
+        TNT1 A 0 A_GiveInventory("DGStrHasWPK")
+        stop
+
       PickupStronghold:
-        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupStop")
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupStrongholdInStronghold")
         TNT1 A 0 A_JumpIfInventory("DGStrHasHomingRocketLauncher",1,"PickupStrongholdFill")
         TNT1 A 0 A_GiveInventory("Homing Rocket Launcher")
         TNT1 A 0 A_GiveInventory("DGStrHasHomingRocketLauncher")
@@ -157,6 +168,11 @@ actor DoomStrifeUnique1 : Trigger
 
       PickupStrongholdFill:
         TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraStrifeAccuracyAmmoFiller", 2)
+        stop
+
+      PickupStrongholdInStronghold:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrWeaponPowerItem")
+        TNT1 A 0 A_GiveInventory("DGStrHasWPK")
         stop
     }
 }
@@ -166,7 +182,7 @@ actor DoomStrifeUnique2 : DoomStrifeUnique1
     States
     {
       PickupMessageInitStronghold:
-        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupMessageInitDone")
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupMessageInitStrongholdInStronghold")
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraChoice1")
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraLoadout1")
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraDropped1")
@@ -174,13 +190,13 @@ actor DoomStrifeUnique2 : DoomStrifeUnique1
         goto PickupMessageInitDone
 
       PickupNotStronghold:
-        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupStop")
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupNotStrongholdInStronghold")
         TNT1 A 0 A_JumpIfInventory("DGStrHasPlasmaRepeater",1,"PickupStop")
         TNT1 A 0 A_GiveInventory("DGStrHasPlasmaRepeater")
         stop
 
       PickupStronghold:
-        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupStop")
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupStrongholdInStronghold")
         TNT1 A 0 A_JumpIfInventory("DGStrHasPlasmaRepeater",1,"PickupStrongholdFill")
         TNT1 A 0 A_GiveInventory("Plasma Repeater")
         TNT1 A 0 A_GiveInventory("DGStrHasPlasmaRepeater")
@@ -197,20 +213,13 @@ actor DoomStrifeUnique3 : DoomStrifeUnique1
     States
     {
       PickupMessageInitStronghold:
-        TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraChoice1")
-        TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraLoadout1")
-        TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraDropped1")
-        TNT1 A 0 A_GiveInventory("SamsaraMiscPickupDisplayExtraChoice1",12)
-        goto PickupMessageInitDone
+        goto PickupMessageInitStrongholdInStronghold
 
       PickupNotStronghold:
-        TNT1 A 0 A_GiveInventory("DGStrHasWPK")
-        stop
+        goto PickupNotStrongholdInStronghold
 
       PickupStronghold:
-        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrWeaponPowerItem")
-        TNT1 A 0 A_GiveInventory("DGStrHasWPK")
-        stop
+        goto PickupStrongholdInStronghold
     }
 }
 
