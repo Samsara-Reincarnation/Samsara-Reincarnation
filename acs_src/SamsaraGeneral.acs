@@ -2144,9 +2144,16 @@ Script "Samsara_Laser" (int type, int space, int height) clientside
 	int xoff = sin(GetActorAngle(0)) * horz;
 	int yoff = cos(GetActorAngle(0)) * horz;
 
+	int viewheight = 0;
+	if (ClassifyActor(0) & ACTOR_PLAYER)
+	{
+	viewheight = GetActorViewHeight(0) - 46.0;
+	}
+
 	x = GetActorX(0) + xoff;
 	y = GetActorY(0) + yoff;
-	z = GetActorZ(0) + height*1.0;
+	z = GetActorZ(0) + viewheight + height*1.0;
+	
 
 	int vectorx = tx - x;
 	int vectory = ty - y;

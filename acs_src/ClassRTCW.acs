@@ -1148,9 +1148,12 @@ Script "RTCW_TeslaArcing" (int tx, int ty, int tz, int user) clientside
 
 	//PrintBold(s:"X Coordinate: ", f:xoff, s:", Y Coordinate: ", f:yoff);
 
+	int viewheight = GetActorViewHeight(0) - 46.0;
+	//PrintBold(s:"view height: ", f:viewheight);
+
 	x = GetActorX(0) + xoff;
 	y = GetActorY(0) - yoff;
-	z = GetActorZ(0) + (height * 1.0) + (-i * sin(GetActorPitch(0)));
+	z = GetActorZ(0) + viewheight + (height * 1.0) + (-i * sin(GetActorPitch(0)));
 
 	int vectorx = tx - x;
 	int vectory = ty - y;
@@ -1215,6 +1218,8 @@ Script "RTCW_FlamethrowerTracer" (int soundtype)
 	SetActivator(0,AAPTR_Tracer);
 
 	int requiredIgnition = ClassifyActor(0) & ACTOR_Player || ClassifyActor(0) & ACTOR_Bot ? 6 : CheckFlag(0,"NOBLOOD") ? 18 : 9;
+	
+	int viewheight = GetActorViewHeight(0) - 46.0;
 
 	int actorClass = ClassifyActor(0);
 	if(!(actorClass & ACTOR_ALIVE) && !(actorClass & ACTOR_MONSTER || (!isSinglePlayer() && !isCoop() && (isPlayerOrBot(0) || GetActorProperty(0, APROP_FRIENDLY)))))
@@ -1234,8 +1239,8 @@ Script "RTCW_FlamethrowerTracer" (int soundtype)
 				GiveInventory("RTCW_FlamethrowerBurnt",1);
 				GiveInventory("RTCW_FlamethrowerStacker",1);
 				int burnerTid = UniqueTid();
-				if (soundtype >= 2) { SpawnForced("RTCW_FlamethrowerBurnerSoundET",GetActorX(0),GetActorY(0),GetActorZ(0),burnerTid); }
-				else { SpawnForced("RTCW_FlamethrowerBurner",GetActorX(0),GetActorY(0),GetActorZ(0),burnerTid); }
+				if (soundtype >= 2) { SpawnForced("RTCW_FlamethrowerBurnerSoundET",GetActorX(0),GetActorY(0),GetActorZ(0)+viewheight,burnerTid); }
+				else { SpawnForced("RTCW_FlamethrowerBurner",GetActorX(0),GetActorY(0),GetActorZ(0)+viewheight,burnerTid); }
 				SetActivator(myTid,AAPTR_Target);
 				SetPointerExt(AAPTR_Target,0,burnerTid);
 				SetActivator(myTid,AAPTR_Tracer);
@@ -1298,9 +1303,11 @@ Script "RTCW_FlamethrowerStreamRotate" (int space, int height, int user, int sou
 
 	//PrintBold(s:"X Coordinate: ", f:xoff, s:", Y Coordinate: ", f:yoff);
 
+	int viewheight = GetActorViewHeight(0) - 46.0;
+
 	x = GetActorX(0) + xoff;
 	y = GetActorY(0) - yoff;
-	z = GetActorZ(0) + (height * 1.0) + (-i * sin(GetActorPitch(0)));
+	z = GetActorZ(0) + viewheight + (height * 1.0) + (-i * sin(GetActorPitch(0)));
 
 	int vectorx = tx - x;
 	int vectory = ty - y;
