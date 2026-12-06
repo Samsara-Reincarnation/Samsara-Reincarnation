@@ -1,0 +1,30 @@
+Actor IPOGWeapon : Weapon
+{
+	Inventory.RestrictedTo "POGreedPlayer"
+	Inventory.PickupSound "greed/pickup"
+	Weapon.BobStyle Inverse
+	Weapon.BobSpeed 0.58
+	Weapon.BobRangeX 1.1
+	Weapon.BobRangeY 0.1
+	+UNDROPPABLE
+	+NOALERT
+	+FLOORCLIP
+	States
+	{
+		Deselect:
+			"####" "###" 0 A_Lower
+			"####" "#" 1 A_Lower
+			loop
+		Select:
+			"####" "###" 0 A_Raise
+			"####" "#" 1 A_Raise
+			loop
+		Ready:
+			TNT1 A 0 A_TakeInventory("IPOGWeapon")
+			TNT1 A 1 A_WeaponReady
+			loop
+		Fire:
+			TNT1 A 1
+			goto Ready
+	}
+}

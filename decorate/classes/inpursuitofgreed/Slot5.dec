@@ -1,22 +1,14 @@
-Actor " Fast Rocket Launcher " : Weapon
+Actor " Fast Rocket Launcher " : IPOGWeapon
 {
 	Weapon.Slotnumber 5
-	Weapon.SelectionOrder 2000
-	Weapon.BobStyle Inverse
-	Weapon.BobSpeed 0.58
-	Weapon.BobRangeX 1.1
-	Weapon.BobRangeY 0.1	
+	Weapon.SelectionOrder 2000	
 	Inventory.Pickupmessage "You got a not-so-fast Rocket Launcher!"
-	Inventory.Pickupsound "greed/pickup"
 	Weapon.AmmoType "RocketAmmo"
     Weapon.AmmoUse 1
     Weapon.AmmoGive 5
-	scale 0.9
 	Tag "Rocket Launcher"
 	Obituary "$SAMSARA_IPOG_OB_SLOT5"
-    Inventory.RestrictedTo "POGreedPlayer"
-	+WEAPON.NOALERT
-	states
+	States
 	{
 	Spawn:
 		GW50 Z -1
@@ -25,33 +17,24 @@ Actor " Fast Rocket Launcher " : Weapon
 		GW50 A 1 A_WeaponReady
 		loop
 	Select:
-		TNT1 AAA 0 A_Raise
-		GW50 A 1 A_Raise
-		Loop
+		GW50 A 0
+		goto Super::Select
 	Deselect:
-		TNT1 AAA 0 A_Lower
-		GW50 A 1 A_Lower
-		Loop
+		GW50 A 0
+		goto Super::Deselect
 	Fire:
+		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStart")
+		TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,"FireStart")
+		goto NoAmmoSwitch
+	FireStart:
 		TNT1 A 0 A_AlertMonsters
 		TNT1 A 0 A_GunFlash("FakeFlash")
-		GW50 A 0 A_JumpIfInventory("SPModeOn",1,"CoopFire")
-		GW50 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopFire")
-		GW50 B 0 bright A_PlayWeaponSound("greed/rocket")
-		GW50 B 3 bright A_FireCustomMissile("PGRocket",0,1,0,0)
+		GW50 B 3 bright A_GiveInventory("SamsaraIPOGRocketLauncherAttackHandler")
 		GW50 C 4
 		GW50 B 4
 		GW50 A 12
 		GW50 A 0 A_Refire
 		goto Ready
-	CoopFire:
-		GW50 B 0 bright A_PlayWeaponSound("greed/rocket")
-		GW50 B 3 bright A_FireCustomMissile("PGRocketCoop",0,1,0,0)
-		GW50 C 4
-		GW50 B 4
-		GW50 A 12
-		GW50 A 0 A_Refire
-		Goto Ready
 	FakeFlash:
 		TNT1 A 1
 		Stop
@@ -60,7 +43,37 @@ Actor " Fast Rocket Launcher " : Weapon
 		Goto Ready	
 		TNT1 A 0 A_GiveInventory("IPOGGrenadeThrower", 1)
 		Goto Ready			
+	NoAmmoSwitch:
+		TNT1 A 0 A_ClearReFire
+		TNT1 A 0 A_SelectWeapon(" Aldus Pistol ")
+		goto Deselect
 	}
+}
+
+actor SamsaraIPOGRocketLauncherAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+		TNT1 A 0 A_PlayWeaponSound("greed/rocket")
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireCustomMissile("PGRocket",0,0)
+		stop
+      PickupAttackCoop:
+		TNT1 A 0 A_FireCustomMissile("PGRocketCoop",0,0)
+		stop
+    }
 }
 
 Actor PGRocket
@@ -178,7 +191,8 @@ Actor PGRocketSmallPuff
 	}
 }
 
-Actor PGRocketCoop : PGRocket {	
+Actor PGRocketCoop : PGRocket
+{	
 	+THRUSPECIES 
 	Species "Player" 
 	+DONTHARMCLASS 

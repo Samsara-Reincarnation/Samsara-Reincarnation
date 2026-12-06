@@ -1,22 +1,14 @@
-Actor " Plasma Shotgun " : Weapon
+Actor " Plasma Shotgun " : IPOGWeapon
 {
 	Weapon.Slotnumber 3
 	Weapon.SelectionOrder 3500
-	Weapon.BobStyle Inverse
-	Weapon.BobSpeed 0.58
-	Weapon.BobRangeX 1.1
-	Weapon.BobRangeY 0.1	
 	Inventory.Pickupmessage "You got the Energy Shotgun!"
-	Inventory.Pickupsound "greed/pickup"
 	Weapon.AmmoType "Shell"
     Weapon.AmmoUse 1
     Weapon.AmmoGive 8
-	scale 0.65
 	Obituary "$SAMSARA_IPOG_OB_SLOT3"
-    Inventory.RestrictedTo "POGreedPlayer"
     Tag "Plasma Shotgun"
-	+WEAPON.NOALERT
-	states
+	States
 	{
 	Spawn:
 		GW20 Z -1
@@ -25,46 +17,69 @@ Actor " Plasma Shotgun " : Weapon
 		GW20 A 1 A_WeaponReady
 		loop
 	Select:
-		TNT1 AAA 0 A_Raise
-		GW20 A 1 A_Raise
-		Loop
+		GW20 A 0 A_Raise
+		goto Super::Select
 	Deselect:
-		TNT1 AAA 0 A_Lower
-		GW20 A 1 A_Lower
-		Loop	
+		GW20 A 0 A_Lower
+		goto Super::Deselect	
 	Fire:
+		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStart")
+		TNT1 A 0 A_JumpIfInventory("Shell",1,"FireStart")
+		goto NoAmmoSwitch
+	FireStart:
 		TNT1 A 0 A_AlertMonsters
 		TNT1 A 0 A_GunFlash("FakeFlash")
-		GW20 A 0 A_JumpIfInventory("SPModeOn",1,"CoopFire")
-		GW20 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopFire")
 		GW20 A 10 bright A_PlayWeaponSound("greed/plasmashot")
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-8,0,-2,0)
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-4,0,-1,0)
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",4,0,1,0)
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",8,0,2,0)
-		GW20 B 0 bright A_FireCustomMissile("PGShotgunPlasmaBall",0,1,0,0)
+		GW20 B 0 bright A_GiveInventory("SamsaraIPOGPlasmaShotgunAttackHandler")
 		GW20 B 9 bright
 		GW20 A 10
 		goto Ready
-	CoopFire:
-		GW20 A 10 bright A_PlayWeaponSound("greed/plasmashot")
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-8,0,-2,0)
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-4,0,-1,0)
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",4,0,1,0)
-		GW20 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",8,0,2,0)
-		GW20 B 0 bright A_FireCustomMissile("PGShotgunPlasmaBallCoop",0,1,0,0)
-		GW20 B 9 bright
-		GW20 A 10	
-		goto Ready
 	FakeFlash:
 		TNT1 A 1
-		Stop
+		stop
 	AltFire:
 		TNT1 A 0 A_JumpIfInventory("IPOGGrenadeToken", 1, 1)
-		Goto Ready
+		goto Ready
 		TNT1 A 0 A_GiveInventory("IPOGGrenadeThrower", 1)
-		Goto Ready		
+		goto Ready
+	NoAmmoSwitch:
+        TNT1 A 0 A_ClearReFire
+        TNT1 A 0 A_SelectWeapon(" Aldus Pistol ")
+        goto Deselect
 	}
+}
+
+actor SamsaraIPOGPlasmaShotgunAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Shell",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Shell",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+	  	TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-8,0,-2,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-4,0,-1,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",4,0,1,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",8,0,2,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",0,1,0,0)
+		stop
+      PickupAttackCoop:
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-8,0,-2,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-4,0,-1,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",4,0,1,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",8,0,2,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",0,1,0,0)
+		stop
+    }
 }
 
 Actor PGShotgunPlasmaBall
