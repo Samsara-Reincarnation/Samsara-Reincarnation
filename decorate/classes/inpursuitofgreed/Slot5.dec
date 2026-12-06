@@ -23,30 +23,16 @@ Actor " Fast Rocket Launcher " : IPOGWeapon
 		GW50 A 0
 		goto Super::Deselect
 	Fire:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStart")
-		TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,"FireStart")
-		goto NoAmmoSwitch
-	FireStart:
 		TNT1 A 0 A_AlertMonsters
 		TNT1 A 0 A_GunFlash("FakeFlash")
 		GW50 B 3 bright A_GiveInventory("SamsaraIPOGRocketLauncherAttackHandler")
-		GW50 C 4
-		GW50 B 4
+		GW50 CB 4
 		GW50 A 12
 		GW50 A 0 A_Refire
 		goto Ready
 	FakeFlash:
 		TNT1 A 1
 		Stop
-	AltFire:
-		TNT1 A 0 A_JumpIfInventory("IPOGGrenadeToken", 1, 1)
-		Goto Ready	
-		TNT1 A 0 A_GiveInventory("IPOGGrenadeThrower", 1)
-		Goto Ready			
-	NoAmmoSwitch:
-		TNT1 A 0 A_ClearReFire
-		TNT1 A 0 A_SelectWeapon(" Aldus Pistol ")
-		goto Deselect
 	}
 }
 
@@ -64,14 +50,15 @@ actor SamsaraIPOGRocketLauncherAttackHandler : Trigger
 
       // Attack stuff
       PickupAttack:
-		TNT1 A 0 A_PlayWeaponSound("greed/rocket")
+		TNT1 A 0 A_PlaySound("greed/rocket",CHAN_WEAPON)
 		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
 		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
       PickupAttackDM:
-		TNT1 A 0 A_FireCustomMissile("PGRocket",0,0)
+		TNT1 A 0 A_FireCustomMissile("PGRocket",0,false)
 		stop
+
       PickupAttackCoop:
-		TNT1 A 0 A_FireCustomMissile("PGRocketCoop",0,0)
+		TNT1 A 0 A_FireCustomMissile("PGRocketCoop",0,false)
 		stop
     }
 }

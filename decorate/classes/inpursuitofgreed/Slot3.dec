@@ -17,35 +17,21 @@ Actor " Plasma Shotgun " : IPOGWeapon
 		GW20 A 1 A_WeaponReady
 		loop
 	Select:
-		GW20 A 0 A_Raise
+		GW20 A 0
 		goto Super::Select
 	Deselect:
-		GW20 A 0 A_Lower
+		GW20 A 0
 		goto Super::Deselect	
 	Fire:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStart")
-		TNT1 A 0 A_JumpIfInventory("Shell",1,"FireStart")
-		goto NoAmmoSwitch
-	FireStart:
 		TNT1 A 0 A_AlertMonsters
 		TNT1 A 0 A_GunFlash("FakeFlash")
-		GW20 A 10 bright A_PlayWeaponSound("greed/plasmashot")
-		GW20 B 0 bright A_GiveInventory("SamsaraIPOGPlasmaShotgunAttackHandler")
-		GW20 B 9 bright
+		GW20 A 10 bright A_PlaySound("greed/plasmashot",CHAN_WEAPON)
+		GW20 B 9 bright A_GiveInventory("SamsaraIPOGPlasmaShotgunAttackHandler")
 		GW20 A 10
 		goto Ready
 	FakeFlash:
 		TNT1 A 1
 		stop
-	AltFire:
-		TNT1 A 0 A_JumpIfInventory("IPOGGrenadeToken", 1, 1)
-		goto Ready
-		TNT1 A 0 A_GiveInventory("IPOGGrenadeThrower", 1)
-		goto Ready
-	NoAmmoSwitch:
-        TNT1 A 0 A_ClearReFire
-        TNT1 A 0 A_SelectWeapon(" Aldus Pistol ")
-        goto Deselect
 	}
 }
 
@@ -66,18 +52,19 @@ actor SamsaraIPOGPlasmaShotgunAttackHandler : Trigger
 		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
 		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
       PickupAttackDM:
-	  	TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-8,0,-2,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-4,0,-1,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",4,0,1,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",8,0,2,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",0,1,0,0)
+	  	TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-8,false,-2)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",-4,false,-1)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",4,false,1)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",8,false,2)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBall",0,false)
 		stop
+
       PickupAttackCoop:
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-8,0,-2,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-4,0,-1,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",4,0,1,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",8,0,2,0)
-		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",0,1,0,0)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-8,false,-2)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",-4,false,-1)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",4,false,1)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",8,false,2)
+		TNT1 A 0 A_FireCustomMissile("PGShotgunPlasmaBallCoop",0,false)
 		stop
     }
 }

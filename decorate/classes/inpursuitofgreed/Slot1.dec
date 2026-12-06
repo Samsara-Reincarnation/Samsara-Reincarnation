@@ -1,27 +1,33 @@
 // Grenade - the name says it all :P
-Actor IPOGGrenadeToken : Boolean {}
+actor IPOGGrenadeToken : Boolean {}
 actor IPOGGrenadeCooldown : Counter { Inventory.MaxAmount 1 }
 
-Actor IPOGGrenadeThrower : Trigger
+actor IPOGGrenadeThrower : Trigger
 {
-	States
-	{
-		Pickup:
-			TNT1 A 0 A_JumpIfInventory("IPOGGrenadeCooldown", 1, "PickupStop")
-			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo", 1, 2)
-			TNT1 A 0 A_JumpIfInventory("RocketAmmo", 1, 1)
-			stop
-			TNT1 A 0 A_TakeInventory("RocketAmmo", 1, TIF_NOTAKEINFINITE)
-			TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
-			TNT1 A 0 A_FireCustomMissile("IPOGGrenade", 0, 0)
-			TNT1 A 0 A_GiveInventory("IPOGGrenadeCooldown", 1)
-			TNT1 A 0 ACS_NamedExecuteAlways("IPOGGrenadeCooldown", 0)
-			stop
-		PickupCoop:
-			TNT1 A 0 A_FireCustomMissile("IPOGGrenadeCoop", 0, 0)
-			TNT1 A 0 A_GiveInventory("IPOGGrenadeCooldown", 1)
-			TNT1 A 0 ACS_NamedExecuteAlways("IPOGGrenadeCooldown", 0)
-			stop		
-		}
+    States
+    {
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("IPOGGrenadeCooldown",1,"PickupStop")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        goto PickupAttack
+
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("IPOGGrenade",0,false)
+        goto PickupFinish
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("IPOGGrenadeCoop",0,false)
+        goto PickupFinish
+
+      PickupFinish:
+        TNT1 A 0 A_GiveInventory("IPOGGrenadeCooldown",1)
+        TNT1 A 0 ACS_NamedExecuteAlways("IPOGGrenadeCooldown", 0)
+        stop
+    }
 }

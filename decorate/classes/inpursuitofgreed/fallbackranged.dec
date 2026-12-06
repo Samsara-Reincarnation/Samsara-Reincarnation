@@ -44,81 +44,76 @@ Actor " Aldus Pistol " : IPOGWeapon
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",2,"FireLizard")
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",1,"FireCyborg")
 	FireMooman:
-		GP11 B 4 bright A_GiveInventory("SamsaraIPOGFallbackRangedAttackHandler")
+		GP11 B 4 bright A_GiveInventory("SamsaraIPOGMoomanPistolAttackHandler")
 		GP11 C 4
 		GP11 A 5
 		goto Ready
 	FireCyborg:
-		GWP0 B 3 bright A_GiveInventory("SamsaraIPOGFallbackRangedAttackHandler")	
+		GWP0 B 3 bright A_GiveInventory("SamsaraIPOGCyborgPistolAttackHandler")	
 		GWP0 C 3
 		GWP0 A 4
 		goto Ready
 	FireLizard:
-		GWI0 B 4 bright A_PlayWeaponSound("greed/crossbow")
-		GWI0 B 4 bright A_GiveInventory("SamsaraIPOGFallbackRangedAttackHandler")
-		GWI0 C 8
-		GWI0 A 8
+		GWI0 B 4 bright A_PlaySound("greed/crossbow",CHAN_WEAPON)
+		GWI0 B 4 bright A_GiveInventory("SamsaraIPOGCrossbowAttackHandler")
+		GWI0 CA 8
 		goto Ready
 	FireSpecimen:
-		GW80 C 2 bright A_PlayWeaponSound("greed/mutant")
-		GW80 D 3 A_GiveInventory("SamsaraIPOGFallbackRangedAttackHandler")
-		GW80 C 3 
-		GW80 B 3 
+		GW80 C 2 bright A_PlaySound("greed/mutant",CHAN_WEAPON)
+		GW80 D 3 A_GiveInventory("SamsaraIPOGGooGunAttackHandler")
+		GW80 CB 3 
 		goto Ready
 	FireDominatrix:
-		GP11 E 4 bright A_PlayWeaponSound("greed/laser")
-		GP11 E 4 A_GiveInventory("SamsaraIPOGFallbackRangedAttackHandler")
-		GP11 F 8
-		GP11 D 8
+		GP11 E 4 bright A_PlaySound("greed/laser",CHAN_WEAPON)
+		GP11 E 4 A_GiveInventory("SamsaraIPOGBlasterAttackHandler")
+		GP11 FD 8
 		goto Ready
 	Select:
+		TNT1 AAA 0 A_Raise
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",4,"SelectDominatrix")
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",3,"SelectSpecimen")
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",2,"SelectLizard")
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",1,"SelectCyborg")
 	SelectMooman:
-		GP11 A 0
-		goto Super::Select
+		GP11 A 1 A_Raise
+		goto Select
 	SelectCyborg:
-		GWP0 A 0 
-		goto Super::Select
+		GWP0 A 1 A_Raise
+		goto Select
 	SelectLizard:
-		GWI0 A 0
-		goto Super::Select
+		GWI0 A 1 A_Raise
+		goto Select
 	SelectSpecimen:
-		GW80 A 0
-		goto Super::Select
+		GW80 A 1 A_Raise
+		goto Select
 	SelectDominatrix:
-		GP11 D 0
-		goto Super::Select
+		GP11 D 1 A_Raise
+		goto Select
 	Deselect:
+		TNT1 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
+		TNT1 AAA 0 A_Lower
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",4,"DeselectDominatrix")
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",3,"DeselectSpecimen")
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",2,"DeselectLizard")
 		TNT1 A 0 A_JumpIfInventory("IPoGMode",1,"DeselectCyborg")
 	DeselectMooman:
-		GP11 A 0
-		goto Super::Deselect
+		GP11 A 1 A_Lower
+		goto Deselect
 	DeselectCyborg:
-		GWP0 A 0
-		goto Super::Deselect
+		GWP0 A 1 A_Lower
+		goto Deselect
 	DeselectLizard:
-		GWI0 A 0
-		goto Super::Deselect
+		GWI0 A 1 A_Lower
+		goto Deselect
 	DeselectSpecimen:
-		GW80 A 0
-		goto Super::Deselect
+		GW80 A 1 A_Lower
+		goto Deselect
 	DeselectDominatrix:
-		GP11 D 0
-		goto Super::Deselect
+		GP11 D 1 A_Lower
+		goto Deselect
 	FakeFlash:
 		TNT1 A 1 
 		stop
-	AltFire:
-		TNT1 A 0 A_JumpIfInventory("IPOGGrenadeToken", 1, 1)
-		goto Ready	
-		TNT1 A 0 A_GiveInventory("IPOGGrenadeThrower", 1)
-		goto Ready
 	NoAmmoSwitch:
         TNT1 A 0 A_ClearReFire
         TNT1 A 0 A_SelectWeapon(" Tazer ")
@@ -126,7 +121,7 @@ Actor " Aldus Pistol " : IPOGWeapon
 	}
 }
 
-actor SamsaraIPOGFallbackRangedAttackHandler : Trigger
+actor SamsaraIPOGMoomanPistolAttackHandler : Trigger
 {
     States
     {
@@ -142,63 +137,133 @@ actor SamsaraIPOGFallbackRangedAttackHandler : Trigger
 
       // Attack stuff
       PickupAttack:
-		TNT1 A 0 A_JumpIfInventory("IPoGMode",4,"PickupDominatrix")
-		TNT1 A 0 A_JumpIfInventory("IPoGMode",3,"PickupSpecimen")
-		TNT1 A 0 A_JumpIfInventory("IPoGMode",2,"PickupLizard")
-		TNT1 A 0 A_JumpIfInventory("IPoGMode",1,"PickupCyborg")
-      PickupMooman:
-		TNT1 A 0 A_PlayWeaponSound("greed/pistol")
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupMoomanCoop")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupMoomanCoop")
-      PickupMoomanDM:
-		TNT1 A 0 A_FireBullets(1,1,-1,25,"PGBulletPuff",FBF_NORANDOM)
-		stop
-      PickupMoomanCoop:
-		TNT1 A 0 A_FireBullets(1,1,-1,25,"PGBulletPuffCoop",FBF_NORANDOM)
-		stop
-		
-      PickupCyborg:
-		TNT1 A 0 A_PlayWeaponSound("greed/pistol")
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCyborgCoop")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCyborgCoop")
-      PickupCyborgDM:
-		TNT1 A 0 A_FireBullets(1,1,-1,17,"PGBulletPuff",FBF_NORANDOM)
-		stop
-      PickupCyborgCoop:
-		TNT1 A 0 A_FireBullets(1,1,-1,17,"PGBulletPuffCoop",FBF_NORANDOM)
-		stop
-		
-      PickupLizard:
-		TNT1 A 0 A_FireBullets(0,0,1,0,"SamsaraBlankPuff",FBF_NORANDOM)
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupLizardCoop")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupLizardCoop")
-      PickupLizardDM:
-		TNT1 A 0 A_FireCustomMissile("PGXBowBolt",0,0)
-		stop
-      PickupLizardCoop:
-		TNT1 B 0 A_FireCustomMissile("PGXBowBoltCoop",0,0)
-		stop
-		
-      PickupSpecimen:
-		TNT1 A 0 A_FireBullets(0,0,1,0,"SamsaraBlankPuff",FBF_NORANDOM)
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupSpecimenCoop")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupSpecimenCoop")
-      PickupSpecimenDM:
-		TNT1 A 0 A_FireCustomMissile("PGPoisonBall",0,0)
-		stop
-      PickupSpecimenCoop:
-		TNT1 A 0 A_FireCustomMissile("PGPoisonBallCoop",0,0)
+		TNT1 A 0 A_PlaySound("greed/pistol",CHAN_WEAPON)
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireBullets(1,1,-1,25,"PGBulletPuff",FBF_NORANDOM|FBF_NOFLASH)
 		stop
 
-      PickupDominatrix:
-		TNT1 A 0 A_FireBullets(0,0,1,0,"SamsaraBlankPuff",FBF_NORANDOM)
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupDominatrixCoop")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupDominatrixCoop")
-      PickupDominatrixDM:
-		TNT1 A 0 A_FireCustomMissile("PGDominatrixFireBall",0,0)
+      PickupAttackCoop:
+		TNT1 A 0 A_FireBullets(1,1,-1,25,"PGBulletPuffCoop",FBF_NORANDOM|FBF_NOFLASH)
 		stop
-      PickupDominatrixCoop:
-		TNT1 A 0 A_FireCustomMissile("PGDominatrixFireBallCoop",0,0)
+    }
+}
+
+actor SamsaraIPOGCyborgPistolAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("PistolModeOn",1,1)
+        goto PickupAttack
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+		TNT1 A 0 A_PlaySound("greed/pistol",CHAN_WEAPON)
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireBullets(1,1,-1,17,"PGBulletPuff",FBF_NORANDOM|FBF_NOFLASH)
+		stop
+
+      PickupAttackCoop:
+		TNT1 A 0 A_FireBullets(1,1,-1,17,"PGBulletPuffCoop",FBF_NORANDOM|FBF_NOFLASH)
+		stop
+    }
+}
+
+actor SamsaraIPOGCrossbowAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("PistolModeOn",1,1)
+        goto PickupAttack
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+		TNT1 A 0 A_FireBullets(0,0,1,0,"SamsaraBlankPuff",FBF_NORANDOM|FBF_NOFLASH)
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireCustomMissile("PGXBowBolt",0,false)
+		stop
+
+      PickupAttackCoop:
+		TNT1 B 0 A_FireCustomMissile("PGXBowBoltCoop",0,false)
+		stop
+    }
+}
+
+actor SamsaraIPOGGooGunAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("PistolModeOn",1,1)
+        goto PickupAttack
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+		TNT1 A 0 A_FireBullets(0,0,1,0,"SamsaraBlankPuff",FBF_NORANDOM|FBF_NOFLASH)
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireCustomMissile("PGPoisonBall",0,false)
+		stop
+
+      PickupAttackCoop:
+		TNT1 A 0 A_FireCustomMissile("PGPoisonBallCoop",0,false)
+		stop
+    }
+}
+
+actor SamsaraIPOGBlasterAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("PistolModeOn",1,1)
+        goto PickupAttack
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+		TNT1 A 0 A_FireBullets(0,0,1,0,"SamsaraBlankPuff",FBF_NORANDOM|FBF_NOFLASH)
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireCustomMissile("PGDominatrixFireBall",0,false,-8)
+		TNT1 A 0 A_FireCustomMissile("PGDominatrixFireBall",0,false,8)
+		stop
+
+      PickupAttackCoop:
+		TNT1 A 0 A_FireCustomMissile("PGDominatrixFireBallCoop",0,false,-8)
+		TNT1 A 0 A_FireCustomMissile("PGDominatrixFireBallCoop",0,false,8)
 		stop
     }
 }

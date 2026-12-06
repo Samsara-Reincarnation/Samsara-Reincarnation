@@ -17,16 +17,12 @@ Actor " Aldus Flamethrower " : IPOGWeapon
 		GW30 A 1 A_WeaponReady
 		loop
 	Select:
-		GW30 A 0 A_Raise
+		GW30 A 0
 		goto Super::Select 
 	Deselect:
-		GW30 A 0 A_Lower
+		GW30 A 0
 		goto Super::Deselect
 	Fire:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStart")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStart")
-		goto NoAmmoSwitch
-	FireStart:
 		TNT1 A 0 A_AlertMonsters
 		TNT1 A 0 A_GunFlash("FakeFlash")
 		GW30 B 4 bright A_GiveInventory("SamsaraIPOGFlamerAttackHandler")
@@ -35,15 +31,6 @@ Actor " Aldus Flamethrower " : IPOGWeapon
 	FakeFlash:
 		TNT1 A 1
 		Stop
-	AltFire:
-		TNT1 A 0 A_JumpIfInventory("IPOGGrenadeToken", 1, 1)
-		goto Ready	
-		TNT1 A 0 A_GiveInventory("IPOGGrenadeThrower", 1)
-		goto Ready		
-	NoAmmoSwitch:
-        TNT1 A 0 A_ClearReFire
-        TNT1 A 0 A_SelectWeapon(" Aldus Pistol ")
-        goto Deselect
 	}
 }
 
@@ -61,22 +48,21 @@ actor SamsaraIPOGFlamerAttackHandler : Trigger
 
       // Attack stuff
       PickupAttack:
-		TNT1 A 0 A_PlayWeaponSound("greed/flameburn")
+		TNT1 A 0 A_PlaySound("greed/flameburn",CHAN_WEAPON)
 		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
 		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
       PickupAttackDM:
-		TNT1 A 0 A_Jump(128,"PickupAttackPainlessDM")
-		TNT1 A 0 A_FireCustomMissile("PGFireBall",frandom(-2.5,2.5),1,0,0,0,frandom(-2.5,2.5))
+		TNT1 A 0 A_Jump(256,1,2)
+		TNT1 A 0 A_FireCustomMissile("PGFireBall",frandom(-2.5,2.5),false,0,0,0,frandom(-2.5,2.5))
 		stop
-      PickupAttackPainlessDM:
-		TNT1 A 0 A_FireCustomMissile("PGFireBallPainless",frandom(-2.5,2.5),1,0,0,0,frandom(-2.5,2.5))
+		TNT1 A 0 A_FireCustomMissile("PGFireBallPainless",frandom(-2.5,2.5),false,0,0,0,frandom(-2.5,2.5))
 		stop
+
       PickupAttackCoop:
-		TNT1 A 0 A_Jump(128,"PickupAttackPainlessCoop")
-		TNT1 A 0 A_FireCustomMissile("PGFireBallCoop",frandom(-2.5,2.5),1,0,0,0,frandom(-2.5,2.5))
+		TNT1 A 0 A_Jump(256,1,2)
+		TNT1 A 0 A_FireCustomMissile("PGFireBallCoop",frandom(-2.5,2.5),false,0,0,0,frandom(-2.5,2.5))
 		stop
-      PickupAttackPainlessCoop:
-		TNT1 A 0 A_FireCustomMissile("PGFireBallPainlessCoop",frandom(-2.5,2.5),1,0,0,0,frandom(-2.5,2.5))
+		TNT1 A 0 A_FireCustomMissile("PGFireBallPainlessCoop",frandom(-2.5,2.5),false,0,0,0,frandom(-2.5,2.5))
 		stop
     }
 }

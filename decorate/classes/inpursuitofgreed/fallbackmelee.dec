@@ -15,45 +15,48 @@ actor " Tazer " : IPOGWeapon
         TNT1 A 5
         stop
     Select:
+		TNT1 AAA 0 A_Raise
         TNT1 A 0 A_JumpIfInventory("IPoGMode",4,"SelectDominatrix")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",3,"SelectSpecimen")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",2,"SelectLizard")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",1,"SelectCyborg")
     SelectMooman:
-        GWF0 A 0
-        goto Super::Select
+        GWF0 A 1 A_Raise
+        goto Select
     SelectCyborg:
-        GWF1 A 0
-        goto Super::Select
+        GWF1 A 1 A_Raise
+        goto Select
     SelectLizard:
-        GWF2 A 0
-        goto Super::Select
+        GWF2 A 1 A_Raise
+        goto Select
     SelectSpecimen:
-        GWF3 A 0
-        goto Super::Select
+        GWF3 A 1 A_Raise
+        goto Select
     SelectDominatrix:
-        GWF4 A 0
-        goto Super::Select
+        GWF4 A 1 A_Raise
+        goto Select
     Deselect:
+		TNT1 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
+		TNT1 AAA 0 A_Lower
         TNT1 A 0 A_JumpIfInventory("IPoGMode",4,"DeselectDominatrix")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",3,"DeselectSpecimen")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",2,"DeselectLizard")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",1,"DeselectCyborg")
     DeselectMooman:
-        GWF0 A 0
-        goto Super::Deselect
+        GWF0 A 1 A_Lower
+        goto Deselect
     DeselectCyborg:
-        GWF1 A 0
-        goto Super::Deselect
+        GWF1 A 1 A_Lower
+        goto Deselect
     DeselectLizard:
-        GWF2 A 0
-        goto Super::Deselect
+        GWF2 A 1 A_Lower
+        goto Deselect
     DeselectSpecimen:
-        GWF3 A 0
-        goto Super::Deselect
+        GWF3 A 1 A_Lower
+        goto Deselect
     DeselectDominatrix:
-        GWF4 A 0
-        goto Super::Deselect
+        GWF4 A 1 A_Lower
+        goto Deselect
     Ready:
         TNT1 A 0 A_JumpIfInventory("IPoGMode",4,"ReadyDominatrix")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",3,"ReadySpecimen")
@@ -81,39 +84,34 @@ actor " Tazer " : IPOGWeapon
         TNT1 A 0 A_JumpIfInventory("IPoGMode",2,"FireLizard")
         TNT1 A 0 A_JumpIfInventory("IPoGMode",1,"FireCyborg")
     FireMooman:
-        GWF0 B 2 bright A_PlayWeaponSound("greed/tazer")
+        GWF0 B 2 bright A_PlaySound("greed/tazer",CHAN_WEAPON)
         GWF0 C 3 bright A_GiveInventory("SamsaraIPOGMeleeAttackHandler")
         GWF0 A 10
         goto Ready
     FireCyborg:
-        GWF1 B 2 bright A_PlayWeaponSound("greed/tazer")
+        GWF1 B 2 bright A_PlaySound("greed/tazer",CHAN_WEAPON)
         GWF1 C 3 bright A_GiveInventory("SamsaraIPOGMeleeAttackHandler")
         GWF1 A 10
         goto Ready
     FireLizard:
-        GWF2 B 2 A_PlayWeaponSound("greed/arrow")
+        GWF2 B 2 A_PlaySound("greed/arrow",CHAN_WEAPON)
         GWF2 C 3 A_GiveInventory("SamsaraIPOGMeleeAttackHandler")
         GWF2 D 2
         GWF2 A 8
         goto Ready
     FireSpecimen:
-        GWF3 B 2 A_PlayWeaponSound("greed/arrow")
+        GWF3 B 2 A_PlaySound("greed/arrow",CHAN_WEAPON)
         GWF3 C 3 A_GiveInventory("SamsaraIPOGMeleeAttackHandler")
         GWF3 A 10
         goto Ready
     FireDominatrix:
-        GWF4 B 2 A_PlayWeaponSound("greed/arrow")
+        GWF4 B 2 A_PlaySound("greed/arrow",CHAN_WEAPON)
         GWF4 C 3 A_GiveInventory("SamsaraIPOGMeleeAttackHandler")
         GWF4 A 10
         goto Ready
     MeleeFlash:
         TNT1 A 1
         stop
-    AltFire:
-        TNT1 A 0 A_JumpIfInventory("IPOGGrenadeToken", 1, 1)
-        goto Ready    
-        TNT1 A 0 A_GiveInventory("IPOGGrenadeThrower", 1)
-        goto Ready            
     }
 }
 
