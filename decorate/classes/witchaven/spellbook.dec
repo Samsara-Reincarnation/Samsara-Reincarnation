@@ -3,17 +3,10 @@ Actor WTCastingSpell : WTBoolean {}
 Actor "Spellbook" : WTWeapon
 {
 	Weapon.Slotnumber 0
-	Weapon.BobStyle Alpha
-	Weapon.BobRangeX 0.2
-	Weapon.BobRangeY 0.6
-	Weapon.BobSpeed 0.8	
 	Weapon.SelectionOrder 1001
-	+WEAPON.NOALERT
 	+FLOATBOB
-    Inventory.PickupSound "gtwo/megapickup"
     Inventory.PickupMessage "You got the spell book of wisdom!"
 	Tag "Spell Book of Wisdom"
-	Inventory.RestrictedTo "GrondovalPlayer"	
 	states
 	{
 	Spawn:
@@ -29,14 +22,15 @@ Actor "Spellbook" : WTWeapon
 	Select:
 		TNT1 A 0 A_TakeInventory("WTWeaponActive",1)
 		TNT1 A 0 A_GiveInventory("WTFistActive",1)
-		TNT1 AAAAAAAAAAAAAAAAAAAAAAAAAAAA 0 A_Raise
-		TNT1 A 1 A_Raise
-		goto Select+1
+	SelectLoop:
+		WW00 G 5 A_Raise
+		WW00 GGG 0 A_Raise
+		loop
 	Deselect:
 		TNT1 A 0 A_TakeInventory("WTFistActive",1)
-		TNT1 AAAAAAAAAAAAAAAAAAAAAAAAAAAA 0 A_Lower
-		TNT1 A 1 A_Lower
-		goto Deselect+1
+	DeselectLoop:
+		WW00 G 1 A_Lower
+		loop
 	Ready:
 	WIdle:
 		WW00 G 0 A_TakeInventory("WTFistAttack",1)
