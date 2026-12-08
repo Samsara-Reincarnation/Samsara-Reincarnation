@@ -18,13 +18,20 @@ Actor WTWeapon : Weapon
 		TNT1 A 1 A_Raise
 		loop
 	Deselect:
+		TNT1 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
+		TNT1 A 1 A_Lower
+		loop
+	DeselectInstant:
+		TNT1 AAAAAAAAAAAAAAAAAAAA 0 A_Lower
 		TNT1 A 1 A_Lower
 		loop
 	Ready:
-		TNT1 A 1
+		TNT1 A 0 A_TakeInventory("WTWeapon")
+		TNT1 A 1 A_WeaponReady
 		loop
 	Fire:
-		goto Deselect
+		TNT1 A 1
+		goto Ready
 		
 	//Shield stuff +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	//If a weapon shall use the shield, make sure it calls A_GunFlash

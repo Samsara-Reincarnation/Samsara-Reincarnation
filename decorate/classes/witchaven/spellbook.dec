@@ -12,35 +12,32 @@ Actor "Spellbook" : WTWeapon
 	Spawn:
 		PWHF A -1 bright
 		stop
-	Pickup:
+	/*Pickup:
 		TNT1 A 0
 		TNT1 A 0 A_GiveInventory("Clip",30)
 		TNT1 A 0 A_GiveInventory("Shell",15)
 		TNT1 A 0 A_GiveInventory("RocketAmmo",5)
 		TNT1 A 1 A_GiveInventory("Cell",30)
-		stop
+		stop*/
 	Select:
 		TNT1 A 0 A_TakeInventory("WTWeaponActive",1)
-		TNT1 A 0 A_GiveInventory("WTFistActive",1)
 	SelectLoop:
 		//WW00 G 5 A_Raise
 		//WW00 GGG 0 A_Raise
 		WW00 G 1 A_Raise
 		loop
 	Deselect:
-		TNT1 A 0 A_TakeInventory("WTFistActive",1)
 	DeselectLoop:
+		TNT1 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
 		WW00 G 1 A_Lower
 		loop
 	Ready:
 	WIdle:
-		WW00 G 0 A_TakeInventory("WTFistAttack",1)
 		WW00 G 1 A_WeaponReady
 		loop
 		
 	Fire:
 		WW00 A 0 A_GiveInventory("WTCastingSpell",1)
-		WW00 A 0 A_TakeInventory("WTFistActive", 1)		
 		WW00 A 0 A_JumpIfInventory("WTSpellCounter",7,"CastNukeSpell")
 		WW00 A 0 A_JumpIfInventory("WTSpellCounter",6,"CastFireSpell")
 		WW00 A 0 A_JumpIfInventory("WTSpellCounter",5,"CastFlySpell")
@@ -49,13 +46,11 @@ Actor "Spellbook" : WTWeapon
 		WW00 A 0 A_JumpIfInventory("WTSpellCounter",2,"CastVisionSpell")
 		WW00 A 0 A_JumpIfInventory("WTSpellCounter",1,"CastScareSpell")
 		WW00 A 0 A_TakeInventory("WTCastingSpell",1)
-		WW00 A 0 A_GiveInventory("WTFistAttack",1)
 		WW00 A 0 A_JumpIfInventory("WTFistClip",1,2)
 		WW00 G 1 A_GiveInventory("WTFistClip",1)
 		goto RAttack
 		WW00 G 1 A_TakeInventory("WTFistClip",1)
 		goto LAttack
-		//WW00 A 0 A_TakeInventory("WTFistAttack",1)
 		//WW00 A 8 A_Print("Please select a spell first!")
 		
 	RAttack:
@@ -95,22 +90,16 @@ Actor "Spellbook" : WTWeapon
 		
 	CastFail:
 		WW00 A 0 A_TakeInventory("WTCastingSpell",1)
-		WW00 A 0 A_TakeInventory("WTFistAttack",1)
-		WW00 A 0 A_GiveInventory("WTFistActive", 1)
 		WW00 G 24 ACS_NamedExecuteAlways("SamsaraClientDecorate", 0, 19, 0)
 		goto WIdle
 
 	CastFlyFail1:
 		WW00 A 0 A_TakeInventory("WTCastingSpell",1)
-		WW00 A 0 A_TakeInventory("WTFistAttack",1)
-		WW00 A 0 A_GiveInventory("WTFistActive", 1)
 		WW00 G 24 ACS_NamedExecuteAlways("SamsaraClientDecorate", 0, 7)
 		goto WIdle
 
 	CastFlyFail2:
 		WW00 A 0 A_TakeInventory("WTCastingSpell",1)
-		WW00 A 0 A_TakeInventory("WTFistAttack",1)
-		WW00 A 0 A_GiveInventory("WTFistActive", 1)
 		WW00 G 24 ACS_NamedExecuteAlways("SamsaraClientDecorate", 0, 19, 1)
 		goto WIdle
 		
@@ -244,14 +233,11 @@ Actor "Spellbook" : WTWeapon
 		goto CastDone
 	
 	CastDone:
-		WW00 A 0 A_TakeInventory("WTFistAttack",1)
 		WW00 A 0 A_TakeInventory("WTCastingSpell",1)
-		WW00 A 0 A_GiveInventory("WTFistActive", 1)
 		WW00 G 36
 		goto WIdle
 		
 	FistDone:
-		WW00 A 0 A_GiveInventory("WTFistActive", 1)
 		WW00 A 0
 		goto WIdle
 	}
