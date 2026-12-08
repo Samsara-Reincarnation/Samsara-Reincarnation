@@ -7,7 +7,8 @@ Actor "Shortsword" : WTWeapon
 	Weapon.SelectionOrder 4000
 	Weapon.AmmoType "Clip"
 	Weapon.AmmoGive 24
-	Weapon.AmmoUse 0
+	Weapon.AmmoUse 3
+    +AMMO_OPTIONAL
 	+MELEEWEAPON
 	Inventory.PickupMessage "You got the short sword!"
 	Tag "Short Sword"	
@@ -42,7 +43,7 @@ Actor "Shortsword" : WTWeapon
 		WW10 H 0 A_JumpIfInventory("Clip",3,1)
 		goto ReadyUnpowered
 		WW11 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStarter")
-		WW11 ABCDEFG 4 bright
+		WW11 ABCDEFG 4 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (fire)
 		WW11 H 0 A_GunFlash("Flash",GFF_NOEXTCHANGE) //Call shield statemachine
 		goto ReadyActual
 		
@@ -63,6 +64,7 @@ Actor "Shortsword" : WTWeapon
 	Fire:
 		WW10 A 0 A_JumpIfInventory("WTSlotIClip",1,"FirePowered")
 	FireUnpowered:
+		TNT1 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStopper")
 		WW10 A 0 A_Jump(256,"Attack1","Attack2")
 	Attack1:
 		WW10 IJK 3
@@ -88,6 +90,7 @@ Actor "Shortsword" : WTWeapon
 		WW11 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 		WW11 A 0 A_JumpIfInventory("Clip",3,1)
 		goto FireUnpowered
+		TNT1 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStarter")
 		WW11 A 0 A_Jump(256,"Attack1Powered","Attack2Powered")
 	Attack1Powered:
 		WW11 K 3 bright
@@ -184,6 +187,7 @@ actor SamsaraWitchavenShortswordPoweredAttackHandler : Trigger
 		TNT1 A 0 A_JumpIfInventory("Clip",3,"PickupAttack")
 		stop
 
+      // Attack stuff
       PickupAttack:
         TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackInfinite")
         TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
@@ -224,6 +228,7 @@ actor SamsaraWitchavenShortswordPoweredWeakAttackHandler : Trigger
 		TNT1 A 0 A_JumpIfInventory("Clip",3,"PickupAttack")
 		stop
 
+      // Attack stuff
       PickupAttack:
         TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackInfinite")
         TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
@@ -316,7 +321,7 @@ Actor WTMegaShortswordProjectile : WTGigaMeleeProjectile
 		TNT1 A 0 A_TakeInventory("Clip",3,0,AAPTR_TARGET)
         TNT1 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredAmmoTaken",1,AAPTR_TARGET)
 	XDeathFinish:
-		goto Super::XDeath	
+		goto Super::XDeath
 	}	
 }
 
@@ -342,7 +347,7 @@ Actor WTMegaShortswordProjectile_Weak : WTGigaMeleeProjectile
 		TNT1 A 0 A_TakeInventory("Clip",3,0,AAPTR_TARGET)
         TNT1 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredAmmoTaken",1,AAPTR_TARGET)
 	XDeathFinish:
-		goto Super::XDeath	
+		goto Super::XDeath
 	}	
 }
 
@@ -368,9 +373,9 @@ Actor WTMegaShortswordProjectileInfinite_Weak : WTMegaShortswordProjectile_Weak
 	}	
 }
 
-Actor WTShortswordProjectile_2 : WTShortswordProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
-Actor WTShortswordProjectile_Weak_2 : WTShortswordProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
-Actor WTMegaShortswordProjectile_2 : WTMegaShortswordProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
-Actor WTMegaShortswordProjectile_Weak_2 : WTMegaShortswordProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
-Actor WTMegaShortswordProjectileInfinite_2 : WTMegaShortswordProjectileInfinite { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
-Actor WTMegaShortswordProjectileInfinite_Weak_2 : WTMegaShortswordProjectileInfinite_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
+Actor WTShortswordProjectile_2 : WTShortswordProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
+Actor WTShortswordProjectile_Weak_2 : WTShortswordProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
+Actor WTMegaShortswordProjectile_2 : WTMegaShortswordProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
+Actor WTMegaShortswordProjectile_Weak_2 : WTMegaShortswordProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
+Actor WTMegaShortswordProjectileInfinite_2 : WTMegaShortswordProjectileInfinite { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
+Actor WTMegaShortswordProjectileInfinite_Weak_2 : WTMegaShortswordProjectileInfinite_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }

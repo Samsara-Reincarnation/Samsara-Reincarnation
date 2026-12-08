@@ -1,4 +1,5 @@
-actor SamsaraWitchavenBattleaxePoweredIdleSoundCheck : Boolean {}
+actor SamsaraWitchavenBattleAxePoweredIdleSoundCheck : Boolean {}
+actor SamsaraWitchavenBattleAxePoweredAmmoTaken : Boolean {} // for spread rune
 
 Actor "Battle Axe" : WTWeapon
 {
@@ -6,8 +7,7 @@ Actor "Battle Axe" : WTWeapon
 	Weapon.SelectionOrder 3000
 	+MELEEWEAPON
 	+AMMO_OPTIONAL
-	+THRUGHOST
-	Weapon.Ammotype "Shell"
+	Weapon.AmmoType "Shell"
 	Weapon.AmmoUse 1
 	Weapon.AmmoGive 15
     Inventory.PickupMessage "You got the battle axe!"
@@ -24,56 +24,49 @@ Actor "Battle Axe" : WTWeapon
 		TNT1 A 1 A_Raise
 		loop
 	Deselect:
-		WW20 L 0 A_GiveInventory("SamsaraWitchavenBattleaxePoweredIdleSoundStopper")
+		WW20 L 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStopper")
 	DeselectLoop:
 		WW20 L 1 A_Lower
 		loop
 	
 	Ready: //No shield
-		WW20 A 0 A_JumpIfInventory("WTSlotIIClip",1,"ReadyUnpowered")
+		WW20 A 0 A_JumpIfInventory("WTSlotIIClip",1,"ReadyPowered")
+	ReadyUnpowered:
+		TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStopper")
+		WW20 ABCDEFGHIJK 4 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+		goto ReadyActual
 	ReadyPowered:
 		WW22 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 		WW22 A 0 A_JumpIfInventory("Shell",1,1)
 		goto ReadyUnpowered
-		WW22 A 0 A_GiveInventory("SamsaraWitchavenBattleaxePoweredIdleSoundStarter")
+		WW22 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStarter")
 		WW22 ABCDEFGHIJK 3 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		goto ReadyActual
-	ReadyUnpowered:
-		WW20 ABCDEFGHIJK 4 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
-		goto ReadyActual	
 	
 	ReadyActual:
-		WW20 L 0 A_JumpIfInventory("WTSlotIIClip",1,"ReadyActualUnpowered")
+		WW20 L 0 A_JumpIfInventory("WTSlotIIClip",1,"ReadyActualPowered")
+	ReadyActualUnpowered:
+		TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStopper")
+		WW20 L 1 A_WeaponReady
+		goto ReadyActual
 	ReadyActualPowered:
 		WW22 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 		WW22 A 0 A_JumpIfInventory("Shell",1,1)
-		goto Altfire
-		WW22 L 0 A_GiveInventory("SamsaraWitchavenBattleaxePoweredIdleSoundStarter")
+		goto ReadyActualUnpowered
+		WW22 L 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStarter")
 		WW22 LMNOPQ 3 bright A_WeaponReady
-		goto ReadyActual
-	ReadyActualUnpowered:
-		WW20 L 1 A_WeaponReady
 		goto ReadyActual
 		
 	Fire:
-		WW20 A 0 A_JumpIfInventory("WTSlotIIClip",1,"FireUnpowered")
-	FirePowered:
-		WW20 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		WW20 A 0 A_JumpIfInventory("Shell",1,1)
-		goto Altfire
-		WW20 A 0 A_Jump(256,"Attack1Powered","Attack2Powered")
-		wait
-	FirePoweredNoAmmo:
-		WW20 A 0 A_GiveInventory("SamsaraWitchavenBattleaxePoweredIdleSoundStopper")
+		WW20 A 0 A_JumpIfInventory("WTSlotIIClip",1,"FirePowered")
 	FireUnpowered:
+		WW20 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStopper")
 		WW20 A 0 A_Jump(256,"Attack1","Attack2")
-		wait
-		
 	Attack1:
 		WW20 MNOPQR 3
-		WW20 S 3 A_PlayWeaponSound("ggen/swing4")
+		WW20 S 3 A_PlaySound("ggen/swing4",CHAN_WEAPON)
 		WW20 T 3
-		WW20 U 3 A_GiveInventory("SamsaraWitchavenBattleaxeAttackHandler")
+		WW20 U 3 A_GiveInventory("SamsaraWitchavenBattleAxeAttackHandler")
 		WW20 V 3
 		TNT1 A 6
 		WW20 J 2 offset(0,37) A_Refire
@@ -81,32 +74,37 @@ Actor "Battle Axe" : WTWeapon
 		goto ReadyActual
 	Attack2:
 		WW20 WXYZ 3
-		WW21 A 3 A_PlayWeaponSound("ggen/swing4")
+		WW21 A 3 A_PlaySound("ggen/swing4",CHAN_WEAPON)
 		WW21 B 3
-		WW21 C 3 A_GiveInventory("SamsaraWitchavenBattleaxeAttackWeakHandler")
+		WW21 C 3 A_GiveInventory("SamsaraWitchavenBattleAxeWeakAttackHandler")
 		WW21 D 3
 		TNT1 A 6
 		WW20 J 2 offset(0,37) A_Refire
 		WW20 JK 2 offset(0,32) A_Refire
 		goto ReadyActual
-		
+
+	FirePowered:
+		WW20 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+		WW20 A 0 A_JumpIfInventory("Shell",1,1)
+		goto FireUnpowered
+		TNT1 A 0 A_AlertMonsters
+		WW20 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStarter")
+		WW20 A 0 A_Jump(256,"Attack1Powered","Attack2Powered")
 	Attack1Powered:
-		TNT1 A 0 A_AlertMonsters	
 		WW22 RSTUV 2 bright
-		WW22 W 2 bright A_PlayWeaponSound("ggen/insect")
+		WW22 W 2 bright A_PlaySound("ggen/insect",CHAN_WEAPON)
 		WW22 X 2 bright
-		WW22 Y 2 bright A_GiveInventory("SamsaraWitchavenBattleaxeAttackHandler")
+		WW22 Y 2 bright A_GiveInventory("SamsaraWitchavenBattleAxePoweredAttackHandler")
 		WW22 Z 2 bright
 		TNT1 A 4
 		WW20 J 2 bright offset(0,37) A_Refire
 		WW20 JK 2 bright offset(0,32) A_Refire
 		goto ReadyActual
 	Attack2Powered:
-		TNT1 A 0 A_AlertMonsters	
 		WW23 ABCD 2 bright
-		WW23 E 2 bright A_PlayWeaponSound("ggen/insect")
+		WW23 E 2 bright A_PlaySound("ggen/insect",CHAN_WEAPON)
 		WW23 F 2 bright
-		WW23 G 2 bright A_GiveInventory("SamsaraWitchavenBattleaxeAttackWeakHandler")
+		WW23 G 2 bright A_GiveInventory("SamsaraWitchavenBattleAxePoweredWeakAttackHandler")
 		WW23 H 2 bright
 		TNT1 A 4
 		WW20 J 2 bright offset(0,37) A_Refire
@@ -116,164 +114,172 @@ Actor "Battle Axe" : WTWeapon
 	Altfire:
 		WW20 L 0 A_JumpIfInventory("WTSlotIIClip",1,"TakeClip")
 	GiveClip:
-		WW20 L 0 A_GiveInventory("SamsaraWitchavenBattleaxePoweredIdleSoundStopper")
+		WW20 L 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"GiveClip2")
+		WW20 L 0 A_JumpIfInventory("Shell",1,"GiveClip2")
 		WW20 L 0 A_GiveInventory("WTSlotIIClip")
+		WW20 L 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStopper")
 		WW20 L 12 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 		goto ReadyActual
-	TakeClip:
-		WW22 H 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"TakeClip2")
-		WW22 H 0 A_JumpIfInventory("Shell",1,"TakeClip2")
-		goto ReadyActual
-	TakeClip2:
-		WW22 H 0 A_TakeInventory("WTSlotIIClip")
-		WW22 H 0 A_GiveInventory("SamsaraWitchavenBattleaxePoweredIdleSoundStarter")
+	GiveClip2:
+		WW22 H 0 A_GiveInventory("WTSlotIIClip")
+		WW22 H 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStarter")
 		WW22 LMNO 3 bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+		goto ReadyActual
+
+	TakeClip:
+		WW20 L 0 A_TakeInventory("WTSlotIIClip")
+		WW20 L 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundStopper")
+		WW20 L 12 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 		goto ReadyActual
 	}
 }
 
-actor SamsaraWitchavenBattleaxeAttackHandler : Trigger
+actor SamsaraWitchavenBattleAxeAttackHandler : Trigger
 {
     States
     {
-	
-	  // Ammo checking/taking stuff
+	  // Attack stuff
       Pickup:
-        TNT1 A 0 A_JumpIfInventory("WTSlotIIClip",1,"PickupAttack")
-        goto PickupAttackPowered
-	  
-      // Sound stuff
-      PickupAttack:
-        //TNT1 A 0 A_PlaySound("gbow/shot",CHAN_WEAPON)
-        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
-        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
-      PickupAttackDM:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
+      PickupDM:
         TNT1 A 0 A_FireCustomMissile("WTBattleAxeProjectile",0,false,4,7)
         stop
 
-      PickupAttackCoop:
+      PickupCoop:
         TNT1 A 0 A_FireCustomMissile("WTBattleAxeProjectile_2",0,false,4,7)
         stop
-		
-      PickupAttackPowered:  
-	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackPoweredInfinite")
-        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackPoweredCoop")
-        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackPoweredCoop")
+    }
+}
 
-      PickupAttackPoweredDM:
+actor SamsaraWitchavenBattleAxeWeakAttackHandler : Trigger
+{
+    States
+    {
+	  // Attack stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
+      PickupDM:
+        TNT1 A 0 A_FireCustomMissile("WTBattleAxeProjectile_Weak",0,false,2,7)
+        stop
+
+      PickupCoop:
+        TNT1 A 0 A_FireCustomMissile("WTBattleAxeProjectile_Weak_2",0,false,2,7)
+        stop
+    }
+}
+
+actor SamsaraWitchavenBattleAxePoweredAttackHandler : Trigger
+{
+    States
+    {
+      // Initializing stuff
+      Pickup:
+        TNT1 A 0 A_TakeInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken")
+        goto PickupAmmoCheck
+
+	  // Ammo checking stuff
+      PickupAmmoCheck:
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+		TNT1 A 0 A_JumpIfInventory("Shell",1,"PickupAttack")
+		stop
+	  
+      // Attack stuff
+      PickupAttack:
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackInfinite")
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectileDM",0,false,4,9)
         stop
 
-      PickupAttackPoweredCoop:
+      PickupAttackCoop:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectile_2",0,false,4,9)
         stop
 
-      PickupAttackPoweredInfinite:  
-        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackPoweredInfiniteCoop")
-        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackPoweredInfiniteCoop")
-
-      PickupAttackPoweredInfiniteDM:
+      PickupAttackInfinite:  
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackInfiniteCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackInfiniteCoop")
+      PickupAttackInfiniteDM:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectileInfiniteDM",0,false,4,9)
         stop
 
-      PickupAttackPoweredInfiniteCoop:
+      PickupAttackInfiniteCoop:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectileInfinite_2",0,false,4,9)
         stop
     }
 }
 
-actor SamsaraWitchavenBattleaxeAttackWeakHandler : Trigger
+actor SamsaraWitchavenBattleAxePoweredWeakAttackHandler : Trigger
 {
     States
     {
-	
-	  // Ammo checking/taking stuff
+      // Initializing stuff
       Pickup:
-        TNT1 A 0 A_JumpIfInventory("WTSlotIIClip",1,"PickupAttack")
-        goto PickupAttackPowered
+        TNT1 A 0 A_TakeInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken")
+        goto PickupAmmoCheck
+
+	  // Ammo checking stuff
+      PickupAmmoCheck:
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+		TNT1 A 0 A_JumpIfInventory("Shell",1,"PickupAttack")
+		stop
 	  
-      // Sound stuff
+      // Attack stuff
       PickupAttack:
-        //TNT1 A 0 A_PlaySound("gbow/shot",CHAN_WEAPON)
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackInfinite")
         TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
         TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
       PickupAttackDM:
-        TNT1 A 0 A_FireCustomMissile("WTBattleAxeProjectile_Weak",0,false,2,7)
-        stop
-
-      PickupAttackCoop:
-        TNT1 A 0 A_FireCustomMissile("WTBattleAxeProjectile_Weak_2",0,false,2,7)
-        stop
-		
-      PickupAttackPowered:  
-	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackPoweredInfinite")
-        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackPoweredCoop")
-        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackPoweredCoop")
-
-      PickupAttackPoweredDM:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectile_WeakDM",0,false,4,9)
         stop
 
-      PickupAttackPoweredCoop:
+      PickupAttackCoop:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectile_Weak_2",0,false,4,9)
         stop
 
-      PickupAttackPoweredInfinite:  
-        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackPoweredInfiniteCoop")
-        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackPoweredInfiniteCoop")
-
-      PickupAttackPoweredInfiniteDM:
+      PickupAttackInfinite:  
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackInfiniteCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackInfiniteCoop")
+      PickupAttackInfiniteDM:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectileInfinite_WeakDM",0,false,4,9)
         stop
 
-      PickupAttackPoweredInfiniteCoop:
+      PickupAttackInfiniteCoop:
         TNT1 A 0 A_FireCustomMissile("WTMegaBattleAxeProjectileInfinite_Weak_2",0,false,4,9)
         stop
-
     }
 }
 
-actor SamsaraWitchavenBattleaxePoweredIdleSoundStarter : Trigger
+actor SamsaraWitchavenBattleAxePoweredIdleSoundStarter : Trigger
 {
     States
     {
       // Sound starting stuff
       Pickup:
         TNT1 A 0 A_PlaySound("ggen/buzzloop",CHAN_5,1,true)
-        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleaxePoweredIdleSoundCheck")
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredIdleSoundCheck")
         stop
     }
 }
 
-actor SamsaraWitchavenBattleaxePoweredIdleSoundStopper : Trigger
+actor SamsaraWitchavenBattleAxePoweredIdleSoundStopper : Trigger
 {
     States
     {
       // Sound stopping stuff
       Pickup:
-        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBattleaxePoweredIdleSoundCheck",1,1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBattleAxePoweredIdleSoundCheck",1,1)
         stop
         TNT1 A 0 A_PlaySound("silence",CHAN_5)
         TNT1 A 0 A_StopSound(CHAN_5)
-        TNT1 A 0 A_TakeInventory("SamsaraWitchavenBattleaxePoweredIdleSoundCheck")
+        TNT1 A 0 A_TakeInventory("SamsaraWitchavenBattleAxePoweredIdleSoundCheck")
         stop
     }
 }
 
-
-Actor WTBattleaxeAmmoDrain : WTACSTrigger
-{
-	states
-	{
-	//Pickup:
-		//stop
-	Use:
-		TNT1 A 1 A_TakeInventory("Shell",1)
-		stop
-	}
-}
-
-Actor WTBattleaxeProjectile : WTMegaMeleeProjectile
+Actor WTBattleAxeProjectile : WTMegaMeleeProjectile
 {
 	Speed 144
 	Damage (random(100,120))
@@ -281,9 +287,9 @@ Actor WTBattleaxeProjectile : WTMegaMeleeProjectile
     +THRUGHOST
 }
 
-Actor WTBattleaxeProjectile_2 : WTBattleaxeProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
+Actor WTBattleAxeProjectile_2 : WTBattleAxeProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
 
-Actor WTBattleaxeProjectile_Weak : WTMegaMeleeProjectile
+Actor WTBattleAxeProjectile_Weak : WTMegaMeleeProjectile
 {
 	Speed 144
 	Damage (random(80,100))
@@ -291,88 +297,90 @@ Actor WTBattleaxeProjectile_Weak : WTMegaMeleeProjectile
     +THRUGHOST
 }
 
-Actor WTBattleaxeProjectile_Weak_2 : WTBattleaxeProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
+Actor WTBattleAxeProjectile_Weak_2 : WTBattleAxeProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
 
-Actor WTMegaBattleaxeProjectile : WTMegaMeleeProjectile
+Actor WTMegaBattleAxeProjectile : WTMegaMeleeProjectile
 {
 	Speed 144
 	Damage (random(200,240))
 	Obituary "$SAMSARA_WITCHAVEN_OB_SLOT_II_MEGA"
     +THRUGHOST
-	states
+	States
 	{
 	Crash:
-		TNT1 A 0 A_GiveToTarget("WTBattleaxeAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,"CrashFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Shell",1,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,AAPTR_TARGET)
+	CrashFinish:
 		goto Super::Crash
+
 	XDeath:
-		TNT1 A 0 A_GiveToTarget("WTBattleaxeAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,"XDeathFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Shell",1,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,AAPTR_TARGET)
+	XDeathFinish:
 		goto Super::XDeath
 	}
 }
 
-Actor WTMegaBattleaxeProjectile_2 : WTMegaBattleaxeProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
+Actor WTMegaBattleAxeProjectile_2 : WTMegaBattleAxeProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
 
-Actor WTMegaBattleaxeProjectileInfinite : WTMegaMeleeProjectile
+Actor WTMegaBattleAxeProjectileInfinite : WTMegaBattleAxeProjectile
 {
-	Speed 144
-	Damage (random(200,240))
-	Obituary "$SAMSARA_WITCHAVEN_OB_SLOT_II_MEGA"
-    +THRUGHOST
-	states
+	States
 	{
 	Crash:
-		TNT1 A 0
-		goto Super::Crash
+		goto CrashFinish
 	XDeath:
-		TNT1 A 0
-		goto Super::XDeath
+		goto XDeathFinish
 	}
 }
 
-Actor WTMegaBattleaxeProjectileInfinite_2 : WTMegaBattleaxeProjectileInfinite { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
+Actor WTMegaBattleAxeProjectileInfinite_2 : WTMegaBattleAxeProjectileInfinite { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
 
-Actor WTMegaBattleaxeProjectile_Weak : WTMegaMeleeProjectile
-{
-	Speed 144
-	Damage (random(160,200))
-	Obituary "$SAMSARA_WITCHAVEN_OB_SLOT_II_MEGA"
-    +THRUGHOST
-	states
-	{
-	Crash:
-		TNT1 A 0 A_GiveToTarget("WTBattleaxeAmmoDrain",1)
-		goto Super::Crash
-	XDeath:
-		TNT1 A 0 A_GiveToTarget("WTBattleaxeAmmoDrain",1)
-		goto Super::XDeath
-	}
-}
-
-Actor WTMegaBattleaxeProjectile_Weak_2 : WTMegaBattleaxeProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
-
-Actor WTMegaBattleaxeProjectileInfinite_Weak : WTMegaMeleeProjectile
+Actor WTMegaBattleAxeProjectile_Weak : WTMegaMeleeProjectile
 {
 	Speed 144
 	Damage (random(160,200))
 	Obituary "$SAMSARA_WITCHAVEN_OB_SLOT_II_MEGA"
     +THRUGHOST
-	states
+	States
 	{
 	Crash:
-		TNT1 A 0
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,"CrashFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Shell",1,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,AAPTR_TARGET)
+	CrashFinish:
 		goto Super::Crash
+
 	XDeath:
-		TNT1 A 0
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,"XDeathFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Shell",1,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBattleAxePoweredAmmoTaken",1,AAPTR_TARGET)
+	XDeathFinish:
 		goto Super::XDeath
 	}
 }
 
-Actor WTMegaBattleaxeProjectileInfinite_Weak_2 : WTMegaBattleaxeProjectileInfinite_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
+Actor WTMegaBattleAxeProjectile_Weak_2 : WTMegaBattleAxeProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
 
-Actor WTMegaBattleaxeProjectileDM : WTMegaBattleaxeProjectile { Damage(random(120, 160)) }
+Actor WTMegaBattleAxeProjectileInfinite_Weak : WTMegaBattleAxeProjectile_Weak
+{
+	States
+	{
+	Crash:
+		goto CrashFinish
+	XDeath:
+		goto XDeathFinish
+	}
+}
 
-Actor WTMegaBattleaxeProjectile_WeakDM : WTMegaBattleaxeProjectile_Weak { Damage(random(100, 120)) }
+Actor WTMegaBattleAxeProjectileInfinite_Weak_2 : WTMegaBattleAxeProjectileInfinite_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
 
-Actor WTMegaBattleaxeProjectileInfiniteDM : WTMegaBattleaxeProjectile { Damage(random(120, 160)) }
+Actor WTMegaBattleAxeProjectileDM : WTMegaBattleAxeProjectile { Damage(random(120,160)) }
 
-Actor WTMegaBattleaxeProjectileInfinite_WeakDM : WTMegaBattleaxeProjectileInfinite_Weak { Damage(random(100, 120)) }
+Actor WTMegaBattleAxeProjectile_WeakDM : WTMegaBattleAxeProjectile_Weak { Damage(random(100,120)) }
+
+Actor WTMegaBattleAxeProjectileInfiniteDM : WTMegaBattleAxeProjectileInfinite { Damage(random(120,160)) }
+
+Actor WTMegaBattleAxeProjectileInfinite_WeakDM : WTMegaBattleAxeProjectileInfinite_Weak { Damage(random(100,120)) }
