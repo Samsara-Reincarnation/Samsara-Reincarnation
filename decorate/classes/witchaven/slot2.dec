@@ -35,7 +35,10 @@ Actor "Shortsword" : WTWeapon
 		WW10 H 0 A_JumpIfInventory("WTSlotIClip",1,"ReadyPowered")
 	ReadyUnpowered:
 		WW11 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStopper")
-		WW10 ABCDEFG 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (normal)
+		TNT1 A 0 A_GiveInventory("WTWeaponActive")
+		WW10 A 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (normal)
+		TNT1 A 0 A_GiveInventory("WTWeaponActive") // map change hack
+		WW10 BCDEFG 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		WW10 H 0 A_GunFlash("Flash",GFF_NOEXTCHANGE) //Call shield statemachine
 		goto ReadyActual
 	ReadyPowered:
@@ -43,7 +46,10 @@ Actor "Shortsword" : WTWeapon
 		WW10 H 0 A_JumpIfInventory("Clip",3,1)
 		goto ReadyUnpowered
 		WW11 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStarter")
-		WW11 ABCDEFG 4 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (fire)
+		TNT1 A 0 A_GiveInventory("WTWeaponActive")
+		WW11 A 4 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (fire)
+		TNT1 A 0 A_GiveInventory("WTWeaponActive") // map change hack
+		WW11 BCDEFG 4 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		WW11 H 0 A_GunFlash("Flash",GFF_NOEXTCHANGE) //Call shield statemachine
 		goto ReadyActual
 		
