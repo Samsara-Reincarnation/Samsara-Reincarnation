@@ -3379,6 +3379,20 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 				break;
 			case CLASS_WITCHAVEN:
 				if (!CheckInventory("PowerWTSpellFlyHack")) { TakeInventory("PowerWTSpellFly", 1); } // hexen
+
+				if (CheckInventory("SamsaraWitchavenBowPoweredIdleSoundCheck") && !CheckWeapon("Bow and Arrows"))
+				{
+					StopSound(0, CHAN_5);
+
+					SetInventory("SamsaraWitchavenBowPoweredIdleSoundCheck", 0);
+				}
+
+				if (CheckInventory("SamsaraWitchavenShortswordPoweredIdleSoundCheck") && !CheckWeapon("Shortsword"))
+				{
+					StopSound(0, CHAN_5);
+
+					SetInventory("SamsaraWitchavenShortswordPoweredIdleSoundCheck", 0);
+				}
 				break;
 			case CLASS_HALFLIFE:
                 SetInventory("SamsaraAlternateSoundToken", GetUserCVar(pln, "samsara_cl_halflifesounds"));

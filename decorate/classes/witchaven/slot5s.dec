@@ -36,7 +36,7 @@ Actor "Broad Sword" : WTWeapon
 		WW53 A 0 A_GunFlash("Flash",GFF_NOEXTCHANGE) //Call shield statemachine
 		goto MegaWIdle
 	WIdle:
-		WW52 A 0 A_JumpIfInventory("WTSlotIClip", 1, 2)
+		WW52 A 0 A_JumpIfInventory("WTSlotVSClip", 1, 2)
 		WW52 A 0 A_JumpIfInventory("Clip",4,"MegaWIdle")	
 		WW52 A 2 A_WeaponReady
 		loop
@@ -48,7 +48,7 @@ Actor "Broad Sword" : WTWeapon
 		WW50 A 0 A_PlayWeaponSound("DSNONE")
 		goto WIdle
 	Fire:
-		WW54 A 0 A_JumpIfInventory("WTSlotIClip", 1, 2)
+		WW54 A 0 A_JumpIfInventory("WTSlotVSClip", 1, 2)
 		WW54 A 0 A_JumpIfInventory("Clip",4,"MegaFire")
 		WW54 A 0 A_JumpIfInventory("WTAttackClip",1,2)
 		WW54 A 0 A_GiveInventory("WTAttackClip",1)
@@ -204,13 +204,13 @@ Actor "Broad Sword" : WTWeapon
         TNT1 A 0 A_TakeInventory("WTShieldDisable",1)
 		goto MegaWIdle
 	Altfire:
-		WW52 A 0 A_JumpIfInventory("WTSlotIClip",1,"TakeClip")
+		WW52 A 0 A_JumpIfInventory("WTSlotVSClip",1,"TakeClip")
 	GiveClip:
 		WW52 A 0 A_PlayWeaponSound("DSNONE")
-		WW52 A 12 A_GiveInventory("WTSlotIClip",1)
+		WW52 A 12 A_GiveInventory("WTSlotVSClip",1)
 		goto WIdle
 	TakeClip:
-		WW52 A 0 A_TakeInventory("WTSlotIClip",999)
+		WW52 A 0 A_TakeInventory("WTSlotVSClip",999)
 		WW52 A 12 A_JumpIfInventory("Clip",4,1)
 		goto WIdle
 		WW52 A 0 A_PlayWeaponSound("ggen/fireloop")
