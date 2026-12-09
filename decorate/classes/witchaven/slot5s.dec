@@ -5,12 +5,11 @@ Actor "Broad Sword" : WTWeapon
 {
 	Weapon.Slotnumber 5
 	Weapon.SelectionOrder 1000
-	Weapon.Ammotype "Clip"
-	Weapon.AmmoUse 1
+	Weapon.AmmoType "Clip"
 	Weapon.AmmoGive 20
+	Weapon.AmmoUse 4
 	+MELEEWEAPON
 	+AMMO_OPTIONAL
-	+THRUGHOST
     Inventory.PickupMessage "You got the broad sword!"
     Tag "Broad Sword"
 	States
@@ -376,6 +375,7 @@ Actor WTBroadswordProjectile : WTMeleeProjectile
 {
 	Speed 192
 	+FORCEPAIN
+	+THRUGHOST
 	Damage (random(80,100))
 	Obituary "$SAMSARA_WITCHAVEN_OB_FISTS"
 }
@@ -383,7 +383,8 @@ Actor WTBroadswordProjectile : WTMeleeProjectile
 Actor WTBroadswordProjectile_Weak : WTMeleeProjectile
 {
 	Speed 192
-	+FORCEPAIN	
+	+FORCEPAIN
+	+THRUGHOST
 	Damage (random(60,80))
 	Obituary "$SAMSARA_WITCHAVEN_OB_FISTS"
 }
@@ -392,15 +393,23 @@ Actor WTMegaBroadswordProjectile : WTGigaMeleeProjectile
 {
 	Speed 192
 	+FORCEPAIN
+	+THRUGHOST
 	Damage (random(120,150)) //Too much damage?
 	Obituary "$SAMSARA_WITCHAVEN_OB_FISTS_MEGA"
 	States
 	{
 	Crash:
-		TNT1 A 0 A_GiveToTarget("WTBroadswordAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,"CrashFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Clip",4,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,AAPTR_TARGET)
+	CrashFinish:
 		goto Super::Crash
+
 	XDeath:
-		TNT1 A 0 A_GiveToTarget("WTBroadswordAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,"XDeathFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Clip",4,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,AAPTR_TARGET)
+	XDeathFinish:
 		goto Super::XDeath	
 	}	
 }
@@ -409,32 +418,52 @@ Actor WTMegaBroadswordProjectile_Weak : WTGigaMeleeProjectile
 {
 	Speed 192
 	+FORCEPAIN
+	+THRUGHOST
 	Damage (random(90,120))
 	Obituary "$SAMSARA_WITCHAVEN_OB_FISTS_MEGA"
 	States
 	{
 	Crash:
-		TNT1 A 0 A_GiveToTarget("WTBroadswordAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,"CrashFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Clip",4,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,AAPTR_TARGET)
+	CrashFinish:
 		goto Super::Crash
+
 	XDeath:
-		TNT1 A 0 A_GiveToTarget("WTBroadswordAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,"XDeathFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Clip",4,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredAmmoTaken",1,AAPTR_TARGET)
+	XDeathFinish:
 		goto Super::XDeath	
 	}	
 }
 
-Actor WTBroadswordAmmoDrain : WTACSTrigger
+Actor WTMegaBroadswordProjectileInfinite : WTMegaBroadswordProjectile
 {
-	states
+	States
 	{
-	//Pickup:
-		//stop
-	Use:
-		TNT1 A 1 A_TakeInventory("Clip",4,TIF_NOTAKEINFINITE)
-		stop
-	}
+	Crash:
+		goto CrashFinish
+	XDeath:
+		goto XDeathFinish
+	}	
+}
+
+Actor WTMegaBroadswordProjectileInfinite_Weak : WTMegaBroadswordProjectile_Weak
+{
+	States
+	{
+	Crash:
+		goto CrashFinish
+	XDeath:
+		goto XDeathFinish
+	}	
 }
 
 Actor WTBroadswordProjectile_2 : WTBroadswordProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
 Actor WTBroadswordProjectile_Weak_2 : WTBroadswordProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
 Actor WTMegaBroadswordProjectile_2 : WTMegaBroadswordProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
 Actor WTMegaBroadswordProjectile_Weak_2 : WTMegaBroadswordProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
+Actor WTMegaBroadswordProjectileInfinite_2 : WTMegaBroadswordProjectileInfinite { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
+Actor WTMegaBroadswordProjectileInfinite_Weak_2 : WTMegaBroadswordProjectileInfinite_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
