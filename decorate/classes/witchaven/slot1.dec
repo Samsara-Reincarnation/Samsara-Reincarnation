@@ -37,7 +37,7 @@ Actor WTWeapon : Weapon
 	//If a weapon shall use the shield, make sure it calls A_GunFlash
 	//Then give in "Select:" the WTWeaponActive and in "Deselect:" take it away
 	Flash:
-		TNT1 A 0 A_TakeInventory("WTShieldDisable")
+		TNT1 A 0 A_TakeInventory("WTShieldDisable") // init
     ShieldEntry:
 		TNT1 A 1
 		//Is the shield completely destroyed?
@@ -104,170 +104,19 @@ Actor WTWeapon : Weapon
 		goto ShieldLoop
 		
 	ShieldLoop:
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"ShieldLoop_Coop")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"ShieldLoop_Coop")
 		TNT1 A 0 A_JumpIfInventory("WTWeaponActive",1,1)
 		goto ShieldStop
 		TNT1 A 0 A_JumpIfInventory("WTShieldCounter",1,1)
 		goto ShieldEntry
 		TNT1 A 0 A_JumpIfInventory("WTShieldTrigger",2,"ShieldRefresh")
 		TNT1 A 0 A_GiveInventory("WTShieldActive",1)
-		TNT1 A 0 A_JumpIfInventory("WTShieldDisable",1,"ShieldLoop_InActive")
 		
-		WW99 D 0 A_JumpIfInventory("WTShieldCounter",10,"ShieldLoop2")
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 1 A_SpawnItemEx("WTShieldProjectile",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop
-	ShieldLoop2:
-		WW99 C 0 A_JumpIfInventory("WTShieldCounter",25,"ShieldLoop3")
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 C 1 A_SpawnItemEx("WTShieldProjectile",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop
-	ShieldLoop3:
-		WW99 B 0 A_JumpIfInventory("WTShieldCounter",40,"ShieldLoop4")
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 B 1 A_SpawnItemEx("WTShieldProjectile",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop
-	ShieldLoop4:
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 A 1 A_SpawnItemEx("WTShieldProjectile",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop
-
-	ShieldLoop_InActive:
-		TNT1 A 0 A_JumpIfInventory("WTWeaponActive",1,1)
-		goto ShieldStop
-		TNT1 A 0 A_JumpIfInventory("WTShieldCounter",1,1)
-		goto ShieldEntry
-		WW99 D 0 A_JumpIfInventory("WTShieldCounter",10,2)
-		WW99 D 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
+		WW99 A 0 A_JumpIfInventory("WTShieldCounter",40,4)
+		WW99 B 0 A_JumpIfInventory("WTShieldCounter",25,3)
+		WW99 C 0 A_JumpIfInventory("WTShieldCounter",10,2)
+		WW99 D 0
+		"####" "#" 1 A_GiveInventory("SamsaraWitchavenShieldHandler")
 		goto ShieldLoop
-		WW99 C 0 A_JumpIfInventory("WTShieldCounter",25,2)
-		WW99 C 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
-		goto ShieldLoop
-		WW99 B 0 A_JumpIfInventory("WTShieldCounter",40,2)
-		WW99 B 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
-		goto ShieldLoop
-		WW99 A 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
-		goto ShieldLoop
-
-//--  Due to zandy desyncs and beign sometimes unstable, this was added  --\\
-
-	ShieldLoop_InActive_Coop:
-		TNT1 A 0 A_JumpIfInventory("WTWeaponActive",1,1)
-		goto ShieldStop
-		TNT1 A 0 A_JumpIfInventory("WTShieldCounter",1,1)
-		goto ShieldEntry
-		WW99 D 0 A_JumpIfInventory("WTShieldCounter",10,2)
-		WW99 D 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
-		goto ShieldLoop_Coop
-		WW99 C 0 A_JumpIfInventory("WTShieldCounter",25,2)
-		WW99 C 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
-		goto ShieldLoop_Coop
-		WW99 B 0 A_JumpIfInventory("WTShieldCounter",40,2)
-		WW99 B 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
-		goto ShieldLoop_Coop
-		WW99 A 1 //A_FireCustomMissile("WTShieldProjectile",-10,0)
-		goto ShieldLoop_Coop
-		
-	ShieldLoop_Coop:
-		TNT1 A 0 A_JumpIfInventory("WTWeaponActive",1,1)
-		goto ShieldStop
-		TNT1 A 0 A_JumpIfInventory("WTShieldCounter",1,1)
-		goto ShieldEntry
-		TNT1 A 0 A_JumpIfInventory("WTShieldTrigger",2,"ShieldRefresh")
-		TNT1 A 0 A_GiveInventory("WTShieldActive",1)
-		TNT1 A 0 A_JumpIfInventory("WTShieldDisable",1,"ShieldLoop_InActive_Coop")
-	
-		WW99 D 0 A_JumpIfInventory("WTShieldCounter",10,"ShieldLoop_Coop2")
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 1 A_SpawnItemEx("WTShieldProjectile_Coop",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop_Coop
-	ShieldLoop_Coop2:
-		WW99 C 0 A_JumpIfInventory("WTShieldCounter",25,"ShieldLoop_Coop3")
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 C 1 A_SpawnItemEx("WTShieldProjectile_Coop",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop_Coop
-	ShieldLoop_Coop3:
-		WW99 B 0 A_JumpIfInventory("WTShieldCounter",40,"ShieldLoop_Coop4")
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 B 1 A_SpawnItemEx("WTShieldProjectile_Coop",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop_Coop
-	ShieldLoop_Coop4:
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 D 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		WW99 A 1 A_SpawnItemEx("WTShieldProjectile_Coop",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
-		Goto ShieldLoop_Coop
 	}
 }
 
@@ -280,6 +129,45 @@ Actor WTWeaponActive  : WTBoolean {}
 Actor WTShieldDisable : WTBoolean {}
 Actor WTShieldCounter : WTCounter { inventory.maxamount 50 }
 Actor WTShieldActive  : WTBoolean {}
+
+actor SamsaraWitchavenShieldHandler : Trigger
+{
+    States
+    {
+      // Shield stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("WTShieldDisable",1,"PickupStop")
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
+      PickupDM:
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //SetMaster Flag shouldn't matter, since it's using target not master, but it breaks if you remove the flag. 
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER) //Add more actors spawned if it's not where you want, just adjust distance out if you want all further out and otherwise just the angle
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        stop
+
+      PickupCoop:
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,0,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-3,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-6,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-9,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-12,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        TNT1 A 0 A_SpawnItemEx("WTShieldProjectile_Coop",24,-15,0,0,0,0,0,SXF_NOCHECKPOSITION|SXF_SETMASTER)
+        stop
+    }
+}
 
 Actor WTShieldProjectile
 {
