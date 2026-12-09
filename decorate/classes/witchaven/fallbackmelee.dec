@@ -14,14 +14,15 @@ Actor Witchaven_Dagger : WTWeapon
 		TNT1 A -1
 		stop
 	Select:
-		TNT1 A 0 A_GiveInventory("WTWeaponActive",1)
+		TNT1 A 0 A_GiveInventory("WTWeaponActive")
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
 	SelectLoop:
 		TNT1 AAAAAAAAAAAAAAAAAAAA 0 A_Raise
 		TNT1 A 1 A_Raise
 		loop
 	Deselect:
-		TNT1 A 0 A_TakeInventory("WTWeaponActive",1)
-		TNT1 A 0 A_TakeInventory("WTShieldActive",1)
+		TNT1 A 0 A_TakeInventory("WTWeaponActive")
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
 	DeselectLoop:
 		TNT1 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
 		//TNT1 AAAAAAAAAAAAAAAAAAAA 0 A_Lower
@@ -29,9 +30,12 @@ Actor Witchaven_Dagger : WTWeapon
 		loop
 		
 	Ready:
-		TNT1 A 0 A_GiveInventory("WTWeaponActive",1)
-		WW02 A 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
-		TNT1 A 0 A_GiveInventory("WTWeaponActive",1) // map change hack
+		TNT1 A 0 A_GiveInventory("WTWeaponActive")
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
+		WW02 A 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+		TNT1 A 0 A_GiveInventory("WTWeaponActive") // map change hack
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
+		WW02 A 2 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		WW02 BCDEFGHIJKL 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		TNT1 A 0 A_GunFlash("Flash",GFF_NOEXTCHANGE)
 	ReadyActual:
@@ -82,7 +86,6 @@ actor SamsaraWitchavenDaggerAttackHandler : Trigger
       PickupCoop:
         TNT1 A 0 A_FireCustomMissile("WTDaggerProjectileCoop",0,false,0,8)
         stop
-
     }
 }
 
@@ -102,7 +105,6 @@ actor SamsaraWitchavenDaggerWeakAttackHandler : Trigger
       PickupCoop:
         TNT1 A 0 A_FireCustomMissile("WTDaggerProjectileWeakCoop",0,false,0,8)
         stop
-
     }
 }
 

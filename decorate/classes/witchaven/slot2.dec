@@ -19,6 +19,7 @@ Actor "Shortsword" : WTWeapon
 		Loop
 	Select:
 		TNT1 A 0 A_GiveInventory("WTWeaponActive")
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
 	SelectLoop:
 		TNT1 AAAAAAAAAAAAAAAAAAAA 0 A_Raise
 		TNT1 A 1 A_Raise
@@ -37,8 +38,12 @@ Actor "Shortsword" : WTWeapon
 	ReadyUnpowered:
 		WW11 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStopper")
 		TNT1 A 0 A_GiveInventory("WTWeaponActive")
-		WW10 A 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (normal)
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
+		WW10 A 1 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (normal)
+		WW11 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStopper") // just in case
 		TNT1 A 0 A_GiveInventory("WTWeaponActive") // map change hack
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
+		WW10 A 2 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (normal)
 		WW10 BCDEFG 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		WW10 H 0 A_GunFlash("Flash",GFF_NOEXTCHANGE) //Call shield statemachine
 		goto ReadyActual
@@ -48,8 +53,13 @@ Actor "Shortsword" : WTWeapon
 		goto ReadyUnpowered
 		WW11 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStarter")
 		TNT1 A 0 A_GiveInventory("WTWeaponActive")
-		WW11 A 4 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (fire)
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,2)
+		WW11 A 1 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE) //Draw sword animation (fire)
+		WW11 A 0 A_GiveInventory("SamsaraWitchavenShortswordPoweredIdleSoundStarter") // just in case
 		TNT1 A 0 A_GiveInventory("WTWeaponActive") // map change hack
+		TNT1 A 0 A_TakeInventory("WTShieldActive")
+		WW11 A 3 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		WW11 BCDEFG 4 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		WW11 H 0 A_GunFlash("Flash",GFF_NOEXTCHANGE) //Call shield statemachine
 		goto ReadyActual
