@@ -41,7 +41,8 @@ Actor "Pike Axe" : WTWeapon
 		WW31 A 0 A_JumpIfInventory("Cell",10,1)
 		goto ReadyUnpowered
 		WW31 A 0 A_GiveInventory("SamsaraWitchavenPikeAxePoweredIdleSoundStarter")
-		WW31 AAABBBCCDDEE 1 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+		WW31 AB 3 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+		WW31 CDE 2 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
 		goto ReadyActual
 		
 	ReadyActual:
@@ -65,7 +66,7 @@ Actor "Pike Axe" : WTWeapon
 		WW30 A 0 A_Jump(256,"Attack1","Attack2")
 	Attack1:
 		WW30 GH 4 offset(0,32)
-		WW30 I 3 A_PlayWeaponSound("ggen/swing5")
+		WW30 I 3 A_PlaySound("ggen/swing5",CHAN_WEAPON)
 		WW30 J 3
 		WW30 K 3 A_GiveInventory("SamsaraWitchavenPikeAxeAttackHandler")
 		WW30 L 3
@@ -73,13 +74,13 @@ Actor "Pike Axe" : WTWeapon
 		WW30 F 4
 		goto ReadyActual
 	Attack2:
-		WW30 M 3 A_PlayWeaponSound("ggen/swing5")
-		WW30 N 3 A_GiveInventory("SamsaraWitchavenPikeAxeWeakAttack1Handler")
+		WW30 M 3 A_PlaySound("ggen/swing5",CHAN_WEAPON)
+		WW30 N 3 A_GiveInventory("SamsaraWitchavenPikeAxeWeakAttackHandler1")
 		WW30 OPQ 3
 		TNT1 A 4
-		WW30 R 4 A_PlayWeaponSound("ggen/swing5")
+		WW30 R 4 A_PlaySound("ggen/swing5",CHAN_WEAPON)
 		WW30 S 4
-		WW30 T 4 A_GiveInventory("SamsaraWitchavenPikeAxeWeakAttack2Handler")
+		WW30 T 4 A_GiveInventory("SamsaraWitchavenPikeAxeWeakAttackHandler2")
 		WW30 U 4
 		TNT1 A 4
 		WW30 F 4
@@ -90,13 +91,10 @@ Actor "Pike Axe" : WTWeapon
 		WW31 A 0 A_JumpIfInventory("Cell",10,1)
 		goto FireUnpowered
 		TNT1 A 0 A_AlertMonsters
-		WW31 J 4 bright offset(0,32)
-		WW31 K 4 bright offset(0,32)
-		WW31 I 0 A_PlaySoundEx("voice","ggen/swing5",0,0)
-		WW31 L 3 bright A_PlayWeaponSound("ggen/insect")
+		WW31 JK 4 bright offset(0,32)
+		WW31 I 0 A_PlaySound("ggen/swing5",CHAN_WEAPON)
+		WW31 L 3 bright A_PlaySound("ggen/insect")
 		WW31 M 3 bright
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"CoopMegaAttack1")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopMegaAttack1")
 		WW31 N 3 bright A_GiveInventory("SamsaraWitchavenPikeAxePoweredAttackHandler")
 		WW31 O 3 bright
 		TNT1 A 8
@@ -144,7 +142,7 @@ actor SamsaraWitchavenPikeAxeAttackHandler : Trigger
     }
 }
 
-actor SamsaraWitchavenPikeAxeWeakAttack1Handler : Trigger
+actor SamsaraWitchavenPikeAxeWeakAttackHandler1 : Trigger
 {
     States
     {
@@ -162,7 +160,7 @@ actor SamsaraWitchavenPikeAxeWeakAttack1Handler : Trigger
     }
 }
 
-actor SamsaraWitchavenPikeAxeWeakAttack2Handler : Trigger
+actor SamsaraWitchavenPikeAxeWeakAttackHandler2 : Trigger
 {
     States
     {
@@ -274,44 +272,35 @@ Actor WTThrownAxe
 	States
 	{
 	Spawn:
-		TNT1 A 0
-		WP30 A 0 A_PlaySoundEx("gthrow/swing","body",0,0)
+		WP30 A 0 Bright
+		WP30 A 0 A_PlaySound("gthrow/swing")
 		WP30 ABCDE 4 bright A_SeekerMissile(10,50,SMF_LOOK|SMF_PRECISE,120,10)
 		loop
 	Death:
 	Crash:
 		//WP30 BBB 36 //3 sec
-		TNT1 A 1 A_PlaySoundEx("ggen/metal_s","body",0,0)
+		TNT1 A 1 A_PlaySound("ggen/metal_s")
 		stop
 	XDeath:
 		TNT1 A 0 A_GiveInventory("WTMegaGoreSpawner",1,AAPTR_TRACER)
-		TNT1 A 1 A_PlaySoundEx("ggen/metal_l","body",0,0)
+		TNT1 A 1 A_PlaySound("ggen/metal_l")
 		stop
 	}
 }
 
-Actor WTThrownAxe_2 : WTThrownAxe { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES  }
+Actor WTThrownAxe_2 : WTThrownAxe { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES }
 
 Actor WTThrownAxe_3 : WTThrownAxe // dm
 {
-	-SEEKERMISSILE
+	//-SEEKERMISSILE
 	Speed 36
 	Damage (200)
 	States
 	{
 	Spawn:
-		TNT1 A 0
-		WP30 A 0 A_PlaySoundEx("gthrow/swing","body",0,0)
+		WP30 A 0 Bright
+		WP30 A 0 A_PlaySound("gthrow/swing")
 		WP30 ABCDE 4 bright A_SeekerMissile(1,5,SMF_LOOK|SMF_PRECISE,60,5)
 		loop
-	Death:
-	Crash:
-		//WP30 BBB 36 //3 sec
-		TNT1 A 1 A_PlaySoundEx("ggen/metal_s","body",0,0)
-		stop
-	XDeath:
-		TNT1 A 0 A_GiveInventory("WTMegaGoreSpawner",1,AAPTR_TRACER)
-		TNT1 A 1 A_PlaySoundEx("ggen/metal_l","body",0,0)
-		stop
 	}
 }
