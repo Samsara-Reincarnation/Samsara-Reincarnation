@@ -75,18 +75,18 @@ Actor "Broad Sword" : WTWeapon
 		WW54 A 0 A_Jump(256,"Attack1","Attack2")
 	Attack1:
 		WW54 ABC 3
-		WW54 D 0 A_PlayWeaponSound("ggen/swing4")
+		WW54 D 0 A_PlaySound("ggen/swing4",CHAN_WEAPON)
 		WW54 D 3 A_GiveInventory("WTShieldDisable") //Disable shield, else the projectile gets blocked
 		WW54 E 3 A_GiveInventory("SamsaraWitchavenBroadswordAttackHandler")
 		WW54 F 3 A_TakeInventory("WTShieldDisable")
 		TNT1 A 6
 		WW54 G 0 A_Refire(1)
 		goto ReadyActual
-		TNT1 A 0 A_Jump(128,"AttackMaceCheck")
-		goto ReadyActual
+		TNT1 A 0 A_Jump(256,"Fire","AttackMaceCheck")
+		goto Fire
 	Attack2:
 		WW55 ABC 3
-		WW55 D 0 A_PlayWeaponSound("ggen/swing4")
+		WW55 D 0 A_PlaySound("ggen/swing4",CHAN_WEAPON)
 		WW55 D 3 A_GiveInventory("WTShieldDisable") //Disable shield, else the projectile gets blocked
 		WW55 E 3 A_GiveInventory("SamsaraWitchavenBroadswordWeakAttackHandler")
 		WW55 F 3 A_TakeInventory("WTShieldDisable")
@@ -94,68 +94,66 @@ Actor "Broad Sword" : WTWeapon
 		TNT1 A 6
 		WW55 G 0 A_Refire(1)
 		goto ReadyActual
-		TNT1 A 0 A_Jump(128,"AttackMaceCheck")
-		goto ReadyActual
-		
-	AttackMace:
+		TNT1 A 0 A_Jump(256,"Fire","AttackMaceCheck")
+		goto Fire
+
+	FirePowered:
+		WW54 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+		WW54 A 0 A_JumpIfInventory("Clip",4,1)
+		goto FireUnpowered
+		TNT1 A 0 A_AlertMonsters
+		TNT1 A 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredIdleSoundStarter")
+		WW54 A 0 A_Jump(256,"Attack1Powered","Attack2Powered")
+	Attack1Powered:
+		WW54 ABC 3 bright
+		WW54 D 0 bright A_PlaySound("ggen/insect",CHAN_WEAPON)
+		WW54 D 3 bright A_GiveInventory("WTShieldDisable") //Disable shield, else the projectile gets blocked
+		WW54 E 3 bright A_GiveInventory("SamsaraWitchavenBroadswordPoweredAttackHandler")
+		WW54 F 3 bright A_TakeInventory("WTShieldDisable")
+		TNT1 A 6 bright
+		WW54 G 0 bright A_Refire(1)
+		goto ReadyActual	
+		TNT1 A 0 A_Jump(256,"Fire","AttackMaceCheck")
+		goto Fire
+	Attack2Powered:
+		WW55 ABC 3 bright
+		WW55 D 0 bright A_PlaySound("ggen/insect",CHAN_WEAPON)
+		WW55 D 3 bright A_GiveInventory("WTShieldDisable") //Disable shield, else the projectile gets blocked
+		WW55 E 3 bright A_GiveInventory("SamsaraWitchavenBroadswordPoweredWeakAttackHandler")
+		WW55 F 3 bright A_TakeInventory("WTShieldDisable")
+		WW55 G 3 bright
+		TNT1 A 6 bright
+		WW55 G 0 bright A_Refire(1)
+		goto ReadyActual	
+		TNT1 A 0 A_Jump(256,"Fire","AttackMaceCheck")
+		goto Fire
+
+	AttackMaceCheck:
+		TNT1 A 0 A_JumpIfInventory("Fire Mace",1,1)
+		goto Fire
+		TNT1 A 0 A_JumpIfInventory("WTShieldActive",1,"Fire")
+		TNT1 A 0 A_JumpIfInventory("WTSlotVClip",1,"AttackMacePowered")	
+	AttackMaceUnpowered:
 		WW56 A 3
-		WW56 B 3 A_PlayWeaponSound("ggen/swing3")
+		WW56 B 3 A_PlaySound("ggen/swing3",CHAN_WEAPON)
 		WW56 C 3 A_GiveInventory("WTShieldDisable") //Disable shield, else the projectile gets blocked
 		WW56 D 3 A_GiveInventory("SamsaraWitchavenBroadswordMaceAttackHandler")
 		WW56 E 3 A_TakeInventory("WTShieldDisable")
 		TNT1 A 6
 		goto ReadyActual
 		
-	AttackMaceCheck:
-		TNT1 A 0 A_JumpIfInventory("WTShieldCounter",1,"ReadyActual")
-		TNT1 A 0 A_JumpIfInventory("Fire Mace",1,1)
-		goto ReadyActual
-		TNT1 A 0 A_JumpIfInventory("WTSlotVClip",1,"AttackPoweredMace")	
-		goto AttackMace
-		
-	FirePowered:
-		WW54 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		WW54 A 0 A_JumpIfInventory("Clip",4,1)
-		goto FireUnpowered
-		TNT1 A 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredIdleSoundStarter")
-		WW54 A 0 A_Jump(256,"Attack1Powered","Attack2Powered")
-	Attack1Powered:
-		WW54 ABC 3 bright
-		WW54 D 0 bright A_PlayWeaponSound("ggen/insect")
-		WW54 D 3 bright A_GiveInventory("WTShieldDisable",1) //Disable shield, else the projectile gets blocked
-		WW54 E 3 bright A_GiveInventory("SamsaraWitchavenBroadswordPoweredAttackHandler")
-		WW54 F 3 bright A_TakeInventory("WTShieldDisable",1)
-		TNT1 A 6 bright
-		WW54 G 0 bright A_Refire(1)
-		goto ReadyActual	
-		TNT1 A 0 A_Jump(128,"AttackMaceCheck")
-		goto ReadyActual
-	Attack2Powered:
-		WW55 ABC 3 bright
-		WW55 D 0 bright A_PlayWeaponSound("ggen/insect")
-		WW55 D 3 bright A_GiveInventory("WTShieldDisable",1) //Disable shield, else the projectile gets blocked
-		WW55 E 3 bright A_GiveInventory("SamsaraWitchavenBroadswordPoweredWeakAttackHandler")
-		WW55 F 3 bright A_TakeInventory("WTShieldDisable",1)
-		WW55 G 3 bright
-		TNT1 A 6 bright
-		WW55 G 0 bright A_Refire(1)
-		goto ReadyActual	
-		TNT1 A 0 A_Jump(128,"AttackMaceCheck")
-		goto ReadyActual
-	AttackPoweredMace:
+	AttackMacePowered:
 		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)	
 		TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
-		goto AttackMace
-		TNT1 A 0 A_JumpIfInventory("WTSlotVClip",1,1)
-		TNT1 A 0 A_AlertMonsters	
-		WW57 A 3
-		WW57 B 0 A_PlayWeaponSound("gspell/fire")
-		WW57 B 3 A_GiveInventory("WTShieldDisable",1) //Disable shield, else the projectile gets blocked
+		goto AttackMaceUnpowered
+		WW57 A 3 A_AlertMonsters
+		WW57 B 0 A_PlaySound("gspell/fire",CHAN_WEAPON)
+		WW57 B 3 A_GiveInventory("WTShieldDisable") //Disable shield, else the projectile gets blocked
 		TNT1 A 0 A_TakeInventory("SamsaraTakingAmmo")
-		WW57 CD 3 bright A_GiveInventory("SamsaraWitchavenBroadswordPoweredMaceAttackHandler")
+		WW57 CD 3 bright A_GiveInventory("SamsaraWitchavenBroadswordMacePoweredAttackHandler")
 		TNT1 A 0 A_GiveInventory("SamsaraTakingAmmo")
-		WW57 E 3 bright A_GiveInventory("SamsaraWitchavenBroadswordPoweredMaceAttackHandler")
-        TNT1 A 0 A_TakeInventory("WTShieldDisable",1)
+		WW57 E 3 bright A_GiveInventory("SamsaraWitchavenBroadswordMacePoweredAttackHandler")
+        TNT1 A 0 A_TakeInventory("WTShieldDisable")
 		goto ReadyActual
 		
 	Altfire:
@@ -172,6 +170,7 @@ Actor "Broad Sword" : WTWeapon
 		WW52 H 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredIdleSoundStarter")
 		WW52 AAA 3 bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 		goto ReadyActual
+
 	TakeClip:
 		WW52 A 0 A_TakeInventory("WTSlotVSClip")
 		WW52 A 0 A_GiveInventory("SamsaraWitchavenBroadswordPoweredIdleSoundStopper")
@@ -212,24 +211,6 @@ actor SamsaraWitchavenBroadswordWeakAttackHandler : Trigger
 
       PickupCoop:
         TNT1 A 0 A_FireCustomMissile("WTBroadswordProjectile_Weak_2",0,false,4,6)
-        stop
-    }
-}
-
-actor SamsaraWitchavenBroadswordMaceAttackHandler : Trigger
-{
-    States
-    {	  
-      // Attack stuff
-      Pickup:
-        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
-        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
-      PickupDM:
-        TNT1 A 0 A_FireCustomMissile("WTFireMaceProjectile_Weak",0,false,4,8)
-        stop
-
-      PickupCoop:
-        TNT1 A 0 A_FireCustomMissile("WTFireMaceProjectile_Weak_2",0,false,4,8)
         stop
     }
 }
@@ -316,7 +297,25 @@ actor SamsaraWitchavenBroadswordPoweredWeakAttackHandler : Trigger
     }
 }
 
-actor SamsaraWitchavenBroadswordPoweredMaceAttackHandler : Trigger
+actor SamsaraWitchavenBroadswordMaceAttackHandler : Trigger
+{
+    States
+    {	  
+      // Attack stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
+      PickupDM:
+        TNT1 A 0 A_FireCustomMissile("WTFireMaceProjectile_Weak",0,false,4,8)
+        stop
+
+      PickupCoop:
+        TNT1 A 0 A_FireCustomMissile("WTFireMaceProjectile_Weak_2",0,false,4,8)
+        stop
+    }
+}
+
+actor SamsaraWitchavenBroadswordMacePoweredAttackHandler : Trigger
 {
     States
     {
