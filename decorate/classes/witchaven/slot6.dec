@@ -1,3 +1,6 @@
+actor SamsaraWitchavenTwoHandSwordPoweredIdleSoundCheck : Boolean {}
+actor SamsaraWitchavenTwoHandSwordPoweredAmmoTaken : Boolean {} // for spread rune
+
 Actor "Frozen Two-Hand Sword" : WTWeapon
 {
 	Weapon.Slotnumber 6
@@ -16,175 +19,281 @@ Actor "Frozen Two-Hand Sword" : WTWeapon
 		PWHG ABCD 5 Bright
 		Loop
 	Select:
-		TNT1 A 0 A_TakeInventory("WTWeaponActive",1)
-		TNT1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 0 A_Raise
+		TNT1 A 0 A_TakeInventory("WTWeaponActive")
+	SelectLoop:
+		TNT1 AAAAAAAAAAAAAAAAAAAA 0 A_Raise
 		TNT1 A 1 A_Raise
 		loop
 	Deselect:
-		WW90 A 0 A_TakeInventory("WTSlotVIIClip",999)
-		TNT1 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
+	DeselectLoop:
+		WW90 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStopper")
+		WW90 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
 		WW90 N 1 A_Lower
-		loop		
-	Ready:
-		WW90 A 0 A_JumpIfInventory("Cell",5,"MegaDraw")
-	Draw:
-		WW90 ABCDEFGHIJKLM 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
-		goto WIdle
-	MegaDraw:
-		WW92 AAABBCCCDDEEEFFGGGHHIIIJJKKKLL 1 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
-		goto MegaWIdle		
-	WIdle:
-		WW90 A 0 A_JumpIfInventory("WTSlotVIIClip",1,2)
-		WW90 A 0 A_JumpIfInventory("Cell",5,"MegaWIdle")
-		WW90 N 2 A_WeaponReady
 		loop
-	MegaWIdle:
-		WW92 N 0 A_PlayWeaponSound("ggen/buzzloop")
+		
+	Ready:
+		WW90 A 0 A_JumpIfInventory("WTSlotVIIClip",1,"ReadyPowered")
+	ReadyUnpowered:
+		TNT1 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStopper")
+		WW90 ABCDEFGHIJKLM 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+		goto ReadyActual
+	ReadyPowered:
+		WW92 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+		WW92 A 0 A_JumpIfInventory("Cell",5,1)
+		goto ReadyUnpowered
+		WW92 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStarter")
+		WW92 AAABBCCCDDEEEFFGGGHHIIIJJKKKLL 1 bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE)
+		goto ReadyActual
+	
+	ReadyActual:
+		WW90 N 0 A_JumpIfInventory("WTSlotVIIClip",1,"ReadyActualPowered")
+	ReadyActualUnpowered:
+		WW90 N 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStopper")
+		WW90 N 1 A_WeaponReady
+		goto ReadyActual
+	ReadyActualPowered:
+		WW92 M 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+		WW92 M 0 A_JumpIfInventory("Cell",5,1)
+		goto ReadyActualUnpowered
+		WW92 M 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStarter")
 		WW92 MNOPQ 4 bright A_WeaponReady
-		WW92 A 0 A_JumpIfInventory("Cell",5,"MegaWIdle")
-		WW92 N 0 A_PlayWeaponSound("DSNONE")
-		goto WIdle		
-	Altfire:
-		WW90 A 0 A_JumpIfInventory("WTSlotVIIClip",1,"TakeClip")
-	GiveClip:
-		WW90 A 0 A_PlayWeaponSound("DSNONE")
-		WW90 NNN 4 A_GiveInventory("WTSlotVIIClip",1)
-		goto WIdle
-	TakeClip:
-		WW90 A 0 A_TakeInventory("WTSlotVIIClip",999)
-		TNT1 A 0 A_JumpIfInventory("Cell",5,4)
-		WW90 NNN 4
-		goto WIdle
-		WW90 A 0 A_PlayWeaponSound("ggen/buzzloop")
-		WW92 OPQ 4 bright
-		goto MegaWIdle		
+		goto ReadyActual	
+			
 	Fire:
-		WW90 A 0 A_JumpIfInventory("WTSlotVIIClip",1,"NFire")
-		WW90 A 0 A_JumpIfInventory("Cell",5,"MegaFire")
-	NFire:
-		WW90 A 0 A_JumpIfInventory("WTAttackClip",1,2)
-		WW90 A 0 A_GiveInventory("WTAttackClip",1)
-		goto Attack1
-		WW90 A 0 A_TakeInventory("WTAttackClip",1)
-		goto Attack2
-	MegaFire:
-		WW92 A 0 A_JumpIfInventory("WTAttackClip",1,2)
-		WW92 A 0 A_GiveInventory("WTAttackClip",1)
-		goto MegaAttack1
-		WW92 A 0 A_TakeInventory("WTAttackClip",1)
-		goto MegaAttack2		
+		WW90 A 0 A_JumpIfInventory("WTSlotVIIClip",1,"FirePowered")
+	FireUnpowered:
+		WW20 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStopper")
+		WW20 A 0 A_Jump(256,"Attack1","Attack2")
 	Attack1:
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"CoopAttack1")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopAttack1")
 		WW90 OPQR 3
 		WW90 S 3 A_PlayWeaponSound("ggen/swing4")
 		WW90 T 3
-		WW90 U 3 A_FireCustomMissile("WTTwoHandProjectile",0,0,4,10)
+		WW90 U 3 A_GiveInventory("SamsaraWitchavenTwoHandSwordAttackHandler")
 		WW90 VW 3
 		TNT1 A 5
 		WW90 N 1 offset(-40,43)
 		WW90 N 1 offset(-20,38)
 		WW90 N 2 offset(0,32)
 		WW90 N 0 A_Refire
-		goto WIdle
-	CoopAttack1:
-		WW90 OPQR 3
-		WW90 S 3 A_PlayWeaponSound("ggen/swing4")
-		WW90 T 3
-		WW90 U 3 A_FireCustomMissile("WTTwoHandProjectile_2",0,0,4,10)
-		WW90 VW 3
-		TNT1 A 5
-		WW90 N 1 offset(-40,43)
-		WW90 N 1 offset(-20,38)
-		WW90 N 2 offset(0,32)
-		WW90 N 0 A_Refire
-		goto WIdle		
+		goto ReadyActual
 	Attack2:
 		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"CoopAttack2")
 		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopAttack2")
 		WW90 XYZ 3
 		WW91 A 3 A_PlayWeaponSound("ggen/swing4")
 		WW91 B 3
-		WW91 C 3 A_FireCustomMissile("WTTwoHandProjectile",0,0,1,10)
+		WW91 C 3 A_GiveInventory("SamsaraWitchavenTwoHandSwordWeakAttackHandler")
 		WW91 DE 3
 		TNT1 A 5
 		WW90 N 1 offset(-40,43)
 		WW90 N 1 offset(-20,38)
 		WW90 N 2 offset(0,32)
 		WW90 N 0 A_Refire
-		goto WIdle
-	CoopAttack2:
-		WW90 XYZ 3
-		WW91 A 3 A_PlayWeaponSound("ggen/swing4")
-		WW91 B 3
-		WW91 C 3 A_FireCustomMissile("WTTwoHandProjectile_2",0,0,1,10)
-		WW91 DE 3
-		TNT1 A 5
-		WW90 N 1 offset(-40,43)
-		WW90 N 1 offset(-20,38)
-		WW90 N 2 offset(0,32)
-		WW90 N 0 A_Refire
-		goto WIdle	
-	MegaAttack1:
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"CoopMegaAttack1")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopMegaAttack1")
+		goto ReadyActual
+		
+	FirePowered:
+		WW20 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+		WW20 A 0 A_JumpIfInventory("Cell",5,1)
+		goto FireUnpowered
+		TNT1 A 0 A_AlertMonsters
+		WW20 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStarter")
+		WW20 A 0 A_Jump(256,"Attack1Powered","Attack2Powered")
+		
+	Attack1Powered:
 		TNT1 A 0 A_AlertMonsters
 		WW90 NO 2 //Display extra animation
 		WW92 RSTU 2 bright
 		WW92 V 2 bright A_PlayWeaponSound("ggen/insect")
 		WW92 W 2 bright
-		WW92 X 2 bright A_FireCustomMissile("WTMegaTwoHandProjectile",0,0,4,12)
+		WW92 X 2 bright A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredAttackHandler")
 		WW92 YZ 2 bright
 		TNT1 A 4 bright
 		WW92 P 1 bright offset(-40,43)
 		WW92 P 1 bright offset(-20,38)
 		WW92 P 2 bright offset(0,32)
 		WW90 N 0 A_Refire
-		goto WIdle
-	CoopMegaAttack1:
-		TNT1 A 0 A_AlertMonsters	
-		WW90 NO 2 //Display extra animation
-		WW92 RSTU 2 bright
-		WW92 V 2 bright A_PlayWeaponSound("ggen/insect")
-		WW92 W 2 bright
-		WW92 X 2 bright A_FireCustomMissile("WTMegaTwoHandProjectile_2",0,0,4,12)
-		WW92 YZ 2 bright
-		TNT1 A 4 bright
-		WW92 P 1 bright offset(-40,43)
-		WW92 P 1 bright offset(-20,38)
-		WW92 P 2 bright offset(0,32)
-		WW90 N 0 A_Refire
-		goto WIdle	
-	MegaAttack2:
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"CoopMegaAttack2")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopMegaAttack2")
+		goto ReadyActual
+	Attack2Powered:
 		TNT1 A 0 A_AlertMonsters		
 		WW93 ABC 3 bright
 		WW93 D 2 bright A_PlayWeaponSound("ggen/insect")
 		WW93 E 2 bright
-		WW93 F 2 bright A_FireCustomMissile("WTMegaTwoHandProjectile_Weak",0,0,1,12)
+		WW93 F 2 bright A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredWeakAttackHandler")
 		WW93 G 2 bright
 		TNT1 A 4 bright
 		WW92 P 1 bright offset(-40,43)
 		WW92 P 1 bright offset(-20,38)
 		WW92 P 2 bright offset(0,32)
 		WW90 N 0 A_Refire
-		goto WIdle
-	CoopMegaAttack2:
-		TNT1 A 0 A_AlertMonsters	
-		WW93 ABC 3 bright
-		WW93 D 2 bright A_PlayWeaponSound("ggen/insect")
-		WW93 E 2 bright
-		WW93 F 2 bright A_FireCustomMissile("WTMegaTwoHandProjectile_Weak_2",0,0,1,12)
-		WW93 G 2 bright
-		TNT1 A 4 bright
-		WW92 P 1 bright offset(-40,43)
-		WW92 P 1 bright offset(-20,38)
-		WW92 P 2 bright offset(0,32)
-		WW90 N 0 A_Refire
-		goto WIdle
+		goto ReadyActual
 		
+	Altfire:
+		WW90 A 0 A_JumpIfInventory("WTSlotVIIClip",1,"TakeClip")
+	GiveClip:
+		WW90 N 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"GiveClip2")
+		WW90 N 0 A_JumpIfInventory("Cell",5,"GiveClip2")
+		WW90 N 0 A_GiveInventory("WTSlotVIIClip")
+		WW90 N 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStopper")
+		WW90 NNN 4 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+		goto ReadyActual
+	GiveClip2:
+		WW92 O 0 A_GiveInventory("WTSlotVIIClip")
+		WW92 O 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStarter")
+		WW92 OPQ 4 bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+		goto ReadyActual
+		
+	TakeClip:
+		WW90 L 0 A_TakeInventory("WTSlotVIIClip")
+		WW90 L 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundStopper")
+		WW90 NNN 4 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+		goto ReadyActual
+				
 	}
+}
+
+actor SamsaraWitchavenTwoHandSwordAttackHandler : Trigger
+{
+    States
+    {
+	  // Attack stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
+      PickupDM:
+        TNT1 A 0 A_FireCustomMissile("WTTwoHandProjectile",0,false,4,10)
+        stop
+
+      PickupCoop:
+        TNT1 A 0 A_FireCustomMissile("WTTwoHandProjectile_2",0,false,4,10)
+        stop
+    }
+}
+
+actor SamsaraWitchavenTwoHandSwordWeakAttackHandler : Trigger
+{
+    States
+    {
+	  // Attack stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupCoop")
+      PickupDM:
+        TNT1 A 0 A_FireCustomMissile("WTTwoHandProjectile_Weak",0,false,1,10)
+        stop
+
+      PickupCoop:
+        TNT1 A 0 A_FireCustomMissile("WTTwoHandProjectile_Weak_2",0,false,1,10)
+        stop
+    }
+}
+
+actor SamsaraWitchavenTwoHandSwordPoweredAttackHandler : Trigger
+{
+    States
+    {
+      // Initializing stuff
+      Pickup:
+        TNT1 A 0 A_TakeInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken")
+        goto PickupAmmoCheck
+
+	  // Ammo checking stuff
+      PickupAmmoCheck:
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+		TNT1 A 0 A_JumpIfInventory("Cell",5,"PickupAttack")
+		stop
+	  
+      // Attack stuff
+      PickupAttack:
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackInfinite")
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectile",0,false,4,12)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectile_2",0,false,4,12)
+        stop
+
+      PickupAttackInfinite:  
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackInfiniteCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackInfiniteCoop")
+      PickupAttackInfiniteDM:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectileInfinite",0,false,4,12)
+        stop
+
+      PickupAttackInfiniteCoop:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectileInfinite_2",0,false,4,12)
+        stop
+    }
+}
+
+actor SamsaraWitchavenTwoHandSwordPoweredWeakAttackHandler : Trigger
+{
+    States
+    {
+      // Initializing stuff
+      Pickup:
+        TNT1 A 0 A_TakeInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken")
+        goto PickupAmmoCheck
+
+	  // Ammo checking stuff
+      PickupAmmoCheck:
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+		TNT1 A 0 A_JumpIfInventory("Cell",5,"PickupAttack")
+		stop
+	  
+      // Attack stuff
+      PickupAttack:
+	    TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttackInfinite")
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectile_Weak",0,false,4,12)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectile_Weak_2",0,false,4,12)
+        stop
+
+      PickupAttackInfinite:  
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackInfiniteCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackInfiniteCoop")
+      PickupAttackInfiniteDM:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectileInfinite_Weak",0,false,4,12)
+        stop
+
+      PickupAttackInfiniteCoop:
+        TNT1 A 0 A_FireCustomMissile("WTMegaTwoHandProjectileInfinite_Weak_2",0,false,4,12)
+        stop
+    }
+}
+
+actor SamsaraWitchavenTwoHandSwordPoweredIdleSoundStarter : Trigger
+{
+    States
+    {
+      // Sound starting stuff
+      Pickup:
+        TNT1 A 0 A_PlaySound("ggen/buzzloop",CHAN_5,1,true)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundCheck")
+        stop
+    }
+}
+
+actor SamsaraWitchavenTwoHandSwordPoweredIdleSoundStopper : Trigger
+{
+    States
+    {
+      // Sound stopping stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundCheck",1,1)
+        stop
+        TNT1 A 0 A_PlaySound("silence",CHAN_5)
+        TNT1 A 0 A_StopSound(CHAN_5)
+        TNT1 A 0 A_TakeInventory("SamsaraWitchavenTwoHandSwordPoweredIdleSoundCheck")
+        stop
+    }
 }
 
 Actor WTFrozen2HandAmmoDrain : WTACSTrigger
@@ -218,47 +327,96 @@ Actor WTTwoHandProjectile_Weak_2 : WTTwoHandProjectile_Weak { Species "Player" +
 Actor WTMegaTwoHandProjectile : WTGigaMeleeProjectile
 {
 	Speed 192
-	Damage (random(360,480))
+	Damage (random(330,450))
 	Obituary "$SAMSARA_WITCHAVEN_OB_SLOT_VII_MEGA"
-	states
+    +THRUGHOST
+	States
 	{
 	Spawn:
 		TNT1 A 0 
 		TNT1 A 0 A_Jump(64, 2)
-		TNT1 A 0 A_SetDamageType("WTRangedIce")
+		TNT1 A 0 //A_SetDamageType("WTRangedIce")
 		TNT1 A 1
 		stop	
 	Crash:
-		TNT1 A 0 A_GiveToTarget("WTFrozen2HandAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,"CrashFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Cell",5,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,AAPTR_TARGET)
+		TNT1 A 0 A_SetDamageType("WTRangedIce")
+		TNT1 A 0 A_Explode(random(50,100),128,0)
+	CrashFinish:
 		goto Super::Crash
+
 	XDeath:
-		TNT1 A 0 A_GiveToTarget("WTFrozen2HandAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,"XDeathFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Cell",5,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,AAPTR_TARGET)
+		TNT1 A 0 A_SetDamageType("WTRangedIce")
+		TNT1 A 0 A_Explode(random(50,100),128,0)
+	XDeathFinish:
 		goto Super::XDeath
 	}
 }
 
 Actor WTMegaTwoHandProjectile_2 : WTMegaTwoHandProjectile { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
 
+Actor WTMegaTwoHandProjectileInfinite : WTMegaTwoHandProjectile
+{
+	States
+	{
+	Crash:
+		goto CrashFinish
+	XDeath:
+		goto XDeathFinish
+	}
+}
+
+Actor WTMegaTwoHandProjectileInfinite_2 : WTMegaTwoHandProjectileInfinite { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
+
 Actor WTMegaTwoHandProjectile_Weak : WTGigaMeleeProjectile
 {
 	Speed 192
-	Damage (random(320,440))
+	Damage (random(290,410))
 	Obituary "$SAMSARA_WITCHAVEN_OB_SLOT_VII_MEGA"
-	states
+	States
 	{
 	Spawn:
 		TNT1 A 0 
 		TNT1 A 0 A_Jump(64, 2)
-		TNT1 A 0 A_SetDamageType("WTMeleeIce")
+		TNT1 A 0 //A_SetDamageType("WTMeleeIce")
 		TNT1 A 1
 		stop		
 	Crash:
-		TNT1 A 0 A_GiveToTarget("WTFrozen2HandAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,"CrashFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Cell",5,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,AAPTR_TARGET)
+		TNT1 A 0 A_SetDamageType("WTMeleeIce")
+		TNT1 A 0 A_Explode(random(50,70),128,0)
+	CrashFinish:
 		goto Super::Crash
+
 	XDeath:
-		TNT1 A 0 A_GiveToTarget("WTFrozen2HandAmmoDrain",1)
+        TNT1 A 0 A_JumpIfInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,"XDeathFinish",AAPTR_TARGET)
+		TNT1 A 0 A_TakeInventory("Cell",5,0,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("SamsaraWitchavenTwoHandSwordPoweredAmmoTaken",1,AAPTR_TARGET)
+		TNT1 A 0 A_SetDamageType("WTMeleeIce")
+		TNT1 A 0 A_Explode(random(50,70),128,0)
+	XDeathFinish:
 		goto Super::XDeath
 	}
 }
 
 Actor WTMegaTwoHandProjectile_Weak_2 : WTMegaTwoHandProjectile_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
+
+Actor WTMegaTwoHandProjectileInfinite_Weak : WTMegaTwoHandProjectile_Weak
+{
+	States
+	{
+	Crash:
+		goto CrashFinish
+	XDeath:
+		goto XDeathFinish
+	}
+}
+
+Actor WTMegaTwoHandProjectileInfinite_Weak_2 : WTMegaTwoHandProjectileInfinite_Weak { Species "Player" +THRUSPECIES +DONTHARMCLASS +DONTHARMSPECIES +MTHRUSPECIES +FORCEPAIN }
