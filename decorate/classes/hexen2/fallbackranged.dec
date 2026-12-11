@@ -1,17 +1,11 @@
-ACTOR Hexen2BloodFire : Weapon
+ACTOR Hexen2BloodFire : SamsaraHexen2Weapon
 {
   Inventory.Icon "TNT1A0"
   Weapon.SelectionOrder 1400
   Weapon.Kickback 100
   Weapon.SlotNumber 1
-  Weapon.BobRangeX 0
-  Weapon.BobRangeY 0.75
-  Weapon.BobSpeed 1.4
-  Weapon.BobStyle Alpha 
-  Inventory.RestrictedTo "Demoness"
   Tag "Blood Fire"
   +WEAPON.WIMPY_WEAPON
-  +WEAPON.NOALERT
   +INVENTORY.UNDROPPABLE
   States
   {
@@ -141,6 +135,7 @@ ACTOR Hexen2BloodFire : Weapon
 	  Wait
 	Deselect:
 	  TNT1 A 0 A_TakeInventory("Hexen2Weapon1",1)
+      TNT1 A 0 A_JumpIfHealthLower(1,"DeselectInstant")
 	  HX00 A 0 A_JumpIfInventory("PowerHexen2WeaponLevel2",1,"DeselectPowered")
 	  HX00 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"DeselectPowered")
 	  HX03 TSRQPONMLKJIHGFEDCBA 1
