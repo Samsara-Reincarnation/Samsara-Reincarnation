@@ -1,6 +1,6 @@
 #define WTSPELLAMOUNT 7
 #define WTAMMOAMOUNT 4
-int WitchavenSpellCost[WTSPELLAMOUNT+1][WTAMMOAMOUNT] =
+int WitchavenSpellCost[WTSPELLAMOUNT+1][WTAMMOAMOUNT] = // keeping this to make up for ACS' four argument limit. NOT duplicating scripts over that
 {
 	{0,		0,		0,		0}, 	//nl
 	{20,	1,		0,		0}, 	//sc
@@ -12,7 +12,7 @@ int WitchavenSpellCost[WTSPELLAMOUNT+1][WTAMMOAMOUNT] =
 	{25,	10,		5,		150}, 	//nk
 };
 //scroll graphics:
-int WitchavenSpellScroll[WTSPELLAMOUNT+1][2] =
+str WitchavenSpellScroll[WTSPELLAMOUNT+1][2] =
 {
 	{"no spell",			"TNT1A0"},
 	{"scare spell", 		"WSP6A0"},
@@ -24,7 +24,7 @@ int WitchavenSpellScroll[WTSPELLAMOUNT+1][2] =
 	{"Nuke spell",			"WSP6G0"}, 
 };
 //spell description
-int WitchavenSpellInfo[WTSPELLAMOUNT+1] =
+str WitchavenSpellInfo[WTSPELLAMOUNT+1] =
 {
 	"Your fists are better than nothing!", //null
 	"Scare your enemies for 45 seconds!", //scare
@@ -63,7 +63,7 @@ int WitchavenStrings[WTSTRINGAMOUNT][3] =
 };
 
 #define WTCLIPAMOUNT 7
-int WitchavenClips[WTCLIPAMOUNT] =
+str WitchavenClips[WTCLIPAMOUNT] =
 {
 	"WTSlotIClip",
 	"WTSlotIIClip",
@@ -73,7 +73,6 @@ int WitchavenClips[WTCLIPAMOUNT] =
 	"WTSlotVSClip",
 	"WTSlotVIIClip",
 };
-
 
 script "SamsaraWitchaven" (int which, int arg1, int arg2) //707
 {
@@ -110,36 +109,6 @@ script "SamsaraWitchaven" (int which, int arg1, int arg2) //707
 		SetHudSize(1240,1024,1);
 		HudMessage(s:WitchavenStrings[arg1][0];HUDMSG_PLAIN,556,CR_UNTRANSLATED,WitchavenStrings[arg1][1] << 16,WitchavenStrings[arg1][2] << 16,3.0);
 		break;
-	case 5:
-        if (arg1 == 5 && GetCVar("samsara_banjetpack"))
-        {
-            SetResultValue(-1);
-            break;
-        }
-
-        i = CheckInventory("Clip");
-        j = CheckInventory("Shell");
-        k = CheckInventory("RocketAmmo");
-        x = CheckInventory("Cell");
-
-        if (CheckInventory("SamsaraHasInfiniteAmmo") ||
-            (i >= WitchavenSpellCost[arg1][0] &&
-             j >= WitchavenSpellCost[arg1][1] &&
-             k >= WitchavenSpellCost[arg1][2] &&
-             x >= WitchavenSpellCost[arg1][3]))
-        {
-            SetResultValue(1);
-
-            if (!CheckInventory("SamsaraHasInfiniteAmmo"))
-            {
-                TakeInventory("Clip", WitchavenSpellCost[arg1][0]);
-                TakeInventory("Shell", WitchavenSpellCost[arg1][1]);
-                TakeInventory("RocketAmmo", WitchavenSpellCost[arg1][2]);
-                TakeInventory("Cell", WitchavenSpellCost[arg1][3]);
-            }
-        }
-        else { SetResultValue(0); }
-        break;
 	default:
 		break;
 	}
