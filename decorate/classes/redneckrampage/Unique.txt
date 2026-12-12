@@ -434,8 +434,7 @@ Actor RedneckMotorcycle : Weapon
 			R_MC A 0
 			Goto ReadyLoop
 		ReadyLoop:
-			TNT1 A 0 A_JumpIfInventory("RRDrunkToken", 1, "SetDrunkView")
-			Goto SetSoberView
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_JumpIfInventory("BikeAngle",5,"BikeReady5")
 			TNT1 A 0 A_JumpIfInventory("BikeAngle",4,"BikeReady4")
 			TNT1 A 0 A_JumpIfInventory("BikeAngle",3,"BikeReady3")
@@ -478,8 +477,7 @@ Actor RedneckMotorcycle : Weapon
 			R_MC U 1 A_WeaponReady
 			Goto ReadyLoop
 		Fire:
-			TNT1 A 0 A_JumpIfInventory("RRDrunkToken", 1, "SetDrunkViewFire")
-			Goto SetSoberViewFire
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
             TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
             TNT1 A 0 A_JumpIfInventory("MotoGunAmmo",1,1)
             goto ReadyLoop
@@ -490,78 +488,39 @@ Actor RedneckMotorcycle : Weapon
 			TNT1 A 0 A_JumpIfInventory("BikeAngle",1,"BikeFire1")
 			Goto BikeFire1
 		BikeFire5:
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"BikeFire5_Coop")
 			R_MC V 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC W 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC W 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			R_MC X 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC Y 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			TNT1 A 0 A_ReFire
-			goto ReadyLoop
-		BikeFire5_Coop:
-			R_MC V 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC W 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			R_MC X 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC Y 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC Y 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			TNT1 A 0 A_ReFire
 			goto ReadyLoop
 		BikeFire4:
 			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"BikeFire4_Coop")
 			R_MC Q 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC R 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC R 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			R_MC S 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC T 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			TNT1 A 0 A_ReFire
-			goto ReadyLoop
-		BikeFire4_Coop:
-			R_MC Q 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC R 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			R_MC S 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC T 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC T 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			TNT1 A 0 A_ReFire
 			goto ReadyLoop
 		BikeFire3:
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"BikeFire3_Coop")
 			R_MC B 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC C 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC C 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			R_MC D 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC E 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			TNT1 A 0 A_ReFire
-			goto ReadyLoop
-		BikeFire3_Coop:
-			R_MC B 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC C 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			R_MC D 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC E 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC E 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			TNT1 A 0 A_ReFire
 			goto ReadyLoop
 		BikeFire2:
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"BikeFire2_Coop")
 			R_MC G 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC H 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC H 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			R_MC I 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC J 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			TNT1 A 0 A_ReFire
-			goto ReadyLoop
-		BikeFire2_Coop:
-			R_MC G 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC H 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			R_MC I 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC J 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC J 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			TNT1 A 0 A_ReFire
 			goto ReadyLoop
 		BikeFire1:
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"BikeFire1_Coop")
 			R_MC L 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC M 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC M 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			R_MC N 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC O 1 Bright A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			TNT1 A 0 A_ReFire
-			goto ReadyLoop
-		BikeFire1_Coop:
-			R_MC L 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC M 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
-			R_MC N 1 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
-			R_MC O 1 Bright A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+			R_MC O 1 Bright A_GiveInventory("SamsaraRedneckRampageMotorcycleGunAttackHandler")
 			TNT1 A 0 A_ReFire
 			goto ReadyLoop
 		IntroTaunt:
@@ -571,19 +530,45 @@ Actor RedneckMotorcycle : Weapon
 			TNT1 A 0 A_GiveInventory("LeonardTauntCooldown",5)
 			TNT1 A 0 ACS_NamedExecuteAlways("LeonardTauntCooldown", 0)
 			Goto Ready	
-		SetDrunkView:
+		CheckDrunk:
+			TNT1 A 0 A_JumpIfInventory("RZoomed",1,"DoNothing")
+			TNT1 A 0 A_JumpIfInventory("RRDrunkToken",1,2)
+			TNT1 A 0 A_ZoomFactor(1)
+			stop
 			TNT1 A 0 A_ZoomFactor(0.55)
-			Goto ReadyLoop+1
-		SetDrunkViewFire:
-			TNT1 A 0 A_ZoomFactor(0.55)
-			Goto Fire+1
-		SetSoberView:
-			TNT1 A 0 A_ZoomFactor(1.0)
-			Goto ReadyLoop+1
-		SetSoberViewFire:
-			TNT1 A 0 A_ZoomFactor(1.0)
-			Goto Fire+1
+			stop
+		DoNothing:
+			TNT1 A 0
+			stop
 	}
+}
+
+actor SamsaraRedneckRampageMotorcycleGunAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("MotoGunAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("MotoGunAmmo",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        //TNT1 A 0 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("RRBullet4_DM",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,-4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("RRBullet4",frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",1)/8.0,1,4,0,0,frandom(-2.00,2.00)+CallACS("LeonardMotorcycleDecorate",2)/8)
+        stop
+		
+    }
 }
 
 actor MotoGunAmmo : Ammo
