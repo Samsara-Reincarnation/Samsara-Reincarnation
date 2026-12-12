@@ -31,37 +31,58 @@ Actor " Alien Arm Cannon " : RRWeapon
 			Loop		
 		Fire:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopFire")
 			TNT1 A 0 A_PlaySound("RR/AlienArmF")
-			R_HA A 6 Bright
-			R_HA A 1 Bright A_FireCustomMissile("AlienHulkPlasmashot",0,1,5)
-			R_HA AAB 1 Bright A_FireCustomMissile("AlienHulkPlasmashot2",0,0,5)
-			R_HA B 4 Bright A_FireCustomMissile("AlienHulkPlasmashot2",0,0,5)
+			R_HA A 6 
+			R_HA A 0 A_TakeInventory("SamsaraTakingAmmo")
+			R_HA A 0 A_GiveInventory("SamsaraRedneckRampageAlienArmCannonAttackHandler")
+			R_HA A 1 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R_HA A 0 A_GiveInventory("SamsaraRedneckRampageAlienArmCannonAttackHandler")
+			R_HA A 1 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R_HA A 0 A_GiveInventory("SamsaraRedneckRampageAlienArmCannonAttackHandler")
+			R_HA A 1 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R_HA B 0 A_GiveInventory("SamsaraRedneckRampageAlienArmCannonAttackHandler")
+			R_HA B 1 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R_HA B 0 A_GiveInventory("SamsaraTakingAmmo")
+			R_HA B 0 A_GiveInventory("SamsaraRedneckRampageAlienArmCannonAttackHandler")
+			R_HA B 4 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
-			TNT1 A 0 A_SetPitch(pitch-5.25)		
-			R_HA C 2 Bright
-			R_HA DBA 3 Bright
+			R_HA C 2 A_SetPitch(pitch-5.25)		
+			R_HA DBA 3 
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
-			TNT1 A 0 Bright A_SetPitch(pitch+5.25)	
-			R_HA A 1 Bright	
-			TNT1 A 0 A_Refire
-			Goto Ready
-		CoopFire:
-			TNT1 A 0 A_PlaySound("RR/AlienArmF")
-			R_HA A 6 Bright
-			R_HA A 1 Bright A_FireCustomMissile("AlienHulkPlasmashot_2",0,1,5)
-			R_HA AAB 1 Bright A_FireCustomMissile("AlienHulkPlasmashot2_2",0,0,5)
-			R_HA B 4 Bright A_FireCustomMissile("AlienHulkPlasmashot2_2",0,0,5)
-			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
-			TNT1 A 0 A_SetPitch(pitch-5.25)		
-			R_HA C 2 Bright
-			R_HA DBA 3 Bright
-			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
-			TNT1 A 0 Bright A_SetPitch(pitch+5.25)	
-			R_HA A 1 Bright		
+			R_HA A 1 A_SetPitch(pitch+5.25)	
 			TNT1 A 0 A_Refire
 			Goto Ready
 	}
+}
+
+actor SamsaraRedneckRampageAlienArmCannonAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Cell",10,1)
+        stop
+        TNT1 A 0 A_JumpIfInventory("SamsaraTakingAmmo",1,1)
+        goto PickupAttack
+        TNT1 A 0 A_TakeInventory("Cell",10)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        //TNT1 A 0 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("AlienHulkPlasmashot2",0,false,5)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("AlienHulkPlasmashot2_2",0,false,5)
+        stop
+		
+    }
 }
 
 Actor AlienHulkPlasmashot

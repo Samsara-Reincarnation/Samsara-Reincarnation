@@ -21,14 +21,11 @@ Actor " RR Hunting Crossbow " : RRWeapon
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_JumpIfNoAmmo("SelectAmmoLess")  
 		SelectLoop:			
-			R9_H B 0 A_Raise
+			R9_H B 0
 			Goto Super::Select
 		SelectAmmoLess:
 			R9_H D 0
-			Goto Super::Select
-		SelectDynomite:
-			R9_H K 0
-			Goto Super::Select			
+			Goto Super::Select		
 		Deselect:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_JumpIfNoAmmo("DeselectAmmoLess")
@@ -37,9 +34,6 @@ Actor " RR Hunting Crossbow " : RRWeapon
 			Goto Super::Deselect
 		DeselectAmmoLess:
 			R9_H D 0
-			Goto Super::Deselect
-		DeselectDynoMite:
-			R9_H K 0
 			Goto Super::Deselect			
 		Ready:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
@@ -48,32 +42,24 @@ Actor " RR Hunting Crossbow " : RRWeapon
 			TNT1 A 0 A_JumpIfNoAmmo("ReadyAmmoless")
 			R9_H B 1 A_WeaponReady
 			Loop
-		ReadyDynomite:
-			TNT1 A 0 A_JumpIfInventory("LeonardWaiting", 15, "WaitingTaunt")
-			TNT1 A 0 A_JumpIfInventory("LeonardReady",1,"IntroTaunt")		
-			TNT1 A 0 A_JumpIfNoAmmo("ReadyAmmoless")
-			R9_H K 1 A_WeaponReady
-			Loop		
 		ReadyAmmoless:
-			TNT1 A 0 A_JumpIfInventory("LeonardReady",1,"IntroTaunt")		
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Reload")
 			TNT1 A 0 A_JumpIfInventory("Shell",1,"Reload")	
 			R9_H D 1 A_WeaponReady
 			Loop
 		Fire:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			R9_H C 2 Bright A_PlaySound("RR/HuntingXBowF",CHAN_WEAPON)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)
-			TNT1 A 0 A_FireCustomMissile("RRHUNTINGARROW",0,1,10,0)
-			Goto A
-			TNT1 A 0 A_FireCustomMissile("RRHUNTINGARROW_2",0,1,10,0)
-		A:
-			R9_H D 3 Bright
-			R9_H E 12 Bright
+			R9_H C 0 A_PlaySound("RR/HuntingXBowF",CHAN_WEAPON)
+			R9_H C 2 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R9_H D 0 A_GiveInventory("SamsaraRedneckRampageCrossbowAttackHandler")
+			R9_H D 3 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R9_H E 12 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 		Reload:
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 			TNT1 A 0 A_JumpIfInventory("Shell",1,1)
 			Goto ReadyAmmoless
 			TNT1 A 0 A_PlaySound("RR/XBOWReload",CHAN_BODY)
-			R9_H FGHB 4 Bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE|WRF_NOSWITCH)
+			R9_H FGHB 4 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			Goto Ready
 		AltFire:
 			TNT1 A 0 A_JumpIfInventory(" RR Dynomite Crossbow ",1,"SelectDynomite")
@@ -90,6 +76,32 @@ Actor " RR Hunting Crossbow " : RRWeapon
 			TNT1 A 0 A_SelectWeapon(" Chicken Crossbow ")
 			Goto Deselect
 	}
+}
+
+actor SamsaraRedneckRampageCrossbowAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Shell",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Shell",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("RRHUNTINGARROW",0,false,10)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("RRHUNTINGARROW_2",0,false,10)
+        stop
+    }
 }
 
 Actor RRHUNTINGARROW : FastProjectile
@@ -163,7 +175,7 @@ Actor " RR Dynomite Crossbow " : RRWeapon
 			TNT1 A 0 A_JumpIfNoAmmo("DeselectAmmoLess")
 		DeselectLoop:	
 			R9_H K 0
-			Goto RRWeapon::Deselect	
+			Goto Super::Deselect	
 		DeselectAmmoLess:
 			R9_H D 0
 			Goto Super::Deselect			
@@ -175,7 +187,7 @@ Actor " RR Dynomite Crossbow " : RRWeapon
 			R9_H K 1 A_WeaponReady
 			Loop		
 		ReadyAmmoless:
-			TNT1 A 0 A_JumpIfInventory("LeonardReady",1,"IntroTaunt")		
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Reload")	
 			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,"Reload")	
 			R9_H D 1 A_WeaponReady
 			Loop
@@ -185,24 +197,18 @@ Actor " RR Dynomite Crossbow " : RRWeapon
             TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
             goto NoAmmoSwitch
 			TNT1 A 0 A_AlertMonsters
-			R9_H L 2 Bright A_PlaySound("RR/XBOWF2",CHAN_WEAPON)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)
-			TNT1 A 0 A_FireCustomMissile("RRHUNTINDYNOMITEARROW",0,1,10,0)
-			Goto A
-			TNT1 A 0 A_FireCustomMissile("RRHUNTINDYNOMITEARROW_2",0,1,10,0)
-		A:
-			R9_H M 3 Bright
-			R9_H N 12 Bright
+			R9_H L 0 A_PlaySound("RR/XBOWF2",CHAN_WEAPON)
+			R9_H L 2 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R9_H M 0 A_GiveInventory("SamsaraRedneckRampageCrossbowDynamiteAttackHandler")
+			R9_H M 3 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
+			R9_H N 12 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 		Reload:
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
 			Goto ReadyAmmoless		
 			TNT1 A 0 A_PlaySound("RR/XBOWReload",CHAN_BODY)
-			R9_H NOPQ 4 Bright A_WeaponReady(WRF_NOBOB|WRF_NOFIRE|WRF_NOSWITCH)
+			R9_H NOPQ 4 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			Goto Ready		
-		SelectNormalBow:
-			R9_H K 1 A_SelectWeapon(" RR Hunting Crossbow ")
-			R9_H K 1 A_SelectWeapon(" .454 Casull Pistol ")
-			Stop
 		AltFire:
 			TNT1 A 0 A_JumpIfInventory(" Chicken Crossbow ",1,"SelectChicken")
 			TNT1 A 0 A_JumpIfInventory(" RR Hunting Crossbow ",1,"SelectNormal")
@@ -233,6 +239,32 @@ Actor " RR Dynomite Crossbow " : RRWeapon
             TNT1 A 0 A_SelectWeapon(" RR Hunting Crossbow ")
             goto Deselect
 	}
+}
+
+actor SamsaraRedneckRampageCrossbowDynamiteAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("RRHUNTINDYNOMITEARROW",0,false,10)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("RRHUNTINDYNOMITEARROW_2",0,false,10)
+        stop
+    }
 }
 
 Actor RRHUNTINDYNOMITEARROW : RRHUNTINGARROW

@@ -43,7 +43,7 @@ Actor " Scattered Gun " : RRWeapon
 		FireStartL:
 			TNT1 A 0 A_JumpIfInventory("RRSGFireT",1,"FireStartR")
 			RR_S C 2 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
-			RR_S C 0 A_GiveInventory("SamsaraLeonardScatteredGunAttackHandler")
+			RR_S C 0 A_GiveInventory("SamsaraRedneckRampageScatteredGunAttackHandler")
 			RR_S D 2 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 			TNT1 A 0 A_JumpIfInventory("Shell",1,1)
@@ -54,7 +54,7 @@ Actor " Scattered Gun " : RRWeapon
 			TNT1 A 0 A_GiveInventory("RRSGRecoilT")
 		FireStartR:
 			RR_S E 2 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
-			RR_S E 0 A_GiveInventory("SamsaraLeonardScatteredGunAttackHandler")
+			RR_S E 0 A_GiveInventory("SamsaraRedneckRampageScatteredGunAttackHandler")
 			RR_S F 2 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 		FireFinish:
 			TNT1 A 0 A_ClearReFire
@@ -82,11 +82,10 @@ Actor " Scattered Gun " : RRWeapon
 			RR_S K 1 Offset(2,42) A_WeaponReady(WRF_NOBOB|WRF_NOFIRE|WRF_NOSWITCH)
 			RR_S B 4 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			goto Ready
-
 	}
 }
 
-actor SamsaraLeonardScatteredGunAttackHandler : Trigger
+actor SamsaraRedneckRampageScatteredGunAttackHandler : Trigger
 {
     States
     {
@@ -104,11 +103,11 @@ actor SamsaraLeonardScatteredGunAttackHandler : Trigger
         TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
         TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
       PickupAttackDM:
-        TNT1 A 0 A_FireBullets(18,2,10,7,"RRPuffThruGhost",FBF_NORANDOM|FBF_NOFLASH)
+        TNT1 A 0 A_FireBullets(15,2,10,7,"RRPuffThruGhost",FBF_NORANDOM|FBF_NOFLASH|FBF_NORANDOMPUFFZ)
         goto PickupFinish
 
       PickupAttackCoop:
-        TNT1 A 0 A_FireBullets(18,2,10,10,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_NOFLASH)
+        TNT1 A 0 A_FireBullets(15,2,10,10,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_NOFLASH|FBF_NORANDOMPUFFZ)
         goto PickupFinish
 		
       PickupFinish:

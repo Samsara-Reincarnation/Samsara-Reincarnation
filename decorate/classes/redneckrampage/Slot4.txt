@@ -24,198 +24,176 @@ Actor " Ranch Rifle " : RRWeapon
 			R_SR A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			Goto Super::Deselect
 		Ready:
-			//TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_JumpIfInventory("LeonardWaiting", 15, "WaitingTaunt")
 			TNT1 A 0 A_JumpIfInventory("LeonardReady",1,"IntroTaunt")		
-			TNT1 A 0 A_TakeInventory("RRRIFLESHIT",7)
+			TNT1 A 0 A_TakeInventory("RRRIFLESHIT")
 			R_SR A 1 A_WeaponReady
 			Loop
 		Fire:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStart")
+            TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStart")
+            goto NoAmmoSwitch
+		FireStart:
+			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",0,"Fire8")
+			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",6,"Fire7")
+			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",5,"Fire6")
+			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",4,"Fire5")
+			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",3,"Fire4")
+			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",2,"Fire3")
+			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",1,"Fire2")
 			R_SR B 1 Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)			
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)
-			R_SR B 1 Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto A
-			R_SR B 1 Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto A
-			R_SR B 1 Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		A:	
+			R_SR B 1 Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)	
-			R_SR C 1 Bright
+			R_SR C 1 Bright A_GiveInventory("RRRIFLESHIT",1)
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 1 Bright A_Refire
+			TNT1 A 0 A_Refire
 			Goto Ready
-		Hold:
-			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",1,"Hold2")
+		Fire2:
 			R_SR B 1 Offset(4,33) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)	
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)			
-			R_SR B 1 Offset(5,34)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto B
-			R_SR B 1 Offset(5,34)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto B
-			R_SR B 1 Offset(5,34)Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		B:	
+			R_SR B 1 Offset(5,34)Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
 			R_SR C 1 Offset(6,35) Bright A_GiveInventory("RRRIFLESHIT",1)
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 0 Offset(7,36)Bright		
-			R_SR C 1 Offset(8,37) Bright A_Refire
+			R_SR C 0 Offset(7,36) Bright		
+			TNT1 A 0 A_Refire
 			Goto Ready
-		Hold2:
-			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",2,"Hold3")		
+		Fire3:
 			R_SR B 1 Offset(9,38) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)			
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)						
-			R_SR B 1 Offset(10,39)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto C
-			R_SR B 1 Offset(10,39)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto C
-			R_SR B 1 Offset(10,39)Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		C:
+			R_SR B 1 Offset(10,39)Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
 			R_SR C 1 Offset(11,40) Bright A_GiveInventory("RRRIFLESHIT",1)
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			R_SR C 1 Offset(12,41)Bright
-			R_SR C 1 Offset(13,42) Bright A_Refire
+			TNT1 A 0 A_Refire
 			Goto Ready
-		Hold3:
-			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",3,"Hold4")		
+		Fire4:
 			R_SR B 1 Offset(14,41) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)			
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)			
-			R_SR B 1 Offset(15,40)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto D
-			R_SR B 1 Offset(15,40)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto D
-			R_SR B 1 Offset(15,40)Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		D:
+			R_SR B 1 Offset(15,40)Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
 			R_SR C 1 Offset(16,39) Bright A_GiveInventory("RRRIFLESHIT",1)
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			R_SR C 0 Offset(17,38)Bright
-			R_SR C 1 Offset(18,37) Bright A_Refire
+			TNT1 A 0 A_Refire
 			Goto Ready
-		Hold4:
-			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",4,"Hold5")		
+		Fire5:
 			R_SR B 1 Offset(19,36) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)			
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)						
-			R_SR B 1 Offset(20,35)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto E
-			R_SR B 1 Offset(20,35)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto E 
-			R_SR B 1 Offset(20,35)Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		E:
+			R_SR B 1 Offset(20,35)Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
 			R_SR C 1 Offset(19,34) Bright A_GiveInventory("RRRIFLESHIT",1)
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			R_SR C 1 Offset(18,33)Bright
-			R_SR C 1 Offset(17,32) Bright A_Refire
+			TNT1 A 0 A_Refire
 			Goto Ready
-		Hold5:
-			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",5,"Hold6")		
+		Fire6:
 			R_SR B 1 Offset(16,33) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)			
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)			
-			R_SR B 1 Offset(15,34)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto F
-			R_SR B 1 Offset(15,34)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto F
-			R_SR B 1 Offset(15,34)Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		F:
+			R_SR B 1 Offset(15,34)Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
 			R_SR C 1 Offset(14,35) Bright A_GiveInventory("RRRIFLESHIT",1)
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			R_SR C 0 Offset(13,36)Bright
-			R_SR C 1 Offset(12,37) Bright A_Refire
+			TNT1 A 0 A_Refire
 			Goto Ready	
-		Hold6:
-			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",6,"Hold7")		
+		Fire7:
 			R_SR B 1 Offset(11,38) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)			
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)			
-			R_SR B 1 Offset(10,39)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto G
-			R_SR B 1 Offset(10,39)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto G
-			R_SR B 1 Offset(10,39)Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		G:
+			R_SR B 1 Offset(10,39)Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
 			R_SR C 1 Offset(9,38) Bright A_GiveInventory("RRRIFLESHIT",1)
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			R_SR C 1 Offset(8,37)Bright
-			R_SR C 1 Offset(7,36) Bright A_Refire
+			TNT1 A 0 A_Refire
 			Goto Ready						
-		Hold7:
+		Fire8:
 			R_SR B 1 Offset(6,35) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)			
 			TNT1 A 0 A_Recoil(0.25)
-			TNT1 A 0 A_JumpIfInventory("DMModeOn",1,4)
-			TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,2)
-			R_SR B 1 Offset(5,34)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-			Goto H
-			R_SR B 1 Offset(5,34)Bright A_FireBullets(9,6,1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_USEAMMO)
-			Goto H
-			R_SR B 1 Offset(5,34)Bright A_FireBullets(9,6,1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_USEAMMO)
-		H:
+			R_SR B 1 Offset(5,34)Bright A_GiveInventory("SamsaraRedneckRampageRanchRifleAttackHandler")
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(4,33) Bright A_TakeInventory("RRRIFLESHIT",7)
+			R_SR C 1 Offset(4,33) Bright A_TakeInventory("RRRIFLESHIT")
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			R_SR C 0 Offset(3,32)Bright
-			R_SR C 1 Offset(1,32) Bright A_Refire
+			TNT1 A 0 A_Refire
 			Goto Ready
-
+		NoAmmoSwitch:
+			TNT1 A 0 A_SelectWeapon(" .454 Casull Pistol ")
+			goto Deselect
 	}
 }
 
+actor SamsaraRedneckRampageRanchRifleAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        //TNT1 A 0 A_PlaySound("RR/RanchRF",CHAN_WEAPON)
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireBullets(9,6,-1,15,"RRPuffThruGhost",FBF_NORANDOM|FBF_NOFLASH|FBF_NORANDOMPUFFZ)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireBullets(9,6,-1,20,"RRPuffThruGhostCoop",FBF_NORANDOM|FBF_NOFLASH|FBF_NORANDOMPUFFZ)
+        stop
+		
+    }
+}
+
 Actor RRBullet3 : RRBullet1 { Damage (20) }
-Actor RRRifleShit : Inventory { Inventory.Amount 1 Inventory.MaxAmount 6 }
+Actor RRRifleShit : Counter { Inventory.MaxAmount 7 }
