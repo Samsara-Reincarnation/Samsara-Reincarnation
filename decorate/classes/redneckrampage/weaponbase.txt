@@ -13,6 +13,7 @@ Actor RRWeapon : Weapon
 			"####" "#" 0 A_JumpIfHealthLower(1,"DeselectInstant")
 		DeselectLoop:
 			"####" "####" 1 A_Lower
+		DeselectLoopAfterInit:
 			"####" "#" 0 A_Lower
 			"####" "#" 1 A_Lower
 			"####" "#" 0 A_Lower
@@ -39,6 +40,13 @@ Actor RRWeapon : Weapon
 			"####" "#" 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE) // map change hack
 			"####" "##" 0 A_Raise
 			"####" "#" 1 A_Raise
+            goto SelectLoopAfterMapChange
+		SelectLoopRestart:
+			"####" "#" 1 A_Raise
+			"####" "##" 0 A_Raise
+			"####" "#" 1 A_Raise
+			goto SelectLoopAfterMapChange
+		SelectLoopAfterMapChange:
 			"####" "#" 0 A_Raise
 			"####" "#" 1 A_Raise
 			"####" "#" 0 A_Raise
@@ -47,7 +55,7 @@ Actor RRWeapon : Weapon
 			"####" "#" 1 A_Raise
 			"####" "#" 0 A_Raise
 			"####" "######" 1 A_Raise
-			Loop
+            goto SelectLoopRestart
 		Ready:
 			TNT1 A 0
 			Stop
