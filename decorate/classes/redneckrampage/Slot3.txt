@@ -10,7 +10,6 @@ Actor " Scattered Gun " : RRWeapon
 	Weapon.AmmoGive 8
 	Weapon.UpSound "RR/SGReload"
 	Obituary "%o learned things by %k's way."
-	+Weapon.NoAlert
 	Inventory.RestrictedTo "Leonard"
     Tag "Scattergun"
 	States
@@ -42,7 +41,6 @@ Actor " Scattered Gun " : RRWeapon
 			TNT1 A 0 A_JumpIfInventory("RRDrunkToken", 1, "SetDrunkViewFire")
 			Goto SetSoberViewFire
 		FireStartL:
-			TNT1 A 0 A_AlertMonsters
 			TNT1 A 0 A_JumpIfInventory("RRSGFireT",1,"FireStartR")
 			RR_S C 2 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			RR_S C 0 A_GiveInventory("SamsaraLeonardScatteredGunAttackHandler")
@@ -54,7 +52,6 @@ Actor " Scattered Gun " : RRWeapon
 			RR_S D 0 A_Refire("FireDoubleStart")
 			goto FireFinish
 		FireDoubleStart:
-			TNT1 A 0 A_AlertMonsters
 			TNT1 A 0 A_GiveInventory("RRSGRecoilT")
 		FireStartR:
 			RR_S E 2 Bright A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
