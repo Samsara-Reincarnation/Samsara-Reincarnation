@@ -15,11 +15,12 @@ Actor " RR Hunting Crossbow " : RRWeapon
 	States
 	{
 		Spawn:
-			R9_H I -1 Bright
+			R9_H I -1
 			Stop
 		Select:
-			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			TNT1 A 0 A_JumpIfNoAmmo("SelectAmmoLess")  
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"SelectLoop")
+			TNT1 A 0 A_JumpIfInventory("Shell",1,"SelectLoop")
+            goto SelectAmmoLess
 		SelectLoop:			
 			R9_H B 0
 			Goto Super::Select
@@ -27,8 +28,9 @@ Actor " RR Hunting Crossbow " : RRWeapon
 			R9_H D 0
 			Goto Super::Select		
 		Deselect:
-			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			TNT1 A 0 A_JumpIfNoAmmo("DeselectAmmoLess")
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"DeselectLoop")
+			TNT1 A 0 A_JumpIfInventory("Shell",1,"DeselectLoop")
+            goto DeselectAmmoLess
 		DeselectLoop:	
 			R9_H B 0
 			Goto Super::Deselect
@@ -39,12 +41,15 @@ Actor " RR Hunting Crossbow " : RRWeapon
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_JumpIfInventory("LeonardWaiting", 15, "WaitingTaunt")
 			TNT1 A 0 A_JumpIfInventory("LeonardReady",1,"IntroTaunt")		
-			TNT1 A 0 A_JumpIfNoAmmo("ReadyAmmoless")
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+			TNT1 A 0 A_JumpIfInventory("Shell",1,1)
+            goto ReadyAmmoless
 			R9_H B 1 A_WeaponReady
 			Loop
 		ReadyAmmoless:
 			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Reload")
-			TNT1 A 0 A_JumpIfInventory("Shell",1,"Reload")	
+			TNT1 A 0 A_JumpIfInventory("Shell",1,"Reload")
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			R9_H D 1 A_WeaponReady
 			Loop
 		Fire:
@@ -58,6 +63,7 @@ Actor " RR Hunting Crossbow " : RRWeapon
 			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 			TNT1 A 0 A_JumpIfInventory("Shell",1,1)
 			Goto ReadyAmmoless
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_PlaySound("RR/XBOWReload",CHAN_BODY)
 			R9_H FGHB 4 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			Goto Ready
@@ -162,8 +168,9 @@ Actor " RR Dynomite Crossbow " : RRWeapon
 			R9_H I -1 Bright
 			Stop
 		Select:
-			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			TNT1 A 0 A_JumpIfNoAmmo("SelectAmmoLess")  
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"SelectLoop")
+			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,"SelectLoop")
+            goto SelectAmmoLess
 		SelectLoop:			
 			R9_H K 0
 			Goto Super::Select		
@@ -171,8 +178,9 @@ Actor " RR Dynomite Crossbow " : RRWeapon
 			R9_H D 0
 			Goto Super::Select			
 		Deselect:
-			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			TNT1 A 0 A_JumpIfNoAmmo("DeselectAmmoLess")
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"DeselectLoop")
+			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,"DeselectLoop")
+            goto DeselectAmmoLess
 		DeselectLoop:	
 			R9_H K 0
 			Goto Super::Deselect	
@@ -183,12 +191,15 @@ Actor " RR Dynomite Crossbow " : RRWeapon
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_JumpIfInventory("LeonardWaiting", 15, "WaitingTaunt")
 			TNT1 A 0 A_JumpIfInventory("LeonardReady",1,"IntroTaunt")		
-			TNT1 A 0 A_JumpIfNoAmmo("ReadyAmmoless")
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+            goto ReadyAmmoless
 			R9_H K 1 A_WeaponReady
 			Loop		
 		ReadyAmmoless:
-			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Reload")	
-			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,"Reload")	
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Reload")
+			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,"Reload")
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			R9_H D 1 A_WeaponReady
 			Loop
 		Fire:
@@ -205,7 +216,8 @@ Actor " RR Dynomite Crossbow " : RRWeapon
 		Reload:
 			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
 			TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
-			Goto ReadyAmmoless		
+			Goto ReadyAmmoless
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			TNT1 A 0 A_PlaySound("RR/XBOWReload",CHAN_BODY)
 			R9_H NOPQ 4 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 			Goto Ready		

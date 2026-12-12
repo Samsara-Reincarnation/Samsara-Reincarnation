@@ -9,7 +9,9 @@ Actor RRWeapon : Weapon
 	States
 	{
 		Deselect:
+			"####" "#" 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
 			"####" "#" 0 A_JumpIfHealthLower(1,"DeselectInstant")
+		DeselectLoop:
 			"####" "####" 1 A_Lower
 			"####" "#" 0 A_Lower
 			"####" "#" 1 A_Lower
@@ -31,7 +33,10 @@ Actor RRWeapon : Weapon
 			TNT1 A 1 A_Lower
 			loop
 		Select:
+			"####" "#" 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
+		SelectLoop:
 			"####" "#" 1 A_Raise
+			"####" "#" 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE) // map change hack
 			"####" "##" 0 A_Raise
 			"####" "#" 1 A_Raise
 			"####" "#" 0 A_Raise

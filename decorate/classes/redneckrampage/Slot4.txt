@@ -15,13 +15,13 @@ Actor " Ranch Rifle " : RRWeapon
 	States
 	{
 		Spawn:
-			R_SR J -1 Bright
+			R_SR J -1
 			Stop
 		Select:
-			R_SR A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
+			R_SR A 0 A_TakeInventory("RRRIFLESHIT")
 			Goto Super::Select
 		Deselect:
-			R_SR A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
+			R_SR A 0 A_TakeInventory("RRRIFLESHIT")
 			Goto Super::Deselect
 		Ready:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
@@ -32,10 +32,6 @@ Actor " Ranch Rifle " : RRWeapon
 			Loop
 		Fire:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
-			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStart")
-            TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStart")
-            goto NoAmmoSwitch
-		FireStart:
 			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",0,"Fire8")
 			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",6,"Fire7")
 			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",5,"Fire6")
@@ -43,6 +39,8 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",3,"Fire4")
 			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",2,"Fire3")
 			TNT1 A 0 A_JumpIfInventory("RRRIFLESHIT",1,"Fire2")
+		Fire1:
+			TNT1 A 0 A_GiveInventory("RRRIFLESHIT")
 			R_SR B 1 Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -52,11 +50,12 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)	
-			R_SR C 1 Bright A_GiveInventory("RRRIFLESHIT",1)
+			R_SR C 1 Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			TNT1 A 0 A_Refire
 			Goto Ready
 		Fire2:
+			TNT1 A 0 A_GiveInventory("RRRIFLESHIT")
 			R_SR B 1 Offset(4,33) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -66,12 +65,13 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(6,35) Bright A_GiveInventory("RRRIFLESHIT",1)
+			R_SR C 1 Offset(6,35) Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
 			R_SR C 0 Offset(7,36) Bright		
 			TNT1 A 0 A_Refire
 			Goto Ready
 		Fire3:
+			TNT1 A 0 A_GiveInventory("RRRIFLESHIT")
 			R_SR B 1 Offset(9,38) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -81,12 +81,13 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(11,40) Bright A_GiveInventory("RRRIFLESHIT",1)
+			R_SR C 1 Offset(11,40) Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 1 Offset(12,41)Bright
+			R_SR C 1 Offset(12,41) Bright
 			TNT1 A 0 A_Refire
 			Goto Ready
 		Fire4:
+			TNT1 A 0 A_GiveInventory("RRRIFLESHIT")
 			R_SR B 1 Offset(14,41) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -96,12 +97,13 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(16,39) Bright A_GiveInventory("RRRIFLESHIT",1)
+			R_SR C 1 Offset(16,39) Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 0 Offset(17,38)Bright
+			R_SR C 0 Offset(17,38) Bright
 			TNT1 A 0 A_Refire
 			Goto Ready
 		Fire5:
+			TNT1 A 0 A_GiveInventory("RRRIFLESHIT")
 			R_SR B 1 Offset(19,36) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -111,12 +113,13 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(19,34) Bright A_GiveInventory("RRRIFLESHIT",1)
+			R_SR C 1 Offset(19,34) Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 1 Offset(18,33)Bright
+			R_SR C 1 Offset(18,33) Bright
 			TNT1 A 0 A_Refire
 			Goto Ready
 		Fire6:
+			TNT1 A 0 A_GiveInventory("RRRIFLESHIT")
 			R_SR B 1 Offset(16,33) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -126,12 +129,13 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(14,35) Bright A_GiveInventory("RRRIFLESHIT",1)
+			R_SR C 1 Offset(14,35) Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 0 Offset(13,36)Bright
+			R_SR C 0 Offset(13,36) Bright
 			TNT1 A 0 A_Refire
 			Goto Ready	
 		Fire7:
+			TNT1 A 0 A_GiveInventory("RRRIFLESHIT")
 			R_SR B 1 Offset(11,38) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -141,12 +145,13 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(9,38) Bright A_GiveInventory("RRRIFLESHIT",1)
+			R_SR C 1 Offset(9,38) Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 1 Offset(8,37)Bright
+			R_SR C 1 Offset(8,37) Bright
 			TNT1 A 0 A_Refire
 			Goto Ready						
 		Fire8:
+			TNT1 A 0 A_TakeInventory("RRRIFLESHIT")
 			R_SR B 1 Offset(6,35) Bright A_PlaySound("RR/RanchRF",CHAN_WEAPON)
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
@@ -156,14 +161,11 @@ Actor " Ranch Rifle " : RRWeapon
 			TNT1 A 0 A_JumpIf(pitch < 315 && pitch > 270, 3)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch-0.33)		
-			R_SR C 1 Offset(4,33) Bright A_TakeInventory("RRRIFLESHIT")
+			R_SR C 1 Offset(4,33) Bright
 			NULL A 0 A_CustomMissile("AK-47CaseSpawner", 20, 15, 0, CMF_AIMDIRECTION, -pitch)			
-			R_SR C 0 Offset(3,32)Bright
+			R_SR C 0 Offset(3,32) Bright
 			TNT1 A 0 A_Refire
 			Goto Ready
-		NoAmmoSwitch:
-			TNT1 A 0 A_SelectWeapon(" .454 Casull Pistol ")
-			goto Deselect
 	}
 }
 
