@@ -48,6 +48,55 @@ Actor RRWeapon : Weapon
 			Stop
 		Fire:
 			TNT1 A 0
-			Stop			
+			Stop	
+		IntroTaunt:
+			TNT1 A 0 A_JumpIfInventory("SamsaraBallgag",1,2)
+			TNT1 A 0 A_PlaySoundEx("Leonard/Enter", "SoundSlot7", 0, 0)
+			TNT1 A 0 A_TakeInventory("LeonardReady", 1)
+			TNT1 A 0 A_GiveInventory("LeonardTauntCooldown",5)
+			TNT1 A 0 ACS_NamedExecuteAlways("LeonardTauntCooldown", 0)
+			TNT1 A 0 A_Jump(256,"Ready")
+			Goto Ready
+		WaitingTaunt:
+			TNT1 A 0 A_JumpIfInventory("SamsaraIdleBallgag",1,"IdleBallgagStuff")
+			TNT1 A 0 A_JumpIfInventory("SamsaraBallgag",1,2)
+			TNT1 A 0 A_PlaySoundEx("Leonard/Bored", "SoundSlot7", 0, 0)
+			TNT1 A 0 A_TakeInventory("LeonardWaiting", 15)
+			TNT1 A 0 A_GiveInventory("LeonardTauntCooldown",5)
+			TNT1 A 0 ACS_NamedExecuteAlways("LeonardTauntCooldown", 0)
+			TNT1 A 0 A_Jump(256,"Ready")
+			Goto Ready
+		IdleBallgagStuff:
+			TNT1 A 0 A_TakeInventory("LeonardWaiting", 15)
+			TNT1 A 0 A_Jump(256,"Ready")
+			goto Ready
+		CheckDrunk:
+			TNT1 A 0 A_JumpIfInventory("RZoomed",1,"DoNothing")
+			TNT1 A 0 A_JumpIfInventory("RRDrunkToken",1,2)
+			TNT1 A 0 A_ZoomFactor(1)
+			stop
+			TNT1 A 0 A_ZoomFactor(0.55)
+			stop
+		DoNothing:
+			TNT1 A 0
+			stop
+		/*SetDrunkView:
+			TNT1 A 0 A_ZoomFactor(0.55)
+			Goto ReadyContinue
+	    SetDrunkViewFire:
+			TNT1 A 0 A_ZoomFactor(0.55)
+			Goto FireContinue
+		SetDrunkViewHold:
+			TNT1 A 0 A_ZoomFactor(0.55)
+			Goto HoldContinue
+		SetSoberView:
+			TNT1 A 0 A_ZoomFactor(1.0)
+			Goto ReadyContinue
+	    SetSoberViewFire:
+			TNT1 A 0 A_ZoomFactor(1.0)
+			Goto FireContinue
+		SetSoberViewHold:
+			TNT1 A 0 A_ZoomFactor(1.0)
+			Goto HoldContinue*/
 	}
 }
