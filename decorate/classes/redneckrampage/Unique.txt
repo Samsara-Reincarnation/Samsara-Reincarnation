@@ -69,6 +69,12 @@ Actor " Hunting Rifle With Scope " : RRWeapon
 			goto FireFinish
 		FireZoomedIn:
 			R_HC C 3 A_WeaponReady(WRF_NOBOB|WRF_NOFIRE|WRF_NOSWITCH)
+            goto FireFinish
+		Hold:
+			TNT1 A 0 A_JumpIfInventory("IMUSTRELOADTHISRIFLEx",1,"Reload")
+			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
+            goto FireFinish
+
 		FireFinish:
 			TNT1 A 0 A_AlertMonsters
 			R_HC C 2 Bright A_GiveInventory("SamsaraRedneckRampageHuntingRifleAttackHandler")
@@ -76,6 +82,7 @@ Actor " Hunting Rifle With Scope " : RRWeapon
 			R_HC C 7
 			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Reload")
 			TNT1 A 0 A_JumpIfInventory("Clip",5,"Reload")
+            TNT1 A 0 A_ClearReFire
 			Goto Ready
 		Reload:
 			TNT1 A 0 A_GunFlash("CheckDrunk",GFF_NOEXTCHANGE)
