@@ -36,6 +36,10 @@ Actor SWSticky : Weapon
 		TNT1 A 0 A_TakeInventory("SWFistUsed", 1)
 		TNT1 A 0 A_JumpIfNoAmmo("Lower2")
 		goto Lower1
+	DeselectInstant:
+		TNT1 AAAAAAAAAAAAAAAAAAAA 0 A_Lower
+		TNT1 A 1 A_Lower
+		loop
 	Lower1:
 		TNT1 A 0 A_Lower
 		SW10 B 1 A_Lower
@@ -61,9 +65,7 @@ Actor SWSticky : Weapon
 		loop
 	Fire:
 		SW10 B 2
-		TNT1 A 0 A_PlaySound("sw/swing")
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopFire")	
-		SW10 C 1 A_FireCustomMissile("SWStickyMine",0,1,4,8)
+		SW10 C 1 A_GiveInventory("SamsaraShadowWarriorStickyMineAttackHandler")	
 		TNT1 A 0 ACS_NamedExecuteAlways("SW748", 0, 6)
 		SW10 C 1 offset(0,37) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		SW10 C 1 offset(0,47) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
@@ -73,21 +75,9 @@ Actor SWSticky : Weapon
 		SW10 C 1 offset(0,87) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		SW10 C 1 offset(0,97) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		TNT1 A 6 A_WeaponReady(WRF_NOFIRE | WRF_NOSWITCH)
-		TNT1 A 0 A_JumpIfNoAmmo("Done2")
-		goto Done1
-	  CoopFire:
-		SW10 C 1 A_FireCustomMissile("SWStickyMineCoop",0,1,4,8)
-		TNT1 A 0 ACS_NamedExecuteAlways("SW748", 0, 6)
-		SW10 C 1 offset(0,37) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,47) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,57) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,67) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,77) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,87) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,97) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		TNT1 A 6 A_WeaponReady(WRF_NOFIRE | WRF_NOSWITCH)
-		TNT1 A 0 A_JumpIfNoAmmo("Done2")
-		goto Done1		
+		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+		TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+		Goto NoAmmoSwitch
 	Done1:
 		SW10 A 1 offset(0,97) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		SW10 A 1 offset(0,87) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
@@ -98,16 +88,6 @@ Actor SWSticky : Weapon
 		SW10 A 1 offset(0,37) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		TNT1 A 0 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
 		goto Ready
-	Done2:
-		SW10 C 1 offset(0,97) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,87) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,77) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,67) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,57) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,47) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		SW10 C 1 offset(0,37) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		TNT1 A 0 A_WeaponReady(WRF_NOFIRE|WRF_NOSWITCH)
-		goto Ready
 	IntroTaunt:
 		TNT1 A 0 A_JumpIfInventory("SamsaraBallgag",1,2)
 		TNT1 A 0 A_PlaySoundEx("LoWang/Enter", "SoundSlot7", 0, 0)
@@ -115,7 +95,37 @@ Actor SWSticky : Weapon
 		TNT1 A 0 A_GiveInventory("LoWangTauntCooldown",5)
 		TNT1 A 0 ACS_NamedExecuteAlways("LoWangTauntCooldown", 0)
 		Goto Ready		
+	NoAmmoSwitch:
+		TNT1 A 0 A_SelectWeapon("SWShuriken")
+		Goto DeselectInstant
 	}
+}
+
+actor SamsaraShadowWarriorStickyMineAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+		TNT1 A 0 A_PlaySound("sw/swing")
+		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("SWStickyMine",0,false,4,8)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("SWStickyMineCoop",0,false,4,8)
+        stop
+    }
 }
 
 Actor SWStickyMine {
