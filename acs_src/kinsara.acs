@@ -83,10 +83,11 @@ script "SecretNotifier" ENTER
         // Found a secret.
         if (sfound > sfound2)
         {
+            GiveInventory("SamsaraSecretCounter", sfound - sfound2);
+
             if (showmsgs) { ACS_NamedExecuteWithResult("SecretNotifierDisplay", sfound, stotal); }
 
-            if (CheckInventory("WolfenClass")) { GiveInventory("TotenkopfSecretCounter", sfound - sfound2); }
-            else if (CheckInventory("DukeClass"))
+            if (CheckInventory("DukeClass"))
             {
                 if (showmsgs) { ACS_NamedExecuteWithResult("SecretNotifierDukeTaunt"); } // don't let the delay get in the way of this script
             } else if (CheckInventory("CalebClass")) {
