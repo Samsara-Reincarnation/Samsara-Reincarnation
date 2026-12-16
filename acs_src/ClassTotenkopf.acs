@@ -110,11 +110,17 @@ Script "Totenkopf_SniperScope" (void)
 
 script "Totenkopf_Loop" ENTER
 {
+    bool firsttichack = true; // mainly for map change
+
     while (true)
     {
+        int regentimer;
+
+        if (regentimer >= 9) { regentimer = 0; }
+
         if (CheckInventory("WolfenClassMode") == 2)
         {
-            if (CheckInventory("TotenkopfHasPowerArmor") && !isDead(0))
+            if (CheckInventory("TotenkopfHasPowerArmor") && !isDead(0) && (regentimer <= 0 || firsttichack))
             {
                 int pln = PlayerNumber();
                 int armoramount = CheckInventory("BasicArmor");
@@ -134,7 +140,7 @@ script "Totenkopf_Loop" ENTER
                 if (CheckInventory("BasicArmor") < 100) { GiveInventory("TotenkopfPowerArmorKeeper", 1); }
             }
 
-            if (CheckInventory("TotenkopfHasHealingOrb") && GetActorProperty(0, APROP_Health) < 100 && !isDead(0)) { SetActorProperty(0, APROP_Health, GetActorProperty(0, APROP_Health) + 1); }
+            if (CheckInventory("TotenkopfHasHealingOrb") && GetActorProperty(0, APROP_Health) < 100 && !isDead(0) && (regentimer <= 0 || firsttichack)) { SetActorProperty(0, APROP_Health, GetActorProperty(0, APROP_Health) + 1); }
 
             int gotsecretbonus;
 
@@ -161,7 +167,11 @@ script "Totenkopf_Loop" ENTER
             }
         }
 
-        Delay(9); //yeah sure, why not?
+        firsttichack = false;
+
+        regentimer++;
+
+        Delay(1);
     }
 }
 
