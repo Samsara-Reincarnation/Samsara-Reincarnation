@@ -29,7 +29,7 @@ actor SWRiotgun : Weapon
 		Loop
 	Deselect:
 		TNT1 A 0 A_TakeInventory("SWFistYell", 0)
-		TNT1 A 0 A_TakeInventory("RiotClipCounter", 4)
+		TNT1 A 0 A_TakeInventory("RiotClipCounter")
 		TNT1 A 0 A_JumpIfInventory("SWRiotMode", 1, "ModeDeselect")
 	DeselectLoop:
 		RIOT A 1 A_Lower
@@ -55,7 +55,7 @@ actor SWRiotgun : Weapon
 		TNT1 A 0 A_JumpIfInventory("SWRiotMode", 1, "Fire2")
 		
 	Fire1:
-		TNT1 A 0 A_JumpIfInventory("RiotClipCounter", 4, "Reload2")
+		TNT1 A 0 A_JumpIfInventory("RiotClipCounter",0,"Reload2")
 		TNT1 A 0 A_AlertMonsters
 		TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorRiotGunPrimaryAttackHandler")
 		RIOT D 1 Bright A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
@@ -66,36 +66,24 @@ actor SWRiotgun : Weapon
 		RIOT E 1 offset(7, 39) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		RIOT E 1 offset(15,47) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		RIOT E 1 offset(7, 39) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT E 1 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT E 1 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT F 1 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT F 1 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT F 1 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT F 1 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT A 3 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		RIOT B 3 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
+		RIOT E 2 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
+		RIOT F 4 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
+		RIOT AB 3 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		RIOT C 5 offset(0, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		TNT1 A 0 A_CheckReload
-		TNT1 A 0 A_JumpIfInventory("RiotClipCounter", 4, "Reload")
+		TNT1 A 0 A_JumpIfInventory("RiotClipCounter",0,"Reload")
 		Goto Ready
 	
 	Recoil1:
 		TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled",1,"NoRecoil")
 		TNT1 A 1 A_SetPitch(pitch - 4.0)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
-		TNT1 A 1 A_SetPitch(pitch + 0.5)
+		TNT1 AAAAAAAA 1 A_SetPitch(pitch + 0.5)
 		stop
 	NoRecoil:
 		TNT1 A 0
 		stop
 	Fire2:
-		TNT1 A 0 A_JumpIfInventory("RiotClipCounter", 4, "Reload2") // necessary to be here as well for weapon change while firing situation
+		TNT1 A 0 A_JumpIfInventory("RiotClipCounter",0,"Reload2") // necessary to be here as well for weapon change while firing situation
 		TNT1 A 0 A_AlertMonsters
 		TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorRiotGunSecondaryAttackHandler")
 		RITO DE 1 Bright A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
@@ -105,7 +93,7 @@ actor SWRiotgun : Weapon
 		RITO B 1 offset(0, 32) A_WeaponReady(WRF_NOBOB | WRF_NOPRIMARY)
 		RITO C 1 offset(0, 32) A_WeaponReady(WRF_NOBOB | WRF_NOPRIMARY)
 		TNT1 A 0 A_CheckReload
-		TNT1 A 0 A_JumpIfInventory("RiotClipCounter", 4, "Reload2")
+		TNT1 A 0 A_JumpIfInventory("RiotClipCounter",0,"Reload2")
 		loop
 	Recoil2:
 		TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled",1,"NoRecoil")
@@ -126,7 +114,7 @@ actor SWRiotgun : Weapon
 		TNT1 A 0 A_PlayWeaponSound("Weapons/RiotGunLoad")
 		RIOT C 1 offset(0, 35) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		RIOT C 1 offset(0, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		TNT1 A 0 A_TakeInventory("RiotClipCounter", 4)
+		TNT1 A 0 A_TakeInventory("RiotClipCounter")
 		Goto Ready
 	Reload2:
 		TNT1 A 0 A_JumpIfNoAmmo("Ready")
@@ -140,7 +128,7 @@ actor SWRiotgun : Weapon
 		TNT1 A 0 A_PlayWeaponSound("Weapons/RiotGunLoad")
 		RITO A 1 offset(-1, 35) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
 		RITO A 1 offset(-1, 32) A_WeaponReady(WRF_NOBOB | WRF_NOFIRE)
-		TNT1 A 0 A_TakeInventory("RiotClipCounter", 4)	
+		TNT1 A 0 A_TakeInventory("RiotClipCounter")
 		Goto Ready 
 	AltFire:
 		TNT1 A 0 A_JumpIfInventory("RiotGunCooldown", 1, "Ready")
@@ -197,7 +185,7 @@ actor SamsaraShadowWarriorRiotGunPrimaryAttackHandler : Trigger
         goto PickupFinish
 		
 	  PickupFinish:
-		TNT1 A 0 A_GiveInventory("RiotClipCounter", 1)
+		TNT1 A 0 A_GiveInventory("RiotClipCounter")
 		stop
     }
 }
@@ -229,15 +217,15 @@ actor SamsaraShadowWarriorRiotGunSecondaryAttackHandler : Trigger
         goto PickupFinish
 		
       PickupFinish:
-		TNT1 A 0 A_GiveInventory("RiotClipCounter", 1)
+		TNT1 A 0 A_GiveInventory("RiotClipCounter")
 		stop
     }
 }
 
 actor SWRiotMode : Boolean {}
 
-actor RiotClipCounter : inventory	{ Inventory.MaxAmount 4 }
-Actor RiotGunCooldown : PowerProtection { damagefactor "normal", 1.0 powerup.duration 17 }
+actor RiotClipCounter : Counter { Inventory.MaxAmount 4 }
+Actor RiotGunCooldown : Powerup { powerup.duration 17 }
 
 Actor SWRiotBullet : FastProjectile
 {
