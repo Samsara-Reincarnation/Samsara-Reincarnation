@@ -53,12 +53,19 @@ script "SamsaraOpen" OPEN  //623 -- SAMSARA_OPEN
 		if (GameType() == GAME_TITLE_MAP) { terminate; }
 
         str versiontext = StrParam(l:"SAMSARA_VERSIONDISPLAY");
-
-        if (StrCmp(versiontext, "") && StrCmp(versiontext, "SAMSARA_VERSIONDISPLAY") && GetCVar("samsara_cl_showversionnumber")) { HudMessage(s:versiontext; HUDMSG_FADEOUT, 93002, CR_UNTRANSLATED, 1.5, 0.265, 2.0, 0.5); }
-
+		str devdisclaimer = StrParam(l:"SAMSARA_DEVDISCLAIMER");
         str mixerversiontext = StrParam(l:"SAMSARA_MIXER_VERSIONDISPLAY");
 
-        if (StrCmp(mixerversiontext, "") && StrCmp(mixerversiontext, "SAMSARA_MIXER_VERSIONDISPLAY") && GetCVar("samsara_cl_showversionnumber")) { HudMessage(s:mixerversiontext; HUDMSG_FADEOUT, 93003, CR_UNTRANSLATED, 1.5, 0.28, 2.0, 0.5); }
+        if (StrCmp(versiontext, "") && StrCmp(versiontext, "SAMSARA_VERSIONDISPLAY") && GetCVar("samsara_cl_showversionnumber"))
+		{
+			HudMessage(s:versiontext; HUDMSG_FADEOUT, 93002, CR_UNTRANSLATED, 1.5, 0.265, 2.0, 0.5);
+			if (StrCmp(mixerversiontext, "") && StrCmp(mixerversiontext, "SAMSARA_MIXER_VERSIONDISPLAY")) { HudMessage(s:mixerversiontext; HUDMSG_FADEOUT, 93003, CR_UNTRANSLATED, 1.5, 0.28, 2.0, 0.5); }
+			if (StrCmp(devdisclaimer, "") && StrCmp(devdisclaimer, "SAMSARA_DEVDISCLAIMER"))
+			{
+				if (StrCmp(mixerversiontext, "") && StrCmp(mixerversiontext, "SAMSARA_MIXER_VERSIONDISPLAY")) { HudMessage(s:devdisclaimer; HUDMSG_FADEOUT, 93004, CR_UNTRANSLATED, 1.5, 0.31, 2.0, 0.5); }
+				else { HudMessage(s:devdisclaimer; HUDMSG_FADEOUT, 93004, CR_UNTRANSLATED, 1.5, 0.295, 2.0, 0.5); }
+			}
+		}
 
 		if (isSinglePlayer())
 		{
