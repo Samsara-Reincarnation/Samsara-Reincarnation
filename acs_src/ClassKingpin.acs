@@ -928,14 +928,11 @@ Script "Kingpin_PawnOMatic_Initiate" (void) Net
 	{
 		if(!CheckInventory("CompendiumOpened"))
 		{
-			int sTid = uniqueTid();
 			GiveInventory("Kingpin_PawnOMaticOpen",1);
 			SetInventory("Kingpin_PawnOMaticExiting",0);
 			SetPlayerProperty(0,1,PROP_TOTALLYFROZEN);
-			SpawnForced("Kingpin_PawnOMaticSoundController",0,0,0,sTid);
-			SetInventory("Kingpin_PawnOMaticSoundTid",sTid);
 			
-			ACS_NamedExecuteWithResult("Kingpin_PawnOMatic",PlayerNumber(),sTid);
+			ACS_NamedExecuteWithResult("Kingpin_PawnOMatic",PlayerNumber());
 		}
 	}
 	else
@@ -1156,7 +1153,7 @@ function void KingpinDisplayDialogue(int arg1, int arg2, int arg3, int arg4)
 	SetHudSize(1200,800,1);
 }
 
-Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
+Script "Kingpin_PawnOMatic" (int playerNum) Net
 {
 	int breakloop;
 	int pawnOpen;
@@ -1211,7 +1208,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 			else { messageDialog = 4; }
 
 			KingpinDisplayDialogue(0,0,messageDialog,0);
-			PlaySound(sTid,StrParam(s:"PawnOMatic/Welcome",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+			LocalAmbientSound(StrParam(s:"PawnOMatic/Welcome",d:messageDialog+1), 127);
 
 			welcomed = true; // prevent looping this
 		}
@@ -1260,7 +1257,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 						modSelected = 0;
 						messageDialog = random(0,1);
 						KingpinDisplayDialogue(10,0,messageDialog,0);
-						PlaySound(sTid,StrParam(s:"PawnOMatic/LowCash",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+						LocalAmbientSound(StrParam(s:"PawnOMatic/LowCash",d:messageDialog+1), 127);
 						bulkCounter = -1;
 					}
 				}
@@ -1303,7 +1300,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 				//This will scroll up and down on the main list
 				if(!triggerItems && !triggerUpgradeMenu)
 				{
-					PlaySound(sTid,"PawnOMatic/Selection",CHAN_5,1.0,0,ATTN_NONE);
+					LocalAmbientSound("PawnOMatic/Selection", 126);
 					if(playerInputY > 0) currentMenu++;
 					else if(playerInputY < 0) currentMenu--;		
 					
@@ -1316,7 +1313,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 				//That assumes the upgrade menu is open. If so, do this
 				else if(!triggerItems)
 				{
-					PlaySound(sTid,"PawnOMatic/Selection",CHAN_5,1.0,0,ATTN_NONE);
+					LocalAmbientSound("PawnOMatic/Selection", 126);
 					if(playerInputY > 0) currentUpgradeMenu++;
 					else if(playerInputY < 0) currentUpgradeMenu--;	
 					
@@ -1326,7 +1323,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 				//You must be in the items menu, then
 				else
 				{
-					PlaySound(sTid,"PawnOMatic/Selection",CHAN_5,1.0,0,ATTN_NONE);
+					LocalAmbientSound("PawnOMatic/Selection", 126);
 					if(playerInputY > 0) currentMenuItem++;
 					else if(playerInputY < 0) currentMenuItem--;
 					
@@ -1353,13 +1350,13 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 					modSelected = 0;
 					messageDialog = random(0,2);
 					KingpinDisplayDialogue(9,1,messageDialog,0);
-					PlaySound(sTid,StrParam(s:"PawnOMatic/NoThanks",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+					LocalAmbientSound(StrParam(s:"PawnOMatic/NoThanks",d:messageDialog+1), 127);
 				}
 			}	
 			//If the upgrade menu isn't open, then we must handle the menu items
 			else if(!triggerUpgradeMenu && (playerInputX != 0 || useKey && currentMenuItem == 0))
 			{
-				PlaySound(sTid,"PawnOMatic/Selection",CHAN_5,1.0,0,ATTN_NONE);
+				LocalAmbientSound("PawnOMatic/Selection", 126);
 					
 				//Behavior is different, depending on what menu to pick
 				if(currentMenu > 1)
@@ -1445,7 +1442,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 				
 				//Reset input timer
 				lastInputTimer = 0;
-				PlaySound(sTid,"PawnOMatic/Scrollers",CHAN_6,1.0,1,ATTN_NONE);
+				LocalAmbientSound("PawnOMatic/Scrollers", 125);
 				
 				//Queue "no thanks" if an item was selected
 				if(modSelected > 0)
@@ -1453,13 +1450,13 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 					modSelected = 0;
 					messageDialog = random(0,2);
 					KingpinDisplayDialogue(9,1,messageDialog,0);
-					PlaySound(sTid,StrParam(s:"PawnOMatic/NoThanks",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+					LocalAmbientSound(StrParam(s:"PawnOMatic/NoThanks",d:messageDialog+1), 127);
 				}
 			}
 			//Otherwise, do this stuff if the upgrade menu is open
 			else if(triggerUpgradeMenu && (playerInputX != 0 || useKey))
 			{
-				PlaySound(sTid,"PawnOMatic/Selection",CHAN_5,1.0,0,ATTN_NONE);
+				LocalAmbientSound("PawnOMatic/Selection", 126);
 				if((playerInputX > 0 || useKey) && !triggerItems)
 				{
 					//Switch to modifications menu
@@ -1497,7 +1494,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 				
 				//Reset input timer
 				lastInputTimer = 0;
-				PlaySound(sTid,"PawnOMatic/Scrollers",CHAN_6,1.0,1,ATTN_NONE);
+				LocalAmbientSound("PawnOMatic/Scrollers", 125);
 			}
 		}
 		
@@ -1516,7 +1513,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 		else
 		{
 			scrollingItem = 0;
-			StopSound(sTid,CHAN_6);
+			LocalAmbientSound("nosoundforyoubitch", 125);
 		}
 		
 		if(triggerItems && currentMenu == 1)
@@ -1592,19 +1589,19 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 					{
 						messageDialog = random(0,1);
 						KingpinDisplayDialogue(10,1,messageDialog,0);
-						PlaySound(sTid,StrParam(s:"PawnOMatic/NoWeapon",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+						LocalAmbientSound(StrParam(s:"PawnOMatic/NoWeapon",d:messageDialog+1), 127);
 					}
 					else if(CheckInventory(pawnOMaticUpgradeOptions[currentUpgradeMenu-1][currentMenuItem-1][0]))
 					{
 						messageDialog = random(0,1);
 						KingpinDisplayDialogue(10,2,messageDialog,0);
-						PlaySound(sTid,StrParam(s:"PawnOMatic/AlreadyHave",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+						LocalAmbientSound(StrParam(s:"PawnOMatic/AlreadyHave",d:messageDialog+1), 127);
 					}
 					else if(CheckInventory("Kingpin_Cash") < pawnOMaticUpgradePrices[currentUpgradeMenu-1][currentMenuItem-1])
 					{
 						messageDialog = random(0,1);
 						KingpinDisplayDialogue(10,0,messageDialog,0);
-						PlaySound(sTid,StrParam(s:"PawnOMatic/LowCash",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+						LocalAmbientSound(StrParam(s:"PawnOMatic/LowCash",d:messageDialog+1), 127);
 					}
 					else
 					{
@@ -1614,7 +1611,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 							//Play sound for confirmation
 							messageDialog = random(0,1);
 							KingpinDisplayDialogue(1,currentUpgradeMenu-1,currentMenuItem-1,messageDialog);
-							if (StrCmp(pawnOMaticUpgradeOptions[currentUpgradeMenu-1][currentMenuItem-1][1], "")) { PlaySound(sTid,StrParam(s:pawnOMaticUpgradeOptions[currentUpgradeMenu-1][currentMenuItem-1][1],d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE); }
+							if (StrCmp(pawnOMaticUpgradeOptions[currentUpgradeMenu-1][currentMenuItem-1][1], "")) { LocalAmbientSound(StrParam(s:pawnOMaticUpgradeOptions[currentUpgradeMenu-1][currentMenuItem-1][1],d:messageDialog+1), 127); }
 							modSelected = currentUpgradeMenu;
 						}
 						else
@@ -1623,8 +1620,8 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 							GiveInventory(pawnOMaticUpgradeOptions[currentUpgradeMenu-1][currentMenuItem-1][0],1);
 							messageDialog = random(0,2);
 							KingpinDisplayDialogue(9,0,messageDialog,0);
-							PlaySound(sTid,"PawnOMatic/Register",CHAN_5,1.0,0,ATTN_NONE);
-							PlaySound(sTid,StrParam(s:"PawnOMatic/Sold",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+							LocalAmbientSound("PawnOMatic/Register", 126);
+							LocalAmbientSound(StrParam(s:"PawnOMatic/Sold",d:messageDialog+1), 127);
 							modSelected = 0;
 						}
 					}
@@ -1686,16 +1683,16 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 							}
 							switch (itemtype)
 							{
-								default: PlaySound(sTid,StrParam(s:"PawnOMatic/AlreadyHave",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE); break;
-								case 1: PlaySound(sTid,StrParam(s:"PawnOMatic/AlreadyHaveHealth",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE); break;
-								case 2: PlaySound(sTid,StrParam(s:"PawnOMatic/AlreadyHaveItem",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE); break;
+								default: LocalAmbientSound(StrParam(s:"PawnOMatic/AlreadyHave",d:messageDialog+1), 127); break;
+								case 1: LocalAmbientSound(StrParam(s:"PawnOMatic/AlreadyHaveHealth",d:messageDialog+1), 127); break;
+								case 2: LocalAmbientSound(StrParam(s:"PawnOMatic/AlreadyHaveItem",d:messageDialog+1), 127); break;
 							}
 						}
 						else if(CheckInventory("Kingpin_Cash") < pawnOMaticItemPrices[currentMenu-2][currentMenuItem])
 						{
 							messageDialog = random(0,1);
 							KingpinDisplayDialogue(10,0,messageDialog,0);
-							PlaySound(sTid,StrParam(s:"PawnOMatic/LowCash",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+							LocalAmbientSound(StrParam(s:"PawnOMatic/LowCash",d:messageDialog+1), 127);
 						}
 						else
 						{
@@ -1708,7 +1705,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 								{
 									messageDialog = random(0,8);
 									KingpinDisplayDialogue(2,currentMenuItem,messageDialog,0);
-									PlaySound(sTid,StrParam(s:"PawnOMatic/Weapon",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+									LocalAmbientSound(StrParam(s:"PawnOMatic/Weapon",d:messageDialog+1), 127);
 								}
 
 								//Purchase Ammo, Health and Armor
@@ -1716,7 +1713,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 								{
 									messageDialog = random(0,1);
 									KingpinDisplayDialogue(currentMenu,currentMenuItem,messageDialog,pawnOMaticItemBulkBuy[currentMenu-3][currentMenuItem-1] > 0 ? bulkCounter : 0);
-									if (StrCmp(pawnOMaticItemOptions[currentMenu-3][currentMenuItem-1][1], "")) { PlaySound(sTid,StrParam(s:pawnOMaticItemOptions[currentMenu-3][currentMenuItem-1][1],d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE); }
+									if (StrCmp(pawnOMaticItemOptions[currentMenu-3][currentMenuItem-1][1], "")) { LocalAmbientSound(StrParam(s:pawnOMaticItemOptions[currentMenu-3][currentMenuItem-1][1],d:messageDialog+1), 127); }
 								}
 								
 								//Set the default bulk counter
@@ -1750,8 +1747,8 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 										
 										messageDialog = random(0,2);
 										KingpinDisplayDialogue(9,0,messageDialog,0);
-										PlaySound(sTid,"PawnOMatic/Register",CHAN_5,1.0,0,ATTN_NONE);
-										PlaySound(sTid,StrParam(s:"PawnOMatic/Sold",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+										LocalAmbientSound("PawnOMatic/Register", 126);
+										LocalAmbientSound(StrParam(s:"PawnOMatic/Sold",d:messageDialog+1), 127);
 									}
 									//Otherwise, cancel the purchase.
 									else
@@ -1759,7 +1756,7 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 										modSelected = 0;
 										messageDialog = random(0,2);
 										KingpinDisplayDialogue(9,1,messageDialog,0);
-										PlaySound(sTid,StrParam(s:"PawnOMatic/NoThanks",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+										LocalAmbientSound(StrParam(s:"PawnOMatic/NoThanks",d:messageDialog+1), 127);
 									}
 								}
 								else if(currentMenu == 2)
@@ -1771,8 +1768,8 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 									
 									messageDialog = random(0,2);
 									KingpinDisplayDialogue(9,0,messageDialog,0);
-									PlaySound(sTid,"PawnOMatic/Register",CHAN_5,1.0,0,ATTN_NONE);
-									PlaySound(sTid,StrParam(s:"PawnOMatic/Sold",d:messageDialog+1),CHAN_VOICE,1.0,0,ATTN_NONE);
+									LocalAmbientSound("PawnOMatic/Register", 126);
+									LocalAmbientSound(StrParam(s:"PawnOMatic/Sold",d:messageDialog+1), 127);
 								}
 								modSelected = 0;
 							}
@@ -1798,14 +1795,12 @@ Script "Kingpin_PawnOMatic" (int playerNum, int sTid) Net
 	// Play the exit sound and stop other noises
 	if (CheckInventory("Kingpin_PawnOMaticExiting"))
 	{
-		PlaySound(sTid,"PawnOMatic/Exit",CHAN_VOICE,1.0,0,ATTN_NONE);
+		LocalAmbientSound("PawnOMatic/Exit", 127);
 		SetInventory("Kingpin_PawnOMaticExiting", 0);
 	}
-	else { StopSound(sTid,CHAN_VOICE); }
-	StopSound(sTid,CHAN_5);
-	StopSound(sTid,CHAN_6);
-	Thing_Remove(sTid);
+	else { LocalAmbientSound("nosoundforyoubitch", 127); }
+	LocalAmbientSound("nosoundforyoubitch", 126);
+	LocalAmbientSound("nosoundforyoubitch", 125);
 	SetInventory("Kingpin_PawnOMaticOpen",0); // player got killed
-	SetInventory("Kingpin_PawnOMaticSoundTid",0);
 	RemoveMessages(50,63);
 }
