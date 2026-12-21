@@ -107,7 +107,9 @@ Actor Q3Rocket
 
 		Death:
 			TNT1 A 0 A_PlaySound("Quake3/RocketLauncher/Explode",CHAN_VOICE)
-			TNT1 A 0 A_Explode(50,100,0)
+			TNT1 A 0 A_GiveInventory("SamsaraSargeNoSelfDamage",1,AAPTR_TARGET)
+			TNT1 A 0 A_Explode(50,100)
+			TNT1 A 0 A_TakeInventory("PowerSamsaraSargeNoSelfDamage",1,0,AAPTR_TARGET)
 			TNT1 A 0 A_Explode(50,100)
 			TNT1 A 0 A_SpawnItemEx("Q3RocketBoom")
 			TNT1 A 0 A_JumpIf(abs(z - floorz) <= 4, "HitFloor")
@@ -117,7 +119,7 @@ Actor Q3Rocket
 		HitFloor:
 			TNT1 A 0 ACS_NamedExecuteWithResult("Q3SpawnDecal", 1)
 			TNT1 A 0 A_SetPitch(90)
-			TNT1 A 0 A_JumpIfCloser(32,"Thrust")
+			//TNT1 A 0 A_JumpIfCloser(32,"Thrust")
 			TNT1 A 1
 			stop
 
@@ -141,8 +143,10 @@ Actor Q3RocketCoop : Q3Rocket
 	{
 		Death:
 			TNT1 A 0 A_PlaySound("Quake3/RocketLauncher/Explode",CHAN_VOICE)
-			TNT1 A 0 A_Explode(100,150,0)
-			TNT1 A 0 A_Explode(50,150) //TODO: fix knockback a la Quake 1, Q3 RJing was still a big deal
+			TNT1 A 0 A_GiveInventory("SamsaraSargeNoSelfDamage",1,AAPTR_TARGET)
+			TNT1 A 0 A_Explode(100,150)
+			TNT1 A 0 A_TakeInventory("PowerSamsaraSargeNoSelfDamage",1,0,AAPTR_TARGET)
+			TNT1 A 0 A_Explode(50,150)
 			TNT1 A 0 A_SpawnItemEx("Q3RocketBoom")
 			TNT1 A 0 A_JumpIf(abs(z - floorz) <= 4, "HitFloor")
 			TNT1 A 1 A_CheckCeiling("HitCeiling")
