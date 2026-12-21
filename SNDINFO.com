@@ -219,3 +219,9 @@ complexdoom/casing/cell4			"sounds/ComplexDoom/complexdoom_DSECELL4.wav"
 
 complexdoom/weapons/emptymagazine		"sounds/ComplexDoom/complexdoom_DSCLIP.wav"
 complexdoom/pickups/berserk				"sounds/ComplexDoom/complexdoom_DSBERSK.wav"
+
+DarkSideAI/DoomguyCom/Taunt				"sounds/ComplexDoom/complexdoom_dscptau.wav"
+DarkSideAI/DoomguyCom/Pain				"sounds/ComplexDoom/complexdoom_dscppa1.wav"
+$alias DarkSideAI/DoomguyCom/Death		complexdoom/player/death
+$alias DarkSideAI/DoomguyCom/XDeath		complexdoom/player/gibbed
+DarkSideAI/DoomguyCom/Burn				dgdethf
