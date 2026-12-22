@@ -584,6 +584,8 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 			case CLASS_DOOM:
                 if (CheckInventory("SamsaraDoomguyInDoom64CE")) { SetInventory("SamsaraDoom64UnmakerArtifact", CheckInventory("UnmakerUpgrades")); }
 
+                if (!CheckWeapon("Stronghold_VorpalBlade") && CheckInventory("SamsaraDoomguyStrVorpalBladeInvulning")) { GiveInventory("SamsaraDoomguyStrVorpalBladeInvulnTaker", 1); }
+
                 if (CheckInventory("SamsaraReloadMode") >= 2 && CheckInventory("SamsaraHasInfiniteAmmo") <= 1) { SetInventory("SamsaraDoomguyComSSGAlternate", CheckInventory("ComplexDoom_SSGShell") % 2); }
                 else if (CheckInventory("SamsaraReloadMode") == 1) { SetInventory("SamsaraDoomguyComSSGAlternate", CheckInventory("SamsaraDoomguyComSSGFired") % 2); }
 
@@ -938,6 +940,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                 {
                     SetInventory("SamsaraDoomComplexLoadoutSlot3", middle(0, cond(GetCVar("samsara_doomguycom_slot3") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguycom_slot3") - 1, GetUserCVar(pln, "samsara_cl_doomguycom_slot3")), 1));
 
+                    if (loadoutPrevValue[pln][SLOT_CHAINSAW] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINSAW, 0, pln);
+                        loadoutPrevValue[pln][SLOT_CHAINSAW] = 0;
+                    }
+
                     if (loadoutPrevValue[pln][SLOT_PISTOL] != 0)
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PISTOL, 0, pln);
@@ -966,6 +974,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_BFG9000, 0, pln);
                         loadoutPrevValue[pln][SLOT_BFG9000] = 0;
+                    }
+
+                    if (CheckInventory("Stronghold_VorpalBlade"))
+                    {
+                        if (CheckInventory("DGHasChainsaw")) { SetInventory(" Chainsaw ", 1); }
+
+                        if (CheckWeapon("Stronghold_VorpalBlade") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot1")) { SetWeapon(" Chainsaw "); }
+
+                        SetInventory("Stronghold_VorpalBlade", 0);
                     }
 
                     if (CheckInventory(" Rifle "))
@@ -1031,7 +1048,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         SetInventory("B.F.G. 2704", 0);
                         SetInventory("Calamity Blade", 0);
                     }
-                } else if (doommode >= 1) {
+                } else if (doommode == 2) {
+                    SetInventory("SamsaraDoomStrongholdLoadoutSlot1", middle(0, cond(GetCVar("samsara_doomguystr_slot1") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot1") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot1")), 1));
+
+                    if (loadoutPrevValue[pln][SLOT_CHAINSAW] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot1"))
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINSAW, CheckInventory("SamsaraDoomStrongholdLoadoutSlot1"), pln);
+                        loadoutPrevValue[pln][SLOT_CHAINSAW] = CheckInventory("SamsaraDoomStrongholdLoadoutSlot1");
+                    }
+
                     if (loadoutPrevValue[pln][SLOT_PISTOL] != 0)
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PISTOL, 0, pln);
@@ -1062,6 +1087,33 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         loadoutPrevValue[pln][SLOT_BFG9000] = 0;
                     }
 
+                    if (CheckInventory(" Chainsaw ") || CheckInventory("Stronghold_VorpalBlade"))
+                    {
+                        if (CheckInventory("SamsaraHasAllLoadoutEquipment"))
+                        {
+                            if (CheckInventory("DGStrHasChainsaw"))
+                            {
+                                SetInventory(" Chainsaw ", 1);
+                                SetInventory("Stronghold_VorpalBlade", 1);
+                            }
+                        } else {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutSlot1"))
+                            {
+                                if (CheckInventory("DGStrHasChainsaw")) { SetInventory(" Chainsaw ", 1); }
+
+                                if (CheckWeapon("Stronghold_VorpalBlade") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot1")) { SetWeapon(" Chainsaw "); }
+
+                                SetInventory("Stronghold_VorpalBlade", 0);
+                            } else if (CheckInventory("SamsaraDoomStrongholdLoadoutSlot1")) {
+                                if (CheckInventory("DGStrHasChainsaw")) { SetInventory("Stronghold_VorpalBlade", 1); }
+
+                                if (CheckWeapon(" Chainsaw ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot1")) { SetWeapon("Stronghold_VorpalBlade"); }
+
+                                SetInventory(" Chainsaw ", 0);
+                            }
+                        }
+                    }
+
                     if (CheckInventory(" Rifle "))
                     {
                         SetInventory(" Pistol ", 1);
@@ -1073,7 +1125,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                     if (CheckInventory("ComplexDoom_AssaultShotgun"))
                     {
-                        if ((doommode == 1 && CheckInventory("DGHasSuperShotgun")) || (doommode == 2 && CheckInventory("DGStrHasSuperShotgun"))) { SetInventory("Super Shotgun", 1); }
+                        if (CheckInventory("DGStrHasSuperShotgun")) { SetInventory("Super Shotgun", 1); }
 
                         if (CheckWeapon("ComplexDoom_AssaultShotgun") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot3")) { SetWeapon("Super Shotgun"); }
 
@@ -1082,7 +1134,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                     if (CheckInventory(" Machine Gun "))
                     {
-                        if ((doommode == 1 && CheckInventory("DGHasChaingun")) || (doommode == 2 && CheckInventory("DGStrHasChaingun"))) { SetInventory(" Chaingun ", 1); }
+                        if (CheckInventory("DGStrHasChaingun")) { SetInventory(" Chaingun ", 1); }
 
                         if (CheckWeapon(" Machine Gun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
 
@@ -1091,7 +1143,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                     if (CheckInventory(" Incinerator "))
                     {
-                        if ((doommode == 1 && CheckInventory("DGHasPlasmaRifle")) || (doommode == 2 && CheckInventory("DGStrHasPlasmaRifle"))) { SetInventory("Plasma Rifle", 1); }
+                        if (CheckInventory("DGStrHasPlasmaRifle")) { SetInventory("Plasma Rifle", 1); }
 
                         if (CheckWeapon(" Incinerator ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot6")) { SetWeapon("Plasma Rifle"); }
 
@@ -1100,18 +1152,107 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                     if (CheckInventory("B.F.G. 2704") || CheckInventory("Calamity Blade"))
                     {
-                        if ((doommode == 1 && CheckInventory("Doom64_IHaveBFG9000")) || (doommode == 2 && CheckInventory("DGStrHasBFG9000"))) { SetInventory("B.F.G. 9000", 1); }
+                        if (CheckInventory("DGStrHasBFG9000")) { SetInventory("B.F.G. 9000", 1); }
 
                         if (CheckWeapon("B.F.G. 2704") || CheckWeapon("Calamity Blade") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot7"))
                         {
-                            if (doommode == 1)
-                            {
-                                if (CheckInventory("B.F.G. 9000")) { SetWeapon("B.F.G. 9000"); }
-                                else { SetWeapon(" Unmaker "); }
-                            } else if (doommode == 2) {
-                                if (CheckInventory("B.F.G. 9000")) { SetWeapon("B.F.G. 9000"); }
-                                else { SetWeapon("Pyro Cannon"); }
-                            }
+                            if (CheckInventory("B.F.G. 9000")) { SetWeapon("B.F.G. 9000"); }
+                            else { SetWeapon("Pyro Cannon"); }
+                        }
+
+                        SetInventory("B.F.G. 2704", 0);
+                        SetInventory("Calamity Blade", 0);
+                    }
+                } else if (doommode == 1) {
+                    if (loadoutPrevValue[pln][SLOT_CHAINSAW] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINSAW, 0, pln);
+                        loadoutPrevValue[pln][SLOT_CHAINSAW] = 0;
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_PISTOL] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PISTOL, 0, pln);
+                        loadoutPrevValue[pln][SLOT_PISTOL] = 0;
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_SUPERSHOTGUN, 0, pln);
+                        loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] = 0;
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_CHAINGUN] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINGUN, 0, pln);
+                        loadoutPrevValue[pln][SLOT_CHAINGUN] = 0;
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_PLASMARIFLE] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PLASMARIFLE, 0, pln);
+                        loadoutPrevValue[pln][SLOT_PLASMARIFLE] = 0;
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_BFG9000] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_BFG9000, 0, pln);
+                        loadoutPrevValue[pln][SLOT_BFG9000] = 0;
+                    }
+
+                    if (CheckInventory("Stronghold_VorpalBlade"))
+                    {
+                        if (CheckInventory("DGHasChainsaw")) { SetInventory(" Chainsaw ", 1); }
+
+                        if (CheckWeapon("Stronghold_VorpalBlade") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot1")) { SetWeapon(" Chainsaw "); }
+
+                        SetInventory("Stronghold_VorpalBlade", 0);
+                    }
+
+                    if (CheckInventory(" Rifle "))
+                    {
+                        SetInventory(" Pistol ", 1);
+
+                        if (CheckWeapon(" Rifle ") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon(" Pistol "); }
+
+                        SetInventory(" Rifle ", 0);
+                    }
+
+                    if (CheckInventory("ComplexDoom_AssaultShotgun"))
+                    {
+                        if (CheckInventory("DGHasSuperShotgun")) { SetInventory("Super Shotgun", 1); }
+
+                        if (CheckWeapon("ComplexDoom_AssaultShotgun") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot3")) { SetWeapon("Super Shotgun"); }
+
+                        SetInventory("ComplexDoom_AssaultShotgun", 0);
+                    }
+
+                    if (CheckInventory(" Machine Gun "))
+                    {
+                        if (CheckInventory("DGHasChaingun")) { SetInventory(" Chaingun ", 1); }
+
+                        if (CheckWeapon(" Machine Gun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
+
+                        SetInventory(" Machine Gun ", 0);
+                    }
+
+                    if (CheckInventory(" Incinerator "))
+                    {
+                        if (CheckInventory("DGHasPlasmaRifle")) { SetInventory("Plasma Rifle", 1); }
+
+                        if (CheckWeapon(" Incinerator ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot6")) { SetWeapon("Plasma Rifle"); }
+
+                        SetInventory(" Incinerator ", 0);
+                    }
+
+                    if (CheckInventory("B.F.G. 2704") || CheckInventory("Calamity Blade"))
+                    {
+                        if (CheckInventory("Doom64_IHaveBFG9000")) { SetInventory("B.F.G. 9000", 1); }
+
+                        if (CheckWeapon("B.F.G. 2704") || CheckWeapon("Calamity Blade") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot7"))
+                        {
+                            if (CheckInventory("B.F.G. 9000")) { SetWeapon("B.F.G. 9000"); }
+                            else { SetWeapon(" Unmaker "); }
                         }
 
                         SetInventory("B.F.G. 2704", 0);
@@ -1122,6 +1263,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     SetInventory("SamsaraDoomOriginalLoadoutSlot4", middle(0, cond(GetCVar("samsara_doomguy_slot4") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguy_slot4") - 1, GetUserCVar(pln, "samsara_cl_doomguy_slot4")), 1));
                     SetInventory("SamsaraDoomOriginalLoadoutSlot6", middle(0, cond(GetCVar("samsara_doomguy_slot6") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguy_slot6") - 1, GetUserCVar(pln, "samsara_cl_doomguy_slot6")), 1));
                     SetInventory("SamsaraDoomOriginalLoadoutSlot7", middle(0, cond(GetCVar("samsara_doomguy_slot7") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguy_slot7") - 1, GetUserCVar(pln, "samsara_cl_doomguy_slot7")), 2));
+
+                    if (loadoutPrevValue[pln][SLOT_CHAINSAW] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINSAW, 0, pln);
+                        loadoutPrevValue[pln][SLOT_CHAINSAW] = 0;
+                    }
 
                     if (loadoutPrevValue[pln][SLOT_PISTOL] != CheckInventory("SamsaraDoomOriginalLoadoutFallbackRanged"))
                     {
@@ -1151,6 +1298,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_BFG9000, CheckInventory("SamsaraDoomOriginalLoadoutSlot7"), pln);
                         loadoutPrevValue[pln][SLOT_BFG9000] = CheckInventory("SamsaraDoomOriginalLoadoutSlot7");
+                    }
+
+                    if (CheckInventory("Stronghold_VorpalBlade"))
+                    {
+                        if (CheckInventory("DGHasChainsaw")) { SetInventory(" Chainsaw ", 1); }
+
+                        if (CheckWeapon("Stronghold_VorpalBlade") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot1")) { SetWeapon(" Chainsaw "); }
+
+                        SetInventory("Stronghold_VorpalBlade", 0);
                     }
 
                     if (CheckInventory(" Pistol ") || CheckInventory(" Rifle "))
