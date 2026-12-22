@@ -187,6 +187,7 @@ actor DoomStrifeUnique2 : DoomStrifeUnique1
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraLoadout1")
         TNT1 A 0 A_TakeInventory("SamsaraMiscPickupDisplayExtraDropped1")
         TNT1 A 0 A_GiveInventory("SamsaraMiscPickupDisplayExtraChoice1",16)
+        TNT1 A 0 A_GiveInventory("SamsaraMiscPickupDisplayExtraLoadout1",15)
         goto PickupMessageInitDone
 
       PickupNotStronghold:
@@ -197,13 +198,34 @@ actor DoomStrifeUnique2 : DoomStrifeUnique1
 
       PickupStronghold:
         TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrInStronghold",1,"PickupStrongholdInStronghold")
-        TNT1 A 0 A_JumpIfInventory("DGStrHasPlasmaRepeater",1,"PickupStrongholdFill")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasAllLoadoutEquipment",1,"PickupStrongholdLoadout0")
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomStrongholdLoadoutUnique2",1,"PickupStrongholdLoadout1")
+      // Plasma Repeater
+      PickupStrongholdLoadout0:
+        TNT1 A 0 A_JumpIfInventory("DGStrHasPlasmaRepeater",1,"PickupStrongholdLoadout0Fill")
+      PickupStrongholdLoadout0First:
         TNT1 A 0 A_GiveInventory("Plasma Repeater")
-        TNT1 A 0 A_GiveInventory("DGStrHasPlasmaRepeater")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasAllLoadoutEquipment",1,"PickupStrongholdLoadout1First")
+        goto PickupStrongholdFirstFinish
+
+      PickupStrongholdLoadout0Fill:
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraStrifeAccuracyAmmoFiller", 3)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasAllLoadoutEquipment",1,"PickupStrongholdLoadout1Fill")
         stop
 
-      PickupStrongholdFill:
+      // Demon Skull
+      PickupStrongholdLoadout1:
+        TNT1 A 0 A_JumpIfInventory("DGStrHasPlasmaRepeater",1,"PickupStrongholdLoadout1Fill")
+      PickupStrongholdLoadout1First:
+        TNT1 A 0 A_GiveInventory("Stronghold_DemonSkull")
+        goto PickupStrongholdFirstFinish
+
+      PickupStrongholdLoadout1Fill:
         TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraStrifeAccuracyAmmoFiller", 3)
+        stop
+
+      PickupStrongholdFirstFinish:
+        TNT1 A 0 A_GiveInventory("DGStrHasPlasmaRepeater")
         stop
     }
 }

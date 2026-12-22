@@ -2299,6 +2299,7 @@ Script "Samsara_ResetInventory" (int takexp)
 			if (!CheckInventory("SamsaraDoomguyInDoom64CE")) { TakeInventory("SamsaraDoom64UnmakerArtifact", INTMAX); }
 			TakeInventory("Homing Rocket Launcher", INTMAX);
 			TakeInventory("Plasma Repeater", INTMAX);
+			TakeInventory("Stronghold_DemonSkull", INTMAX);
 			TakeInventory("SamsaraDoomguyStrWeaponPowerItem", INTMAX);
             TakeInventory("ComplexDoom_HandGrenade", INTMAX);
 			TakeInventory("DGHasChainsaw", INTMAX);
@@ -11654,6 +11655,27 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
       default:
         break;
 
+      case CLASS_DOOM:
+        switch (altclasschoice)
+        {
+          default: // Original/Doom 64/Complex
+            break;
+
+          case 2: // Stronghold
+            switch (unum)
+            {
+              default:
+                break;
+
+              case SLOT_UNIQUE2:
+                if (startmode != 0) { loadoutchoice = middle(0, cond(GetCVar("samsara_doomguystr_unique2") > 0, GetCVar("samsara_doomguystr_unique2") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_unique2")), 1); }
+                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomStrongholdLoadoutUnique2"), 1); }
+                break;
+            }
+            break;
+        }
+        break;
+
       case CLASS_HEXEN:
         switch (altclasschoice)
         {
@@ -12031,13 +12053,15 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                 break;
 
               case SLOT_UNIQUE2:
+                hasweapon = CheckInventory("Plasma Repeater") || CheckInventory("Stronghold_DemonSkull");
+
                 if (startmode == 0)
                 {
                     if (CheckInventory("SamsaraDoomguyStrInStronghold")) {} // always treated as weapon powerup kit
-                    else if (CheckInventory("Homing Rocket Launcher") && CheckInventory("Plasma Repeater") &&
+                    else if (CheckInventory("Homing Rocket Launcher") && hasweapon &&
                         CheckInventory("RocketAmmo") >= GetAmmoCapacity("RocketAmmo") && CheckInventory("Cell") >= GetAmmoCapacity("Cell"))
                     {} // if maxed out on everything, treat this unique as the giver
-                    else if (CheckInventory("Plasma Repeater") && CheckInventory("Cell") >= GetAmmoCapacity("Cell")) { break; } // allow smart pickup to skip this unique
+                    else if (hasweapon && CheckInventory("Cell") >= GetAmmoCapacity("Cell")) { break; } // allow smart pickup to skip this unique
                 }
 
                 if (startmode == 0 || startmode == 1 || startmode == 3) // do not give again if giving all uniques on spawn
@@ -12049,16 +12073,33 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
 
                 if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0)
                 {
-                    if (!CheckInventory("Plasma Repeater"))
+                    if (loadoutchoice == 0 || completeloadout) // Plasma Repeater
                     {
-                        GiveInventory("Plasma Repeater", 1);
-                        result = 1;
-                    } else if (CheckInventory("Cell") < GetAmmoCapacity("Cell")) {
-                        GiveInventory("Plasma Repeater", 1);
-                        result = 1;
+                        if (!CheckInventory("Plasma Repeater"))
+                        {
+                            GiveInventory("Plasma Repeater", 1);
+                            result = 1;
+                        } else if (CheckInventory("Cell") < GetAmmoCapacity("Cell")) {
+                            GiveInventory("Plasma Repeater", 1);
+                            result = 1;
+                        }
+
+                        if (startmode <= -1) { GiveInventory("Cell", GetAmmoCapacity("Cell")); }
                     }
 
-                    if (startmode <= -1) { GiveInventory("Cell", GetAmmoCapacity("Cell")); }
+                    if (loadoutchoice == 1 || completeloadout) // Demon Skull
+                    {
+                        if (!CheckInventory("Stronghold_DemonSkull"))
+                        {
+                            GiveInventory("Stronghold_DemonSkull", 1);
+                            result = 1;
+                        } else if (CheckInventory("Cell") < GetAmmoCapacity("Cell")) {
+                            GiveInventory("Stronghold_DemonSkull", 1);
+                            result = 1;
+                        }
+
+                        if (startmode <= -1) { GiveInventory("Cell", GetAmmoCapacity("Cell")); }
+                    }
                 } else {
                     if (CheckInventory("SamsaraDoomguyStrWeaponPowerItem") < 3)
                     {
@@ -12082,7 +12123,7 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                         if (!CheckInventory("SamsaraDoomguyStrInStronghold"))
                         {
                             SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 16);
-                            SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", 0);
+                            SetInventory("SamsaraMiscPickupDisplayExtraLoadout1", (SLOTCOUNT - 1 - SLOT_UNIQUE2) + 1);
                             SetInventory("SamsaraMiscPickupDisplayExtraDropped1", 0);
                         } else {
                             SetInventory("SamsaraMiscPickupDisplayExtraChoice1", 17);
@@ -12097,7 +12138,7 @@ script "Samsara_GiveCustomUnique" (int unum, int startmode)
                 if (startmode == 0)
                 {
                     if (CheckInventory("SamsaraDoomguyStrInStronghold")) {} // always treated as weapon powerup kit
-                    else if (CheckInventory("Homing Rocket Launcher") && CheckInventory("Plasma Repeater") &&
+                    else if (CheckInventory("Homing Rocket Launcher") && (CheckInventory("Plasma Repeater") || CheckInventory("Stronghold_DemonSkull")) &&
                         CheckInventory("RocketAmmo") >= GetAmmoCapacity("RocketAmmo") && CheckInventory("Cell") >= GetAmmoCapacity("Cell") &&
                         CheckInventory("SamsaraDoomguyStrWeaponPowerItem") >= 3)
                     {} // if maxed out on everything, treat this unique as the giver
@@ -15061,6 +15102,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
 		SetCVar("samsara_cl_chex_slot1", false);
@@ -15248,6 +15290,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
 		SetCVar("samsara_cl_chex_slot1", false);
@@ -15435,6 +15478,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
 		SetCVar("samsara_cl_chex_slot1", false);
@@ -15623,6 +15667,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
 		SetCVar("samsara_cl_chex_slot1", false);
@@ -15810,6 +15855,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", true);
 		SetCVar("samsara_cl_chex_slot1", false);
@@ -16274,6 +16320,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
 		SetCVar("samsara_chex_slot1", 0);
@@ -16730,6 +16777,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
 		SetCVar("samsara_chex_slot1", 0);
@@ -17186,6 +17234,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
 		SetCVar("samsara_chex_slot1", 0);
@@ -17643,6 +17692,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
 		SetCVar("samsara_chex_slot1", 0);
@@ -18105,6 +18155,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
 		SetCVar("samsara_chex_slot1", 0);
@@ -19954,6 +20005,11 @@ script "SamsaraWeaponGiveAmmoHack" (int weapontype)
 
       case 1:
        weaponname = "Plasma Repeater";
+       ammoname = "Cell";
+       break;
+
+      case 2:
+       weaponname = "Stronghold_DemonSkull";
        ammoname = "Cell";
        break;
 
