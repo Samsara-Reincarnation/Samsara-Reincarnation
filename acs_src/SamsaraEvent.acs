@@ -985,13 +985,14 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         SetInventory("Stronghold_VorpalBlade", 0);
                     }
 
-                    if (CheckInventory(" Rifle "))
+                    if (CheckInventory(" Rifle ") || CheckInventory("Stronghold_GargoyleWand"))
                     {
                         SetInventory(" Pistol ", 1);
 
-                        if (CheckWeapon(" Rifle ") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon(" Pistol "); }
+                        if (CheckWeapon(" Rifle ") || CheckWeapon("Stronghold_GargoyleWand") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon(" Pistol "); }
 
                         SetInventory(" Rifle ", 0);
+                        SetInventory("Stronghold_GargoyleWand", 0);
                     }
 
                     if (CheckInventory("Super Shotgun") || CheckInventory("ComplexDoom_AssaultShotgun"))
@@ -1050,6 +1051,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     }
                 } else if (doommode == 2) {
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot1", middle(0, cond(GetCVar("samsara_doomguystr_slot1") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot1") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot1")), 1));
+                    SetInventory("SamsaraDoomStrongholdLoadoutFallbackRanged", middle(0, cond(GetCVar("samsara_doomguystr_fallbackranged") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_fallbackranged") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_fallbackranged")), 1));
 
                     if (loadoutPrevValue[pln][SLOT_CHAINSAW] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot1"))
                     {
@@ -1057,10 +1059,10 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         loadoutPrevValue[pln][SLOT_CHAINSAW] = CheckInventory("SamsaraDoomStrongholdLoadoutSlot1");
                     }
 
-                    if (loadoutPrevValue[pln][SLOT_PISTOL] != 0)
+                    if (loadoutPrevValue[pln][SLOT_PISTOL] != CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged"))
                     {
-                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PISTOL, 0, pln);
-                        loadoutPrevValue[pln][SLOT_PISTOL] = 0;
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PISTOL, CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged"), pln);
+                        loadoutPrevValue[pln][SLOT_PISTOL] = CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged");
                     }
 
                     if (loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] != 0)
@@ -1116,11 +1118,40 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                     if (CheckInventory(" Rifle "))
                     {
-                        SetInventory(" Pistol ", 1);
+                        if (!CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory(" Pistol ", 1); }
+                        if (CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory("Stronghold_GargoyleWand", 1); }
 
-                        if (CheckWeapon(" Rifle ") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon(" Pistol "); }
+                        if (CheckWeapon(" Rifle ") || CheckInventory("SamsaraPistolStartMapChangeHack"))
+                        {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged")) { SetWeapon(" Pistol "); }
+                            else if (CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged")) { SetWeapon("Stronghold_GargoyleWand"); }
+                        }
 
                         SetInventory(" Rifle ", 0);
+                    }
+
+                    if (CheckInventory(" Pistol ") || CheckInventory("Stronghold_GargoyleWand"))
+                    {
+                        if (CheckInventory("SamsaraHasAllLoadoutEquipment"))
+                        {
+                            SetInventory(" Pistol ", 1);
+                            SetInventory("Stronghold_GargoyleWand", 1);
+                        } else {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged"))
+                            {
+                                SetInventory(" Pistol ", 1);
+
+                                if (CheckWeapon("Stronghold_GargoyleWand") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon(" Pistol "); }
+
+                                SetInventory("Stronghold_GargoyleWand", 0);
+                            } else if (CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged")) {
+                                SetInventory("Stronghold_GargoyleWand", 1);
+
+                                if (CheckWeapon(" Pistol ") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon("Stronghold_GargoyleWand"); }
+
+                                SetInventory(" Pistol ", 0);
+                            }
+                        }
                     }
 
                     if (CheckInventory("ComplexDoom_AssaultShotgun"))
@@ -1209,13 +1240,14 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         SetInventory("Stronghold_VorpalBlade", 0);
                     }
 
-                    if (CheckInventory(" Rifle "))
+                    if (CheckInventory(" Rifle ") || CheckInventory("Stronghold_GargoyleWand"))
                     {
                         SetInventory(" Pistol ", 1);
 
-                        if (CheckWeapon(" Rifle ") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon(" Pistol "); }
+                        if (CheckWeapon(" Rifle ") || CheckWeapon("Stronghold_GargoyleWand") || CheckInventory("SamsaraPistolStartMapChangeHack")) { SetWeapon(" Pistol "); }
 
                         SetInventory(" Rifle ", 0);
+                        SetInventory("Stronghold_GargoyleWand", 0);
                     }
 
                     if (CheckInventory("ComplexDoom_AssaultShotgun"))
@@ -1307,6 +1339,20 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         if (CheckWeapon("Stronghold_VorpalBlade") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot1")) { SetWeapon(" Chainsaw "); }
 
                         SetInventory("Stronghold_VorpalBlade", 0);
+                    }
+
+                    if (CheckInventory("Stronghold_GargoyleWand"))
+                    {
+                        if (!CheckInventory("SamsaraDoomOriginalLoadoutFallbackRanged") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory(" Pistol ", 1); }
+                        if (CheckInventory("SamsaraDoomOriginalLoadoutFallbackRanged") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory(" Rifle ", 1); }
+
+                        if (CheckWeapon("Stronghold_GargoyleWand") || CheckInventory("SamsaraPistolStartMapChangeHack"))
+                        {
+                            if (!CheckInventory("SamsaraDoomOriginalLoadoutFallbackRanged")) { SetWeapon(" Pistol "); }
+                            else if (CheckInventory("SamsaraDoomOriginalLoadoutFallbackRanged")) { SetWeapon(" Rifle "); }
+                        }
+
+                        SetInventory("Stronghold_GargoyleWand", 0);
                     }
 
                     if (CheckInventory(" Pistol ") || CheckInventory(" Rifle "))
