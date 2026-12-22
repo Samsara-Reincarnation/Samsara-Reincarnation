@@ -952,6 +952,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         loadoutPrevValue[pln][SLOT_PISTOL] = 0;
                     }
 
+                    if (loadoutPrevValue[pln][SLOT_SHOTGUN] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_SHOTGUN, 0, pln);
+                        loadoutPrevValue[pln][SLOT_SHOTGUN] = 0;
+                    }
+
                     if (loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] != CheckInventory("SamsaraDoomComplexLoadoutSlot3"))
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_SUPERSHOTGUN, CheckInventory("SamsaraDoomComplexLoadoutSlot3"), pln);
@@ -993,6 +999,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                         SetInventory(" Rifle ", 0);
                         SetInventory("Stronghold_GargoyleWand", 0);
+                    }
+
+                    if (CheckInventory("Stronghold_BloodBane"))
+                    {
+                        SetInventory(" Shotgun ", 1);
+
+                        if (CheckWeapon("Stronghold_BloodBane") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot2")) { SetWeapon(" Shotgun "); }
+
+                        SetInventory("Stronghold_BloodBane", 0);
                     }
 
                     if (CheckInventory("Super Shotgun") || CheckInventory("ComplexDoom_AssaultShotgun"))
@@ -1052,6 +1067,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                 } else if (doommode == 2) {
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot1", middle(0, cond(GetCVar("samsara_doomguystr_slot1") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot1") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot1")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutFallbackRanged", middle(0, cond(GetCVar("samsara_doomguystr_fallbackranged") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_fallbackranged") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_fallbackranged")), 1));
+                    SetInventory("SamsaraDoomStrongholdLoadoutSlot2", middle(0, cond(GetCVar("samsara_doomguystr_slot2") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot2") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot2")), 1));
 
                     if (loadoutPrevValue[pln][SLOT_CHAINSAW] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot1"))
                     {
@@ -1063,6 +1079,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PISTOL, CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged"), pln);
                         loadoutPrevValue[pln][SLOT_PISTOL] = CheckInventory("SamsaraDoomStrongholdLoadoutFallbackRanged");
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_SHOTGUN] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot2"))
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_SHOTGUN, CheckInventory("SamsaraDoomStrongholdLoadoutSlot2"), pln);
+                        loadoutPrevValue[pln][SLOT_SHOTGUN] = CheckInventory("SamsaraDoomStrongholdLoadoutSlot2");
                     }
 
                     if (loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] != 0)
@@ -1154,6 +1176,30 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         }
                     }
 
+                    if (CheckInventory(" Shotgun ") || CheckInventory("Stronghold_BloodBane"))
+                    {
+                        if (CheckInventory("SamsaraHasAllLoadoutEquipment"))
+                        {
+                            SetInventory(" Shotgun ", 1);
+                            SetInventory("Stronghold_BloodBane", 1);
+                        } else {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutSlot2"))
+                            {
+                                SetInventory(" Shotgun ", 1);
+
+                                if (CheckWeapon("Stronghold_BloodBane") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot2")) { SetWeapon(" Shotgun "); }
+
+                                SetInventory("Stronghold_BloodBane", 0);
+                            } else if (CheckInventory("SamsaraDoomStrongholdLoadoutSlot2")) {
+                                SetInventory("Stronghold_BloodBane", 1);
+
+                                if (CheckWeapon(" Shotgun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot2")) { SetWeapon("Stronghold_BloodBane"); }
+
+                                SetInventory(" Shotgun ", 0);
+                            }
+                        }
+                    }
+
                     if (CheckInventory("ComplexDoom_AssaultShotgun"))
                     {
                         if (CheckInventory("DGStrHasSuperShotgun")) { SetInventory("Super Shotgun", 1); }
@@ -1207,6 +1253,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         loadoutPrevValue[pln][SLOT_PISTOL] = 0;
                     }
 
+                    if (loadoutPrevValue[pln][SLOT_SHOTGUN] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_SHOTGUN, 0, pln);
+                        loadoutPrevValue[pln][SLOT_SHOTGUN] = 0;
+                    }
+
                     if (loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] != 0)
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_SUPERSHOTGUN, 0, pln);
@@ -1248,6 +1300,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                         SetInventory(" Rifle ", 0);
                         SetInventory("Stronghold_GargoyleWand", 0);
+                    }
+
+                    if (CheckInventory("Stronghold_BloodBane"))
+                    {
+                        SetInventory(" Shotgun ", 1);
+
+                        if (CheckWeapon("Stronghold_BloodBane") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot2")) { SetWeapon(" Shotgun "); }
+
+                        SetInventory("Stronghold_BloodBane", 0);
                     }
 
                     if (CheckInventory("ComplexDoom_AssaultShotgun"))
@@ -1306,6 +1367,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PISTOL, CheckInventory("SamsaraDoomOriginalLoadoutFallbackRanged"), pln);
                         loadoutPrevValue[pln][SLOT_PISTOL] = CheckInventory("SamsaraDoomOriginalLoadoutFallbackRanged");
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_SHOTGUN] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_SHOTGUN, 0, pln);
+                        loadoutPrevValue[pln][SLOT_SHOTGUN] = 0;
                     }
 
                     if (loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] != 0)
@@ -1377,6 +1444,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                                 SetInventory(" Pistol ", 0);
                             }
                         }
+                    }
+
+                    if (CheckInventory("Stronghold_BloodBane"))
+                    {
+                        SetInventory(" Shotgun ", 1);
+
+                        if (CheckWeapon("Stronghold_BloodBane") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot2")) { SetWeapon(" Shotgun "); }
+
+                        SetInventory("Stronghold_BloodBane", 0);
                     }
 
                     if (CheckInventory("ComplexDoom_AssaultShotgun"))

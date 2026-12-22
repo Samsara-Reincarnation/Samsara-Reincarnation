@@ -1118,23 +1118,23 @@ actor SamsaraDoomguyStrVorpalBladeAttackHandler : Trigger
       PickupAttackStrongPoweredDM:
         TNT1 A 0 A_JumpIfInventory("SamsaraHasSpread",1,"PickupAttackStrongPoweredDMSpread")
         TNT1 A 0 A_CustomPunch(random(360,480),true,0,"SamsaraDoomguyStrBladePuff4",96)
-        TNT1 AA 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlash",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlash2",0,false)
         stop
 
       PickupAttackStrongPoweredDMSpread:
         TNT1 A 0 A_CustomPunch(random(360,480)*3,true,0,"SamsaraDoomguyStrBladePuff4",96)
-        TNT1 AA 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlash",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlash2",0,false)
         stop
 
       PickupAttackStrongPoweredCoop:
         TNT1 A 0 A_JumpIfInventory("SamsaraHasSpread",1,"PickupAttackStrongPoweredCoopSpread")
         TNT1 A 0 A_CustomPunch(random(360,480),true,0,"SamsaraDoomguyStrBladePuff4Coop",96)
-        TNT1 AA 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlashCoop",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlash2Coop",0,false)
         stop
 
       PickupAttackStrongPoweredCoopSpread:
         TNT1 A 0 A_CustomPunch(random(360,480)*3,true,0,"SamsaraDoomguyStrBladePuff4Coop",96)
-        TNT1 AA 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlashCoop",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrBladeSlash2Coop",0,false)
         stop
     }
 }
@@ -1168,6 +1168,25 @@ actor SamsaraDoomguyStrBladeSlash
 }
 
 actor SamsaraDoomguyStrBladeSlashCoop : SamsaraDoomguyStrBladeSlash
+{
+    Species "Player"
+    +THRUSPECIES
+}
+
+actor SamsaraDoomguyStrBladeSlash2 : SamsaraDoomguyStrBladeSlash
+{
+    Damage 40
+    States
+    {
+      Spawn:
+        VFX4 A 1 Bright A_SpawnItemEx("SamsaraDoomguyStrSlashTrail",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_Explode(160,64,0)
+        TNT1 A 0 A_Countdown
+        loop
+    }
+}
+
+actor SamsaraDoomguyStrBladeSlash2Coop : SamsaraDoomguyStrBladeSlash2
 {
     Species "Player"
     +THRUSPECIES
