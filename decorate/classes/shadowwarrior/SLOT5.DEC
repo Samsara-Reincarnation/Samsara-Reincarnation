@@ -1,8 +1,8 @@
 Actor HeatSeekerCharge : Inventory { inventory.amount 1 inventory.maxamount 5 Inventory.InterHubAmount 5 +IGNORESKILL }
-Actor GotNuke : Inventory { inventory.amount 1 inventory.maxamount 1 }
+Actor GotNuke : Boolean { inventory.amount 1 inventory.maxamount 1 }
 actor SamsaraShadowWarriorNukeLastPickupTime : Counter { Inventory.InterHubAmount 0 }
-Actor NukePrepared : GotNuke { }
-Actor MissileMode : GotNuke { inventory.amount 1 inventory.maxamount 2 }
+Actor NukePrepared : Boolean {}
+Actor MissileMode : Counter { inventory.maxamount 2 }
 
 Actor SWMissileLauncher : Weapon
 {
@@ -24,17 +24,17 @@ Actor SWMissileLauncher : Weapon
 	{
 		Spawn:
 			SW50 Z -1
-		Stop
+			Stop
 		Select:
 			TNT1 A 0 A_PlaySound("Weapons/RiotgunUp", 6)
 			SWFR A 1 A_Raise
 			TNT1 A 0 A_Raise
-		Goto Select+1
+			Goto Select+1
 		Deselect:
 		    TNT1 A 0 A_StopSound(CHAN_WEAPON)
 			SWFR A 1 A_Lower
 			TNT1 A 0 A_Lower
-		Goto Deselect+1
+			Goto Deselect+1
 		Ready:
 			TNT1 A 0 A_TakeInventory("SWFistYell", 0)
 			TNT1 A 0 A_JumpIfInventory("LoWangReady",1,"IntroTaunt")			
@@ -43,41 +43,41 @@ Actor SWMissileLauncher : Weapon
 			TNT1 A 0 A_JumpIfInventory("MissileMode", 1, "ChargeReady")
 			TNT1 A 0 A_TakeInventory("SWNukeUp", 1)
 			SWLA A 1 A_WeaponReady
-		Loop
+			Loop
 		ChargeReady:
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 5, "5Charge")
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 4, "4Charge")
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 3, "3Charge")
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 2, "2Charge")
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 1, "1Charge")
-		Goto NoCharges
+			Goto NoCharges
 		5Charge:
 			SWLH F 1 A_WeaponReady
-		Goto Ready
+			Goto Ready
 		4Charge:
 			SWLH E 1 A_WeaponReady
-		Goto Ready
+			Goto Ready
 		3Charge:
 			SWLH D 1 A_WeaponReady
-		Goto Ready
+			Goto Ready
 		2Charge:
 			SWLH C 1 A_WeaponReady
-		Goto Ready
+			Goto Ready
 		1Charge:
 			SWLH B 1 A_WeaponReady
-		Goto Ready
+			Goto Ready
 		NoCharges:
 			TNT1 A 0 A_TakeInventory("MissileMode", 2)
 			SWLH AAAAA 1 A_WeaponReady
-		Goto Ready+3
+			Goto Ready+3
 		NukeCheck:
 			TNT1 A 0 A_JumpIfInventory("NukePrepared", 1, "Ready.Nuke")
 			TNT1 A 0 A_JumpIfInventory("GotNuke", 1, "PrepareNuke")
-		Goto Ready+3
+			Goto Ready+3
 		Ready.Nuke:
 			TNT1 A 0 A_GiveInventory("SWNukeUp", 1)
 			SWLN A 1 A_WeaponReady
-		Goto Ready
+			Goto Ready
 		PrepareNuke:
 			SWLN A 5 A_WeaponReady(WRF_NOPRIMARY)
 			TNT1 A 0 A_PlayWeaponSound("Weapons/NukeStandBy")
@@ -88,19 +88,19 @@ Actor SWMissileLauncher : Weapon
 			SWLN A 70 A_WeaponReady(WRF_NOPRIMARY)
 			TNT1 A 0 A_GiveInventory("NukePrepared", 1)
 			TNT1 A 0 A_GiveInventory("MissileMode", 2)
-		Goto Ready
+			Goto Ready
 		Fire:
 		    TNT1 A 0 A_AlertMonsters
 			TNT1 A 0 A_JumpIfInventory("NukePrepared", 1, "FireNukeCheck")
 			TNT1 A 0 A_JumpIfInventory("MissileMode", 2, 2) // If you got a nuke already, this won't happen since the one above prevents it. This is to prevent the heat seekers getting into way.
 		NormalFire:
 			TNT1 A 0 A_JumpIfInventory("MissileMode", 1, "FireDecide")
-			TNT1 A 0 A_JumpIf(1 == ACS_NamedExecuteWithResult("SW743"), "HackedFire")
+			//TNT1 A 0 A_JumpIf(1 == ACS_NamedExecuteWithResult("SW743"), "HackedFire")
 			TNT1 A 0 A_TakeInventory("MissileMode", 2)
 			TNT1 A 0 A_GunFlash
 			SWLF A 3 Bright A_WeaponReady(WRF_NOFIRE)
 			SWLF BC 2 Bright A_WeaponReady(WRF_NOFIRE)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Normal", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherAttackHandler")
 			TNT1 A 0 ACS_NamedExecuteAlways("SW748", 0, 3)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWLF DD 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -142,13 +142,13 @@ Actor SWMissileLauncher : Weapon
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
 			SWLA A 6 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_Refire
-		Goto Ready
+			Goto Ready
 		HackedFire:
 			TNT1 A 0 A_TakeInventory("MissileMode", 2)
 			TNT1 A 0 A_GunFlash
 			SWLF A 3 Bright A_WeaponReady(WRF_NOFIRE)
 			SWLF BC 2 Bright A_WeaponReady(WRF_NOFIRE)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Normal", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherAttackHandler")
 			TNT1 A 0 ACS_NamedExecuteAlways("SW748", 0, 2)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWLF D 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -191,7 +191,7 @@ Actor SWMissileLauncher : Weapon
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
 			SWLA A 6 A_WeaponReady(WRF_NOPRIMARY)
 			TNT1 A 0 A_Refire
-		Goto Ready
+			Goto Ready
 		FireDecide:
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 5, "Fire5")
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 4, "Fire4")
@@ -200,320 +200,390 @@ Actor SWMissileLauncher : Weapon
 			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 1, "Fire1")
 			TNT1 A 0 A_TakeInventory("MissileMode", 2)
 			SWLA A 2 A_WeaponReady(WRF_NOPRIMARY)
-		Goto Fire+2
+			Goto Fire+2
 		Fire5:
 			TNT1 A 0 A_GunFlash
 			SWF5 A 3 Bright A_WeaponReady(14)
 			SWF5 BC 2 Bright A_WeaponReady(14)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Guided", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
 			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF5 D 1 Bright A_WeaponReady(14)
-			SWF5 D 1 Bright A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 D 1 Bright A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF5 E 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 E 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF5 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF5 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF5 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF5 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF5 J 1 A_WeaponReady(WRF_NOPRIMARY)
-			SWF5 K 2 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 J 1 A_WeaponReady(WRF_NOFIRE)
+			SWF5 K 2 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF5 J 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 J 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF5 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF5 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF5 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF5 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF5 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF5 E 6 A_WeaponReady(WRF_NOPRIMARY)
-		Goto Ready	
+			SWF5 E 6 A_WeaponReady(WRF_NOFIRE)
+			Goto Ready	
 		Fire4:
 			TNT1 A 0 A_GunFlash
 			SWF4 A 3 Bright A_WeaponReady(14)
 			SWF4 BC 2 Bright A_WeaponReady(14)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Guided", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
 			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF4 D 1 Bright A_WeaponReady(14)
-			SWF4 D 1 Bright A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 D 1 Bright A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF4 E 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 E 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF4 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF4 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF4 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF4 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF4 J 1 A_WeaponReady(WRF_NOPRIMARY)
-			SWF4 K 2 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 J 1 A_WeaponReady(WRF_NOFIRE)
+			SWF4 K 2 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF4 J 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 J 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF4 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF4 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF4 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF4 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF4 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF4 E 6 A_WeaponReady(WRF_NOPRIMARY)
-		Goto Ready	
+			SWF4 E 6 A_WeaponReady(WRF_NOFIRE)
+			Goto Ready	
 		Fire3:
 			TNT1 A 0 A_GunFlash
 			SWF3 A 3 Bright A_WeaponReady(14)
 			SWF3 BC 2 Bright A_WeaponReady(14)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Guided", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
 			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF3 D 1 Bright A_WeaponReady(14)
-			SWF3 D 1 Bright A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 D 1 Bright A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF3 E 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 E 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF3 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF3 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF3 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF3 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF3 J 1 A_WeaponReady(WRF_NOPRIMARY)
-			SWF3 K 2 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 J 1 A_WeaponReady(WRF_NOFIRE)
+			SWF3 K 2 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF3 J 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 J 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF3 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF3 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF3 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF3 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF3 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF3 E 6 A_WeaponReady(WRF_NOPRIMARY)
-		Goto Ready	
+			SWF3 E 6 A_WeaponReady(WRF_NOFIRE)
+			Goto Ready	
 		Fire2:
 			TNT1 A 0 A_GunFlash
 			SWF2 A 3 Bright A_WeaponReady(14)
 			SWF2 BC 2 Bright A_WeaponReady(14)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Guided", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
 			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF2 D 1 Bright A_WeaponReady(14)
-			SWF2 D 1 Bright A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 D 1 Bright A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF2 E 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 E 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF2 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF2 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF2 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF2 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF2 J 1 A_WeaponReady(WRF_NOPRIMARY)
-			SWF2 K 2 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 J 1 A_WeaponReady(WRF_NOFIRE)
+			SWF2 K 2 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF2 J 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 J 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF2 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF2 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF2 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF2 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF2 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF2 E 6 A_WeaponReady(WRF_NOPRIMARY)
-		Goto Ready
+			SWF2 E 6 A_WeaponReady(WRF_NOFIRE)
+			Goto Ready
 		Fire1:
 			TNT1 A 0 A_GunFlash
 			SWF1 A 3 Bright A_WeaponReady(14)
 			SWF1 BC 2 Bright A_WeaponReady(14)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Guided", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
 			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF1 D 1 Bright A_WeaponReady(14)
-			SWF1 D 1 Bright A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 D 1 Bright A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF1 E 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 E 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF1 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF1 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF1 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF1 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWF1 J 1 A_WeaponReady(WRF_NOPRIMARY)
-			SWF1 K 2 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 J 1 A_WeaponReady(WRF_NOFIRE)
+			SWF1 K 2 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			SWF1 A 0 A_SetPitch(pitch + 0.5)
-			SWF1 J 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 J 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF1 I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF1 H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF1 G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF1 F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWF1 F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWF1 E 6 A_WeaponReady(WRF_NOPRIMARY)
-		Goto Ready
+			SWF1 E 6 A_WeaponReady(WRF_NOFIRE)
+			Goto Ready
 		FireNukeCheck:
 			TNT1 A 0 A_JumpIfInventory("SWNukeUp", 1, "DoFireNuke")
-		Goto NormalFire
+			Goto NormalFire
 		FireNuke:
 			//TNT1 A 0 A_JumpIfInventory("RocketAmmo",30,"DoFireNuke")
-		Goto Ready	
+			Goto Ready	
 		DoFireNuke:
 			SWLN A 20 A_PlaySound("Weapons/NukeWarning")
 			TNT1 A 0 A_GunFlash
 			SWLN B 3 Bright A_WeaponReady(14)
 			SWLN CD 2 Bright A_WeaponReady(14)
-			TNT1 A 0 A_GiveInventory("MissileShooter_Nuke", 1)
+			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherNukeAttackHandler")
 			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",1) == 1, 1)
 			TNT1 A 0 A_TakeInventory("NukePrepared", 1, TIF_NOTAKEINFINITE)
 			TNT1 A 0 A_TakeInventory("MissileMode", 2, TIF_NOTAKEINFINITE)
 			TNT1 A 0 A_TakeInventory("SWNukeChargeCheck", 20, TIF_NOTAKEINFINITE)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWLN E 1 Bright A_WeaponReady(14)
-			SWLN E 1 Bright A_WeaponReady(WRF_NOPRIMARY)
+			SWLN E 1 Bright A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWLN F 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN F 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWLN G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWLN H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWLN I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWLN J 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN J 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch - 0.5)
-			SWLN K 1 A_WeaponReady(WRF_NOPRIMARY)
-			SWLN L 2 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN K 1 A_WeaponReady(WRF_NOFIRE)
+			SWLN L 2 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			SWF1 A 0 A_SetPitch(pitch + 0.5)
-			SWLN K 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN K 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWLN J 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN J 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWLN I 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN I 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWLN H 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN H 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWLN G 1 A_WeaponReady(WRF_NOPRIMARY)
+			SWLN G 1 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIfInventory("SamsaraRecoilIsDisabled", 1, 2)
 			TNT1 A 0 A_SetPitch(pitch + 0.5)
-			SWLN F 6 A_WeaponReady(WRF_NOPRIMARY)
-		Goto Ready	
+			SWLN F 6 A_WeaponReady(WRF_NOFIRE)
+			Goto Ready	
 		Flash:
 			TNT1 A 0
-		Stop
+			Stop
 		AltFire:
 			SWFR A 5 A_WeaponReady(WRF_NOFIRE)
 			TNT1 A 0 A_JumpIf(ACS_NamedExecuteWithResult("SWMissileMode") != -1, "ContinueAltFire") // This script handles the mode switch
 			TNT1 A 0 A_PlaySound("Weapons/RiotgunUp")
 			SWFR A 5 A_WeaponReady(WRF_NOFIRE)
-		Goto Ready
+			Goto Ready
 		ContinueAltFire:
 			SWFR A 5 A_WeaponReady(WRF_NOSECONDARY)
 			TNT1 A 0 A_PlaySound("Weapons/RiotgunUp")
-		Goto Ready
-	  IntroTaunt:
-		TNT1 A 0 A_JumpIfInventory("SamsaraBallgag",1,2)
-		TNT1 A 0 A_PlaySoundEx("LoWang/Enter", "SoundSlot7", 0, 0)
-		TNT1 A 0 A_TakeInventory("LoWangReady", 1)
-		TNT1 A 0 A_GiveInventory("LoWangTauntCooldown",5)
-		TNT1 A 0 ACS_NamedExecuteAlways("LoWangTauntCooldown", 0)
-		Goto Ready		
+			Goto Ready
+		IntroTaunt:
+			TNT1 A 0 A_JumpIfInventory("SamsaraBallgag",1,2)
+			TNT1 A 0 A_PlaySoundEx("LoWang/Enter", "SoundSlot7", 0, 0)
+			TNT1 A 0 A_TakeInventory("LoWangReady", 1)
+			TNT1 A 0 A_GiveInventory("LoWangTauntCooldown",5)
+			TNT1 A 0 ACS_NamedExecuteAlways("LoWangTauntCooldown", 0)
+			Goto Ready		
 	}
+}
+
+actor SamsaraShadowWarriorMissileLauncherAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireCustomMissile("HeavyMissile",0,false,2)
+        stop
+
+      PickupAttackCoop:
+		TNT1 A 0 A_FireCustomMissile("HeavyMissile_2",0,false,2)
+        stop
+    }
+}
+
+actor SamsaraShadowWarriorMissileLauncherGuidedAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireCustomMissile("HeavyMissileGuided",0,false,2)
+        stop
+
+      PickupAttackCoop:
+		TNT1 A 0 A_FireCustomMissile("HeavyMissileGuided_2",0,false,2)
+        stop
+    }
+}
+
+actor SamsaraShadowWarriorMissileLauncherNukeAttackHandler : Trigger
+{
+    States
+    {
+      // Attack stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+		TNT1 A 0 A_FireCustomMissile("NukeMissile",0,false,2)
+        stop
+
+      PickupAttackCoop:
+		TNT1 A 0 A_FireCustomMissile("NukeMissile_2",0,false,2)
+        stop
+    }
 }
 
 Actor SWNukeUp : Inventory // Checks if you are holding the nuke mode and it's ready
