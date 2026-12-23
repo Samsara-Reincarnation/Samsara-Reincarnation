@@ -1,8 +1,8 @@
-Actor HeatSeekerCharge : Inventory { inventory.amount 1 inventory.maxamount 5 Inventory.InterHubAmount 5 +IGNORESKILL }
-Actor GotNuke : Boolean { inventory.amount 1 inventory.maxamount 1 }
+Actor HeatSeekerCharge : Counter { Inventory.MaxAmount 5 }
+Actor GotNuke : Boolean {}
 actor SamsaraShadowWarriorNukeLastPickupTime : Counter { Inventory.InterHubAmount 0 }
 Actor NukePrepared : Boolean {}
-Actor MissileMode : Counter { inventory.maxamount 2 }
+Actor MissileMode : Counter { Inventory.MaxAmount 2 }
 
 Actor SWMissileLauncher : Weapon
 {
@@ -206,7 +206,6 @@ Actor SWMissileLauncher : Weapon
 			SWF5 A 3 Bright A_WeaponReady(14)
 			SWF5 BC 2 Bright A_WeaponReady(14)
 			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
-			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF5 D 1 Bright A_WeaponReady(14)
 			SWF5 D 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -253,7 +252,6 @@ Actor SWMissileLauncher : Weapon
 			SWF4 A 3 Bright A_WeaponReady(14)
 			SWF4 BC 2 Bright A_WeaponReady(14)
 			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
-			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF4 D 1 Bright A_WeaponReady(14)
 			SWF4 D 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -300,7 +298,6 @@ Actor SWMissileLauncher : Weapon
 			SWF3 A 3 Bright A_WeaponReady(14)
 			SWF3 BC 2 Bright A_WeaponReady(14)
 			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
-			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF3 D 1 Bright A_WeaponReady(14)
 			SWF3 D 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -347,7 +344,6 @@ Actor SWMissileLauncher : Weapon
 			SWF2 A 3 Bright A_WeaponReady(14)
 			SWF2 BC 2 Bright A_WeaponReady(14)
 			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
-			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF2 D 1 Bright A_WeaponReady(14)
 			SWF2 D 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -394,7 +390,6 @@ Actor SWMissileLauncher : Weapon
 			SWF1 A 3 Bright A_WeaponReady(14)
 			SWF1 BC 2 Bright A_WeaponReady(14)
 			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherGuidedAttackHandler")
-			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",0) == 1, 1)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWF1 D 1 Bright A_WeaponReady(14)
 			SWF1 D 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -437,21 +432,20 @@ Actor SWMissileLauncher : Weapon
 			SWF1 E 6 A_WeaponReady(WRF_NOFIRE)
 			Goto Ready
 		FireNukeCheck:
-			TNT1 A 0 A_JumpIfInventory("SWNukeUp", 1, "DoFireNuke")
+			TNT1 A 0 A_JumpIfInventory("SWNukeUp", 1, "FireNuke")
 			Goto NormalFire
 		FireNuke:
-			//TNT1 A 0 A_JumpIfInventory("RocketAmmo",30,"DoFireNuke")
-			Goto Ready	
+			TNT1 A 0 A_JumpIfInventory("GotNuke",1,1)
+			Goto AltFire //Ready
+			TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"DoFireNuke")
+			TNT1 A 0 A_JumpIfInventory("RocketAmmo",30,"DoFireNuke")
+			Goto AltFire //Ready
 		DoFireNuke:
 			SWLN A 20 A_PlaySound("Weapons/NukeWarning")
 			TNT1 A 0 A_GunFlash
 			SWLN B 3 Bright A_WeaponReady(14)
 			SWLN CD 2 Bright A_WeaponReady(14)
 			TNT1 A 0 A_GiveInventory("SamsaraShadowWarriorMissileLauncherNukeAttackHandler")
-			TNT1 A 0 A_JumpIf(CallACS("SW_FireRocketLauncher",1) == 1, 1)
-			TNT1 A 0 A_TakeInventory("NukePrepared", 1, TIF_NOTAKEINFINITE)
-			TNT1 A 0 A_TakeInventory("MissileMode", 2, TIF_NOTAKEINFINITE)
-			TNT1 A 0 A_TakeInventory("SWNukeChargeCheck", 20, TIF_NOTAKEINFINITE)
 			TNT1 A 0 A_PlaySound("Weapons/MissileLaunch", 5)
 			SWLN E 1 Bright A_WeaponReady(14)
 			SWLN E 1 Bright A_WeaponReady(WRF_NOFIRE)
@@ -498,7 +492,7 @@ Actor SWMissileLauncher : Weapon
 			Stop
 		AltFire:
 			SWFR A 5 A_WeaponReady(WRF_NOFIRE)
-			TNT1 A 0 A_JumpIf(ACS_NamedExecuteWithResult("SWMissileMode") != -1, "ContinueAltFire") // This script handles the mode switch
+			TNT1 A 0 A_JumpIf(ACS_NamedExecuteWithResult("SWMissileMode") != -1, 1) // This script handles the mode switch
 			TNT1 A 0 A_PlaySound("Weapons/RiotgunUp")
 			SWFR A 5 A_WeaponReady(WRF_NOFIRE)
 			Goto Ready
@@ -548,10 +542,13 @@ actor SamsaraShadowWarriorMissileLauncherGuidedAttackHandler : Trigger
     {
       // Ammo checking/taking stuff
       Pickup:
+        TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge",1,1)
+        stop
         TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
         TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
         stop
         TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        TNT1 A 0 A_TakeInventory("HeatSeekerCharge",1) // take when infinite ammo isn't active
         goto PickupAttack
 
       // Attack stuff
@@ -572,24 +569,41 @@ actor SamsaraShadowWarriorMissileLauncherNukeAttackHandler : Trigger
 {
     States
     {
-      // Attack stuff
+      // Ammo checking/taking stuff
       Pickup:
+        TNT1 A 0 A_JumpIfInventory("GotNuke",1,1)
+        stop
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",30,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",30)
+        TNT1 A 0 A_TakeInventory("GotNuke") // take when infinite ammo isn't active
+        TNT1 A 0 A_TakeInventory("SWNuke")
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
         TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
         TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
       PickupAttackDM:
 		TNT1 A 0 A_FireCustomMissile("NukeMissile",0,false,2)
-        stop
+        goto PickupFinish
 
       PickupAttackCoop:
 		TNT1 A 0 A_FireCustomMissile("NukeMissile_2",0,false,2)
+        goto PickupFinish
+
+      // Finishing stuff
+      PickupFinish:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupStop") // oh ha ha
+        TNT1 A 0 A_TakeInventory("NukePrepared")
+        TNT1 A 0 A_TakeInventory("MissileMode")
+        TNT1 A 0 A_TakeInventory("SWNukeChargeCheck")
         stop
     }
 }
 
-Actor SWNukeUp : Inventory // Checks if you are holding the nuke mode and it's ready
-{
-	inventory.maxamount 1
-}
+Actor SWNukeUp : Boolean {} // Checks if you are holding the nuke mode and it's ready
 
 Actor HeavyRocketTrail
 {
@@ -816,7 +830,7 @@ Actor HeatSeekingCard : CustomInventory
 	States
 	{
 		Use:
-			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 5, 2)
+			TNT1 A 0 A_JumpIfInventory("HeatSeekerCharge", 0, 2)
 			TNT1 A 0 A_GiveInventory("HeatSeekerCharge", 5)
 		Stop
 			TNT1 A 0
@@ -842,43 +856,4 @@ Actor SWNuke : CustomInventory
 	}
 }
 
-actor SWNukeChargeCheck : Inventory { Inventory.Amount 1 Inventory.MaxAmount 20 }
-
-Actor MissileShooter_Normal : SWACSTrigger {
-	states {
-	Use:
-		TNT1 A 0 A_TakeInventory("RocketAmmo", 1, TIF_NOTAKEINFINITE)
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopFire")
-		TNT1 A 0 A_FireCustomMissile("HeavyMissile", 0, false, 2)
-		Stop
-	CoopFire:
-		TNT1 A 0 A_FireCustomMissile("HeavyMissile_2", 0, false, 2)
-		Stop
-	}
-}
-
-Actor MissileShooter_Guided : SWACSTrigger {
-	states {
-	Use:
-		TNT1 A 0 A_TakeInventory("RocketAmmo", 1, TIF_NOTAKEINFINITE)
-		TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"CoopFire")		
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopFire")
-		TNT1 A 0 A_FireCustomMissile("HeavyMissileGuided", 0, false, 2)
-		Stop
-	CoopFire:
-		TNT1 A 0 A_FireCustomMissile("HeavyMissileGuided_2", 0, false, 2)
-		Stop
-	}
-}
-
-Actor MissileShooter_Nuke : SWACSTrigger {
-	states {
-	Use:
-		TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"CoopFire")
-		TNT1 A 0 A_FireCustomMissile("NukeMissile", 0, false, 2)
-		Stop
-	CoopFire:
-		TNT1 A 0 A_FireCustomMissile("NukeMissile_2", 0, false, 2)
-		Stop
-	}
-}
+actor SWNukeChargeCheck : Counter { Inventory.MaxAmount 20 }
