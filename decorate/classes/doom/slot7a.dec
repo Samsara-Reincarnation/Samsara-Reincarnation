@@ -4,6 +4,7 @@ actor DGHasBFG9000 : Boolean {}
 actor Doom64_IHaveBFG9000 : Boolean {}
 actor DGStrHasBFG9000 : Boolean {}
 actor SamsaraDoomOriginalLoadoutSlot7 : Counter {}
+actor SamsaraDoomStrongholdLoadoutSlot7A : Counter {}
 
 // B.F.G. 9000
 
@@ -11,337 +12,337 @@ actor SamsaraDoomguyStrBFGReadySoundCheck : Boolean {}
 
 actor "B.F.G. 9000" : BFG9000
 {
-	//Weapon.SlotNumber 7
-	Weapon.SlotPriority 1
-	Weapon.AmmoGive 0 // 40
-	Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_1"
-	Inventory.RestrictedTo "DoomguyPlayer"
-	Tag "B.F.G. 9000"
-	+AMMO_OPTIONAL
-	+NOALERT
-	+UNDROPPABLE
-	+WEAPON.BFG
-	States
-	{
-	Spawn:
-		WBFG A -1
-		stop
+    //Weapon.SlotNumber 7
+    Weapon.SlotPriority 1
+    Weapon.AmmoGive 0 // 40
+    Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_1"
+    Inventory.RestrictedTo "DoomguyPlayer"
+    Tag "B.F.G. 9000"
+    +AMMO_OPTIONAL
+    +NOALERT
+    +UNDROPPABLE
+    +WEAPON.BFG
+    States
+    {
+    Spawn:
+        WBFG A -1
+        stop
 
-	// Original
-	Ready:
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"ReadyCom")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"ReadyStr")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Ready64")
+    // Original
+    Ready:
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"ReadyCom")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"ReadyStr")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Ready64")
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-		DBFG A 1 A_WeaponReady
-		goto Ready
+        DBFG A 1 A_WeaponReady
+        goto Ready
 
-	Deselect:
+    Deselect:
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectCom")
-	DeselectActual:
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectCom")
+    DeselectActual:
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectActualCom")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"DeselectActualStr")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"DeselectActual64")
-		DBFG A 1 A_Lower
-		loop
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectActualCom")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"DeselectActualStr")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"DeselectActual64")
+        DBFG A 1 A_Lower
+        loop
 
-	Select:
-		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrBFGReadySoundCheck")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"SelectCom")
-	SelectActual:
-		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrBFGReadySoundCheck")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"SelectActualCom")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"SelectActualStr")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"SelectActual64")
-		DBFG A 1 A_Raise
-		loop
+    Select:
+        TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrBFGReadySoundCheck")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"SelectCom")
+    SelectActual:
+        TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrBFGReadySoundCheck")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"SelectActualCom")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"SelectActualStr")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"SelectActual64")
+        DBFG A 1 A_Raise
+        loop
 
-	Fire:
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"FireCom")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"FireStr")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Fire64")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-	FireStart:
-		TNT1 A 0 A_AlertMonsters
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyBFG9000PreFireSoundPlayer")
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireSmooth")
-	FireVanilla:
-		DBFG A 20
-		DBFG B 10 Bright A_GunFlash
-		DBFG B 10 Bright A_GiveInventory("SamsaraDoomguyBFG9000AttackHandler")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		DBFG B 20 A_ReFire
-		goto Ready
-
-	FireSmooth:
-		SFGG J 4 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage")
-		SFGG AJAJ 3
-		SFGG AJ 2
-		SFGG KB 1
-		SFGG C 1 A_GunFlash("FlashSmooth")
-		SFGX A 1
-		SFGG DEF 2
-		SFGG G 2 bright A_GiveInventory("SamsaraDoomguyBFG9000AttackHandler")
-		SFGG H 1 bright offset(0,37)
-		SFGG H 1 bright offset(0,37) 
-		SFGG I 1 bright offset(0,35)
-		SFGG I 1 bright offset(0,35)
-		SFGG I 1 bright offset(0,35)
-		SFGG J 3 offset(0,34)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		SFGG J 2 A_Refire
-		SFGG A 3 offset(0,33)
-		SFGG A 15
-		goto Ready
-
-	FireSmoothRage:
-		SFGG J 4
-		SFGG AJAJ 1
-		SFGG A 1
-		SFGG KB 1
-		SFGG C 1 A_GunFlash("FlashSmooth")
-		SFGG ADEF 1
-		SFGG G 1 bright A_GiveInventory("SamsaraDoomguyBFG9000AttackHandler")
-		SFGG H 1 bright offset(0,37)
-		SFGG I 1 bright offset(0,35)
-		SFGG I 1 bright offset(0,35)
-		SFGG J 3 offset(0,34)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		SFGG J 2 A_Refire
-		SFGG A 3 offset(0,33)
-		SFGG A 14
-		goto Ready
-
-	Flash:
-		DBFF A 11 bright A_Light1
-		DBFF B 6 bright A_Light2
-		goto LightDone
-		
-	FlashSmooth:
-		TNT1 A 11 bright A_Light1
-		TNT1 A 6 bright A_Light2
-		goto LightDone
-
-	// Doom 64 (fires slightly slower, has blend effect on projectile impact)
-	Ready64:
+    Fire:
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"FireCom")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"FireStr")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Fire64")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-		64BF A 1 A_WeaponReady
-		goto Ready
+    FireStart:
+        TNT1 A 0 A_AlertMonsters
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyBFG9000PreFireSoundPlayer")
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireSmooth")
+    FireVanilla:
+        DBFG A 20
+        DBFG B 10 Bright A_GunFlash
+        DBFG B 10 Bright A_GiveInventory("SamsaraDoomguyBFG9000AttackHandler")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        DBFG B 20 A_ReFire
+        goto Ready
 
-	DeselectActual64:
-		64BF A 1 A_Lower
-		goto DeselectActual
+    FireSmooth:
+        SFGG J 4 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage")
+        SFGG AJAJ 3
+        SFGG AJ 2
+        SFGG KB 1
+        SFGG C 1 A_GunFlash("FlashSmooth")
+        SFGX A 1
+        SFGG DEF 2
+        SFGG G 2 bright A_GiveInventory("SamsaraDoomguyBFG9000AttackHandler")
+        SFGG H 1 bright offset(0,37)
+        SFGG H 1 bright offset(0,37)
+        SFGG I 1 bright offset(0,35)
+        SFGG I 1 bright offset(0,35)
+        SFGG I 1 bright offset(0,35)
+        SFGG J 3 offset(0,34)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        SFGG J 2 A_Refire
+        SFGG A 3 offset(0,33)
+        SFGG A 15
+        goto Ready
 
-	SelectActual64:
-		64BF A 1 A_Raise
-		goto SelectActual
+    FireSmoothRage:
+        SFGG J 4
+        SFGG AJAJ 1
+        SFGG A 1
+        SFGG KB 1
+        SFGG C 1 A_GunFlash("FlashSmooth")
+        SFGG ADEF 1
+        SFGG G 1 bright A_GiveInventory("SamsaraDoomguyBFG9000AttackHandler")
+        SFGG H 1 bright offset(0,37)
+        SFGG I 1 bright offset(0,35)
+        SFGG I 1 bright offset(0,35)
+        SFGG J 3 offset(0,34)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        SFGG J 2 A_Refire
+        SFGG A 3 offset(0,33)
+        SFGG A 14
+        goto Ready
 
-	Fire64:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-	Fire64Start:
-		TNT1 A 0 A_AlertMonsters
-		TNT1 A 0 A_PlaySound("doom64guy/bfgf",CHAN_WEAPON)
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"Fire64Smooth")
-	Fire64Vanilla:
-		64BF A 20
-		64BF A 10 A_GunFlash("Flash64")
-		64BF B 5
-		64BF B 10 A_GiveInventory("SamsaraDoomguy64BFG9000AttackHandler")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		64BF B 25 A_ReFire
-		goto Ready
+    Flash:
+        DBFF A 11 bright A_Light1
+        DBFF B 6 bright A_Light2
+        goto LightDone
 
-	Fire64Smooth:
-		64BF A 20
-		64BF A 2 A_GunFlash("Flash64Smooth")
-		64BF A 8
-		64BF B 5
-		64BF D 1 A_GiveInventory("SamsaraDoomguy64BFG9000AttackHandler")
-		64BF D 1
-		64BF EDC 2
-		64BF BA 1
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		64BF A 25 A_ReFire
-		goto Ready
+    FlashSmooth:
+        TNT1 A 11 bright A_Light1
+        TNT1 A 6 bright A_Light2
+        goto LightDone
 
-	Flash64:
-		64BM A 11 Bright A_Light1
-		64BM B 5 Bright
-		64BM C 5 Bright A_Light2
-		goto LightDone
-		
-	Flash64Smooth:
-		TNT1 A 2
-		64BM D 4 Bright A_Light1
-		64BM E 3 Bright A_Light1
-		64BM F 2 Bright A_Light1
-		
-		64BM GHIJ 1 Bright A_Light2
-		64BM K 1 Bright A_Light2
-		
-		//64BM K 1 Bright A_Light2
-		//64BM K 1 Bright //A_Light2
-		//64BM GFED 1 Bright A_Light1
-		//64BM C 5 Bright A_Light2
-		goto LightDone
-
-	// Stronghold
-	ReadyStr:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStarter")
-		DBFG DEFG 3 Bright A_WeaponReady
-		goto Ready
-
-	// Unpowered
-	DeselectActualStr:
-		TNT1 A 0 A_Lower
-		DBFG R 1 A_Lower
-		goto DeselectActual
-
-	SelectActualStr:
-		TNT1 A 0 A_Raise
-		DBFG R 1 A_Raise
-		goto SelectActual
-
-	FireStr:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"FireStrPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"FireStrPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-	FireStrStart:
-		TNT1 A 0 A_AlertMonsters
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFG9000PreFireSoundPlayer")
-		DBFG IJKLM 5 Bright
-		DBFG N 5 Bright A_GunFlash("FlashStr")
-		TNT1 A 0 A_JumpIfInventory("SamsaraImprovedBalance",1,"FireStrFinishImproved")
-	FireStrFinishVanilla:
-		DBFG O 5 Bright A_GiveInventory("SamsaraDoomguyStrBFG9000AttackHandler")
-		DBFG P 5 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		DBFG Q 5 Bright A_ReFire
-		DBFG H 15 Bright
-		goto Ready
-
-	FireStrFinishImproved:
-		DBFG O 5 Bright A_GiveInventory("SamsaraDoomguyStrBFG9000AttackHandler")
-		DBFG P 5 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		DBFG Q 5 Bright A_ReFire
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		DBFG H 5 Bright A_ReFire
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		DBFG H 5 Bright A_ReFire
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		DBFG H 5 Bright A_ReFire
-		goto Ready
-
-	FlashStr:
-		TNT1 A 5 A_Light1
-		TNT1 A 5 A_Light2
-		TNT1 A 5 A_Light1
-		goto LightDone
-
-	// Powered
-	FireStrPowered:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",5,1)
-		goto Nothing
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-	FireStrPoweredStart:
-		TNT1 A 0 A_AlertMonsters
-		DBFG IKM 1 Bright
-		DBFG N 1 Bright A_GunFlash("FlashStrPowered")
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFG9000PoweredAttackHandler")
-		DBFG OQ 1 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",5,1)
-		goto Nothing
-		DBFG H 7 Bright A_ReFire
-		goto Ready
-
-	FlashStrPowered:
-		TNT1 A 1 A_Light1
-		TNT1 A 1 A_Light2
-		TNT1 A 1 A_Light1
-		goto LightDone
-
-	// Complex Doom (B.F.G. 9500)
-	ReadyCom:
+    // Doom 64 (fires slightly slower, has blend effect on projectile impact)
+    Ready64:
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-		CD23 U 1 A_WeaponReady
-		goto Ready
+        64BF A 1 A_WeaponReady
+        goto Ready
 
-	DeselectCom:
-		TNT1 A 0 A_PlayWeaponSound("complexdoom/weapons/weapondown")
-		goto DeselectActual
+    DeselectActual64:
+        64BF A 1 A_Lower
+        goto DeselectActual
 
-	DeselectActualCom:
-		CD23 U 1 A_Lower
-		goto DeselectActual
+    SelectActual64:
+        64BF A 1 A_Raise
+        goto SelectActual
 
-	SelectCom:
-		TNT1 A 0 A_PlayWeaponSound("complexdoom/weapons/bfgpickup")
-		goto SelectActual
+    Fire64:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
+    Fire64Start:
+        TNT1 A 0 A_AlertMonsters
+        TNT1 A 0 A_PlaySound("doom64guy/bfgf",CHAN_WEAPON)
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"Fire64Smooth")
+    Fire64Vanilla:
+        64BF A 20
+        64BF A 10 A_GunFlash("Flash64")
+        64BF B 5
+        64BF B 10 A_GiveInventory("SamsaraDoomguy64BFG9000AttackHandler")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        64BF B 25 A_ReFire
+        goto Ready
 
-	SelectActualCom:
-		CD23 U 1 A_Raise
-		goto SelectActual
+    Fire64Smooth:
+        64BF A 20
+        64BF A 2 A_GunFlash("Flash64Smooth")
+        64BF A 8
+        64BF B 5
+        64BF D 1 A_GiveInventory("SamsaraDoomguy64BFG9000AttackHandler")
+        64BF D 1
+        64BF EDC 2
+        64BF BA 1
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        64BF A 25 A_ReFire
+        goto Ready
 
-	FireCom:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
-	FireComStart:
-		TNT1 A 0 A_AlertMonsters
-		TNT1 A 0 A_Light1
-		CD23 U 2 Bright A_PlaySound("complexdoom/weapons/bfgf",CHAN_WEAPON)
-		CD23 LMNOP 2 Bright A_Quake(2,2,0,64,"nosoundforyoubitch")
-		CD23 QRST 1 Bright A_Quake(3,2,0,64,"nosoundforyoubitch")
-		CD23 QRSTQ 1 Bright A_Quake(4,2,0,64,"nosoundforyoubitch")
-		CD23 RS 1 Bright A_Quake(6,2,0,64,"nosoundforyoubitch")
-		TNT1 A 0 A_Light2
-		CD24 B 4 Bright A_GiveInventory("SamsaraDoomguyComBFG9500AttackHandler")
-		CD24 C 3 Bright
-		TNT1 A 0 A_Light0
-		CD23 VWXY 1
-		CD23 "Z[\" 2
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Cell",40,1)
-		goto Nothing
-		CD23 U 20 A_ReFire
-		goto Ready
+    Flash64:
+        64BM A 11 Bright A_Light1
+        64BM B 5 Bright
+        64BM C 5 Bright A_Light2
+        goto LightDone
 
-	Nothing:
+    Flash64Smooth:
+        TNT1 A 2
+        64BM D 4 Bright A_Light1
+        64BM E 3 Bright A_Light1
+        64BM F 2 Bright A_Light1
+
+        64BM GHIJ 1 Bright A_Light2
+        64BM K 1 Bright A_Light2
+
+        //64BM K 1 Bright A_Light2
+        //64BM K 1 Bright //A_Light2
+        //64BM GFED 1 Bright A_Light1
+        //64BM C 5 Bright A_Light2
+        goto LightDone
+
+    // Stronghold
+    ReadyStr:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStarter")
+        DBFG DEFG 3 Bright A_WeaponReady
+        goto Ready
+
+    // Unpowered
+    DeselectActualStr:
+        TNT1 A 0 A_Lower
+        DBFG R 1 A_Lower
+        goto DeselectActual
+
+    SelectActualStr:
+        TNT1 A 0 A_Raise
+        DBFG R 1 A_Raise
+        goto SelectActual
+
+    FireStr:
+        TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"FireStrPowered")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"FireStrPowered")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
+    FireStrStart:
+        TNT1 A 0 A_AlertMonsters
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFG9000PreFireSoundPlayer")
+        DBFG IJKLM 5 Bright
+        DBFG N 5 Bright A_GunFlash("FlashStr")
+        TNT1 A 0 A_JumpIfInventory("SamsaraImprovedBalance",1,"FireStrFinishImproved")
+    FireStrFinishVanilla:
+        DBFG O 5 Bright A_GiveInventory("SamsaraDoomguyStrBFG9000AttackHandler")
+        DBFG P 5 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        DBFG Q 5 Bright A_ReFire
+        DBFG H 15 Bright
+        goto Ready
+
+    FireStrFinishImproved:
+        DBFG O 5 Bright A_GiveInventory("SamsaraDoomguyStrBFG9000AttackHandler")
+        DBFG P 5 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        DBFG Q 5 Bright A_ReFire
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        DBFG H 5 Bright A_ReFire
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        DBFG H 5 Bright A_ReFire
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        DBFG H 5 Bright A_ReFire
+        goto Ready
+
+    FlashStr:
+        TNT1 A 5 A_Light1
+        TNT1 A 5 A_Light2
+        TNT1 A 5 A_Light1
+        goto LightDone
+
+    // Powered
+    FireStrPowered:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",5,1)
+        goto Nothing
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
+    FireStrPoweredStart:
+        TNT1 A 0 A_AlertMonsters
+        DBFG IKM 1 Bright
+        DBFG N 1 Bright A_GunFlash("FlashStrPowered")
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFG9000PoweredAttackHandler")
+        DBFG OQ 1 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",5,1)
+        goto Nothing
+        DBFG H 7 Bright A_ReFire
+        goto Ready
+
+    FlashStrPowered:
+        TNT1 A 1 A_Light1
+        TNT1 A 1 A_Light2
+        TNT1 A 1 A_Light1
+        goto LightDone
+
+    // Complex Doom (B.F.G. 9500)
+    ReadyCom:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
+        CD23 U 1 A_WeaponReady
+        goto Ready
+
+    DeselectCom:
+        TNT1 A 0 A_PlayWeaponSound("complexdoom/weapons/weapondown")
+        goto DeselectActual
+
+    DeselectActualCom:
+        CD23 U 1 A_Lower
+        goto DeselectActual
+
+    SelectCom:
+        TNT1 A 0 A_PlayWeaponSound("complexdoom/weapons/bfgpickup")
+        goto SelectActual
+
+    SelectActualCom:
+        CD23 U 1 A_Raise
+        goto SelectActual
+
+    FireCom:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundStopper")
+    FireComStart:
+        TNT1 A 0 A_AlertMonsters
+        TNT1 A 0 A_Light1
+        CD23 U 2 Bright A_PlaySound("complexdoom/weapons/bfgf",CHAN_WEAPON)
+        CD23 LMNOP 2 Bright A_Quake(2,2,0,64,"nosoundforyoubitch")
+        CD23 QRST 1 Bright A_Quake(3,2,0,64,"nosoundforyoubitch")
+        CD23 QRSTQ 1 Bright A_Quake(4,2,0,64,"nosoundforyoubitch")
+        CD23 RS 1 Bright A_Quake(6,2,0,64,"nosoundforyoubitch")
+        TNT1 A 0 A_Light2
+        CD24 B 4 Bright A_GiveInventory("SamsaraDoomguyComBFG9500AttackHandler")
+        CD24 C 3 Bright
+        TNT1 A 0 A_Light0
+        CD23 VWXY 1
+        CD23 "Z[\" 2
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        goto Nothing
+        CD23 U 20 A_ReFire
+        goto Ready
+
+    Nothing:
         TNT1 A 0 A_ClearReFire
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"NothingCom")
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"NothingStr")
@@ -352,12 +353,12 @@ actor "B.F.G. 9000" : BFG9000
         TNT1 A 0 A_SelectWeapon(" Rifle ")
         goto Deselect
 
-	Nothing64:
-	NothingStr:
-	NothingCom:
+    Nothing64:
+    NothingStr:
+    NothingCom:
         TNT1 A 0 A_SelectWeapon(" Pistol ")
         goto Deselect
-	}
+    }
 }
 
 actor SamsaraDoomguyBFG9000AttackHandler : Trigger
@@ -666,60 +667,60 @@ actor SamsaraDoomguy64BFG9000AttackHandler : Trigger
 
 actor DoomBFGBall : BFGBall
 {
-	DamageType "DoomDamageTypeBFG"
-	Decal DoomBFGLightning
-	-BLOODSPLATTER
-	+BRIGHT
-	+DONTREFLECT
-	DeathSound "doomguy/bfgx"
-	Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_2"
-	States
-	{
-	Spawn:
-		DBFS AB 4 Bright Light("DOOMBFGBALL")
-		loop
+    DamageType "DoomDamageTypeBFG"
+    Decal DoomBFGLightning
+    -BLOODSPLATTER
+    +BRIGHT
+    +DONTREFLECT
+    DeathSound "doomguy/bfgx"
+    Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_2"
+    States
+    {
+    Spawn:
+        DBFS AB 4 Bright Light("DOOMBFGBALL")
+        loop
 
-	Death:
-		DBFE A 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE B 8 Bright Light("DOOMBFGBALL_X2")
-		TNT1 A 0 A_BFGSpray("DoomBFGSplash")
-	DeathFinish:
-		DBFE C 8 Bright Light("DOOMBFGBALL_X3")
-		DBFE D 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE E 8 Bright Light("DOOMBFGBALL_X4")
-		DBFE F 8 Bright Light("DOOMBFGBALL_X5")
-		stop
-	}
+    Death:
+        DBFE A 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE B 8 Bright Light("DOOMBFGBALL_X2")
+        TNT1 A 0 A_BFGSpray("DoomBFGSplash")
+    DeathFinish:
+        DBFE C 8 Bright Light("DOOMBFGBALL_X3")
+        DBFE D 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE E 8 Bright Light("DOOMBFGBALL_X4")
+        DBFE F 8 Bright Light("DOOMBFGBALL_X5")
+        stop
+    }
 }
 
 actor DoomBFGBall2 : DoomBFGBall
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		DBFE A 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE B 8 Bright Light("DOOMBFGBALL_X2")
-		TNT1 A 0 A_BFGSpray("DoomBFGSplashCoop")
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        DBFE A 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE B 8 Bright Light("DOOMBFGBALL_X2")
+        TNT1 A 0 A_BFGSpray("DoomBFGSplashCoop")
+        goto DeathFinish
+    }
 }
 
 actor DoomBFGBallImproved : DoomBFGBall { Damage (800) }
 
 actor DoomBFGBallImproved2 : DoomBFGBallImproved
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		DBFE A 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE B 8 Bright Light("DOOMBFGBALL_X2")
-		TNT1 A 0 A_BFGSpray("DoomBFGSplashCoop")
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        DBFE A 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE B 8 Bright Light("DOOMBFGBALL_X2")
+        TNT1 A 0 A_BFGSpray("DoomBFGSplashCoop")
+        goto DeathFinish
+    }
 }
 
 actor DoomBFGBallSoundPSX : DoomBFGBall { DeathSound "doom64guy/bfgx" }
@@ -734,21 +735,21 @@ actor DoomBFGBallImproved2SoundPerkristan : DoomBFGBallImproved2 { DeathSound "d
 
 actor DoomBFGSplash
 {
-	+NOBLOCKMAP
-	+CLIENTSIDEONLY
-	+NOGRAVITY
-	DamageType "DoomDamageTypeBFG"
-	RenderStyle Add
-	Alpha 0.75
-	States
-	{
-	Spawn:
-		DBFP A 8 Bright Light("DOOMBFGBALL")
-		DBFP B 8 Bright Light("DOOMBFGBALL_X1")
-		DBFP C 8 Bright Light("DOOMBFGBALL_X4")
-		DBFP D 8 Bright Light("DOOMBFGBALL_X5")
-		stop
-	}
+    +NOBLOCKMAP
+    +CLIENTSIDEONLY
+    +NOGRAVITY
+    DamageType "DoomDamageTypeBFG"
+    RenderStyle Add
+    Alpha 0.75
+    States
+    {
+    Spawn:
+        DBFP A 8 Bright Light("DOOMBFGBALL")
+        DBFP B 8 Bright Light("DOOMBFGBALL_X1")
+        DBFP C 8 Bright Light("DOOMBFGBALL_X4")
+        DBFP D 8 Bright Light("DOOMBFGBALL_X5")
+        stop
+    }
 }
 
 actor DoomBFGSplashCoop : DoomBFGSplash { +MTHRUSPECIES }
@@ -766,88 +767,88 @@ actor Doom64BFGImpactFlash : Trigger
 
 actor Doom64BFGBall : BFGBall
 {
-	DamageType "DoomDamageTypeBFG"
-	Renderstyle Normal
-	XScale 0.81
-	YScale 0.68
-	Decal DoomBFGLightning
-	-BLOODSPLATTER
-	+BRIGHT
-	+DONTREFLECT
-	DeathSound "doom64guy/bfgx"
-	Obituary "%k \cpvaporized\c- %o \cpwith the B.F.G. 9000.\c-"
-	States
-	{
-	Spawn:
-		64BB AB 2 Bright Light("DOOMBFGBALL")
-		loop
+    DamageType "DoomDamageTypeBFG"
+    Renderstyle Normal
+    XScale 0.81
+    YScale 0.68
+    Decal DoomBFGLightning
+    -BLOODSPLATTER
+    +BRIGHT
+    +DONTREFLECT
+    DeathSound "doom64guy/bfgx"
+    Obituary "%k \cpvaporized\c- %o \cpwith the B.F.G. 9000.\c-"
+    States
+    {
+    Spawn:
+        64BB AB 2 Bright Light("DOOMBFGBALL")
+        loop
 
-	Death:
-		64BB C 8 Bright Light("DOOMBFGBALL_X1") A_GiveInventory("Doom64BFGImpactFlash",1,AAPTR_TARGET)
-		64BB D 7 Bright Light("DOOMBFGBALL_X2") A_FadeOut(0.142857)
-		TNT1 A 0 A_FadeOut(0.142857)
-		TNT1 A 0 A_BFGSpray("Doom64BFGSplash")
+    Death:
+        64BB C 8 Bright Light("DOOMBFGBALL_X1") A_GiveInventory("Doom64BFGImpactFlash",1,AAPTR_TARGET)
+        64BB D 7 Bright Light("DOOMBFGBALL_X2") A_FadeOut(0.142857)
+        TNT1 A 0 A_FadeOut(0.142857)
+        TNT1 A 0 A_BFGSpray("Doom64BFGSplash")
     DeathFinish:
-		64BB E 3 Bright Light("DOOMBFGBALL_X3")
-		64BB F 3 Bright Light("DOOMBFGBALL_X1") A_FadeOut(0.142857)
-		64BB G 3 Bright Light("DOOMBFGBALL_X4") A_FadeOut(0.142857)
-		64BB H 3 Bright Light("DOOMBFGBALL_X5") A_FadeOut(0.142857)
-		stop
-	}
+        64BB E 3 Bright Light("DOOMBFGBALL_X3")
+        64BB F 3 Bright Light("DOOMBFGBALL_X1") A_FadeOut(0.142857)
+        64BB G 3 Bright Light("DOOMBFGBALL_X4") A_FadeOut(0.142857)
+        64BB H 3 Bright Light("DOOMBFGBALL_X5") A_FadeOut(0.142857)
+        stop
+    }
 }
 
 actor Doom64BFGBall2 : Doom64BFGBall
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		64BB C 8 Bright Light("DOOMBFGBALL_X1") A_GiveInventory("Doom64BFGImpactFlash",1,AAPTR_TARGET)
-		64BB D 7 Bright Light("DOOMBFGBALL_X2") A_FadeOut(0.142857)
-		TNT1 A 0 A_FadeOut(0.142857)
-		TNT1 A 0 A_BFGSpray("Doom64BFGSplashCoop")
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        64BB C 8 Bright Light("DOOMBFGBALL_X1") A_GiveInventory("Doom64BFGImpactFlash",1,AAPTR_TARGET)
+        64BB D 7 Bright Light("DOOMBFGBALL_X2") A_FadeOut(0.142857)
+        TNT1 A 0 A_FadeOut(0.142857)
+        TNT1 A 0 A_BFGSpray("Doom64BFGSplashCoop")
+        goto DeathFinish
+    }
 }
 
 actor Doom64BFGBallImproved : Doom64BFGBall { Damage (800) }
 
 actor Doom64BFGBallImproved2 : Doom64BFGBallImproved
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		64BB C 8 Bright Light("DOOMBFGBALL_X1") A_GiveInventory("Doom64BFGImpactFlash",1,AAPTR_TARGET)
-		64BB D 7 Bright Light("DOOMBFGBALL_X2") A_FadeOut(0.142857)
-		TNT1 A 0 A_FadeOut(0.142857)
-		TNT1 A 0 A_BFGSpray("Doom64BFGSplashCoop")
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        64BB C 8 Bright Light("DOOMBFGBALL_X1") A_GiveInventory("Doom64BFGImpactFlash",1,AAPTR_TARGET)
+        64BB D 7 Bright Light("DOOMBFGBALL_X2") A_FadeOut(0.142857)
+        TNT1 A 0 A_FadeOut(0.142857)
+        TNT1 A 0 A_BFGSpray("Doom64BFGSplashCoop")
+        goto DeathFinish
+    }
 }
 
 actor Doom64BFGSplash
 {
-	+NOBLOCKMAP
-	+CLIENTSIDEONLY
-	+NOGRAVITY
-	XScale 0.81
-	YScale 0.68
-	DamageType "DoomDamageTypeBFG"
-	RenderStyle Normal
-	States
-	{
-	Spawn:
-		64B2 A 3 Bright Light("DOOMBFGBALL")
-		64B2 B 3 Bright Light("DOOMBFGBALL_X1")
-		64B2 C 3 Bright Light("DOOMBFGBALL_X2")
-		64B2 D 3 Bright Light("DOOMBFGBALL_X3")
-		64B2 E 3 Bright Light("DOOMBFGBALL_X4")
-		64B2 F 3 Bright Light("DOOMBFGBALL_X5")
-		stop
-	}
+    +NOBLOCKMAP
+    +CLIENTSIDEONLY
+    +NOGRAVITY
+    XScale 0.81
+    YScale 0.68
+    DamageType "DoomDamageTypeBFG"
+    RenderStyle Normal
+    States
+    {
+    Spawn:
+        64B2 A 3 Bright Light("DOOMBFGBALL")
+        64B2 B 3 Bright Light("DOOMBFGBALL_X1")
+        64B2 C 3 Bright Light("DOOMBFGBALL_X2")
+        64B2 D 3 Bright Light("DOOMBFGBALL_X3")
+        64B2 E 3 Bright Light("DOOMBFGBALL_X4")
+        64B2 F 3 Bright Light("DOOMBFGBALL_X5")
+        stop
+    }
 }
 
 actor Doom64BFGSplashCoop : Doom64BFGSplash { +MTHRUSPECIES }
@@ -1097,8 +1098,8 @@ actor SamsaraDoomguyStrBFGReadySoundStarter : Trigger
     {
       // Sound starting stuff
       Pickup:
-		TNT1 A 0 A_PlaySound("doomguy/stronghold/bfghum",CHAN_6,1,true)
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundCheck")
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/bfghum",CHAN_6,1,true)
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrBFGReadySoundCheck")
         stop
     }
 }
@@ -1122,118 +1123,118 @@ actor SamsaraDoomguyStrBFGReadySoundStopper : Trigger
 
 actor SamsaraDoomguyStrBFGBall : BFGBall
 {
-	DamageType "DoomDamageTypeBFG"
-	DeathSound "doomguy/stronghold/bfgx"
-	Decal "DoomBFGLightning"
-	-BLOODSPLATTER
-	+DONTREFLECT
-	States
-	{
-	Spawn:
-		DBFS CD 4 Bright Light("DOOMBFGBALL")
-		loop
+    DamageType "DoomDamageTypeBFG"
+    DeathSound "doomguy/stronghold/bfgx"
+    Decal "DoomBFGLightning"
+    -BLOODSPLATTER
+    +DONTREFLECT
+    States
+    {
+    Spawn:
+        DBFS CD 4 Bright Light("DOOMBFGBALL")
+        loop
 
-	Death:
-		DBFE G 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE H 8 Bright Light("DOOMBFGBALL_X2")
-		TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtra")
-	DeathFinish:
-		DBFE I 8 Bright Light("DOOMBFGBALL_X3")
-		DBFE J 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE K 8 Bright Light("DOOMBFGBALL_X4")
-		DBFE L 8 Bright Light("DOOMBFGBALL_X5")
-		stop
-	}
+    Death:
+        DBFE G 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE H 8 Bright Light("DOOMBFGBALL_X2")
+        TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtra")
+    DeathFinish:
+        DBFE I 8 Bright Light("DOOMBFGBALL_X3")
+        DBFE J 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE K 8 Bright Light("DOOMBFGBALL_X4")
+        DBFE L 8 Bright Light("DOOMBFGBALL_X5")
+        stop
+    }
 }
 
 actor SamsaraDoomguyStrBFGBallCoop : SamsaraDoomguyStrBFGBall
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		DBFE G 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE H 8 Bright Light("DOOMBFGBALL_X2")
-		TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop")
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        DBFE G 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE H 8 Bright Light("DOOMBFGBALL_X2")
+        TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop")
+        goto DeathFinish
+    }
 }
 
 actor SamsaraDoomguyStrBFGBallSoundDE : SamsaraDoomguyStrBFGBall { DeathSound "doomguy/demoneclipse/bfgx" }
 
 actor SamsaraDoomguyStrBFGBallCoopSoundDE : SamsaraDoomguyStrBFGBallSoundDE
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		DBFE G 8 Bright Light("DOOMBFGBALL_X1")
-		DBFE H 8 Bright Light("DOOMBFGBALL_X2")
-		TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop")
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        DBFE G 8 Bright Light("DOOMBFGBALL_X1")
+        DBFE H 8 Bright Light("DOOMBFGBALL_X2")
+        TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop")
+        goto DeathFinish
+    }
 }
 
 actor SamsaraDoomguyStrBFGBallImproved : SamsaraDoomguyStrBFGBall
 {
-	//+FORCERADIUSDMG
-	Damage (800)
-	States
-	{
-	Death:
-		DBFE G 8 Bright Light("DOOMBFGBALL_X1") //A_BFGSpray("SamsaraDoomguyStrBFGExtra",40,8)
-		DBFE H 8 Bright Light("DOOMBFGBALL_X2") //A_Explode(128,256,0)
-		TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtra",40,16)
-		goto DeathFinish
-	}
+    //+FORCERADIUSDMG
+    Damage (800)
+    States
+    {
+    Death:
+        DBFE G 8 Bright Light("DOOMBFGBALL_X1") //A_BFGSpray("SamsaraDoomguyStrBFGExtra",40,8)
+        DBFE H 8 Bright Light("DOOMBFGBALL_X2") //A_Explode(128,256,0)
+        TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtra",40,16)
+        goto DeathFinish
+    }
 }
 
 actor SamsaraDoomguyStrBFGBallImprovedCoop : SamsaraDoomguyStrBFGBallImproved
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		DBFE G 8 Bright Light("DOOMBFGBALL_X1") //A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,8)
-		DBFE H 8 Bright Light("DOOMBFGBALL_X2") //A_Explode(128,256,0)
-		TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,16)
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        DBFE G 8 Bright Light("DOOMBFGBALL_X1") //A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,8)
+        DBFE H 8 Bright Light("DOOMBFGBALL_X2") //A_Explode(128,256,0)
+        TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,16)
+        goto DeathFinish
+    }
 }
 
 actor SamsaraDoomguyStrBFGBallImprovedSoundDE : SamsaraDoomguyStrBFGBallImproved { DeathSound "doomguy/demoneclipse/bfgx" }
 
 actor SamsaraDoomguyStrBFGBallImprovedCoopSoundDE : SamsaraDoomguyStrBFGBallImprovedSoundDE
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		DBFE G 8 Bright Light("DOOMBFGBALL_X1") //A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,8)
-		DBFE H 8 Bright Light("DOOMBFGBALL_X2") //A_Explode(128,256,0)
-		TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,16)
-		goto DeathFinish
-	}
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        DBFE G 8 Bright Light("DOOMBFGBALL_X1") //A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,8)
+        DBFE H 8 Bright Light("DOOMBFGBALL_X2") //A_Explode(128,256,0)
+        TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtraCoop",40,16)
+        goto DeathFinish
+    }
 }
 
 // BFG tracer
 
 actor SamsaraDoomguyStrBFGExtra : BFGExtra
 {
-	DamageType "DoomDamageTypeBFG"
-	States
-	{
-	Spawn:
-		DBFP E 8 Bright Light("DOOMBFGBALL")
-		DBFP F 8 Bright Light("DOOMBFGBALL_X1")
-		DBFP G 8 Bright Light("DOOMBFGBALL_X4")
-		DBFP H 8 Bright Light("DOOMBFGBALL_X5")
-		stop
-	}
+    DamageType "DoomDamageTypeBFG"
+    States
+    {
+    Spawn:
+        DBFP E 8 Bright Light("DOOMBFGBALL")
+        DBFP F 8 Bright Light("DOOMBFGBALL_X1")
+        DBFP G 8 Bright Light("DOOMBFGBALL_X4")
+        DBFP H 8 Bright Light("DOOMBFGBALL_X5")
+        stop
+    }
 }
 
 actor SamsaraDoomguyStrBFGExtraCoop : SamsaraDoomguyStrBFGExtra { +MTHRUSPECIES }
@@ -1242,116 +1243,116 @@ actor SamsaraDoomguyStrBFGExtraCoop : SamsaraDoomguyStrBFGExtra { +MTHRUSPECIES 
 
 actor SamsaraDoomguyStrPowerBFGBall : SamsaraDoomguyStrBFGBall
 {
-	Speed 35
-	Damage 20
-	Scale 0.6
-	SeeSound "doomguy/stronghold/powerbfgfire"
-	DeathSound "doomguy/stronghold/powerbfgexplode"
-	Decal "DoomBFGScorch"
-	//SelfObituary "%o couldn't handle the overwhelming power."
-	+EXTREMEDEATH
-	+FORCERADIUSDMG
-	States
-	{
-	Spawn:
-		DBFS CD 4 Bright Light("BFGBALLp")
-		loop
+    Speed 35
+    Damage 20
+    Scale 0.6
+    SeeSound "doomguy/stronghold/powerbfgfire"
+    DeathSound "doomguy/stronghold/powerbfgexplode"
+    Decal "DoomBFGScorch"
+    //SelfObituary "%o couldn't handle the overwhelming power."
+    +EXTREMEDEATH
+    +FORCERADIUSDMG
+    States
+    {
+    Spawn:
+        DBFS CD 4 Bright Light("BFGBALLp")
+        loop
 
-	Death:
+    Death:
 /*
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyNoSelfDamage",1,AAPTR_TARGET)
-		TNT1 A 0 A_Explode(96,144)
-		TNT1 A 0 A_TakeInventory("PowerSamsaraDoomguyNoSelfDamage",1,0,AAPTR_TARGET)
-		TNT1 A 0 A_Explode(96,288,0)
-		TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtra",20,12)
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyNoSelfDamage",1,AAPTR_TARGET)
+        TNT1 A 0 A_Explode(96,144)
+        TNT1 A 0 A_TakeInventory("PowerSamsaraDoomguyNoSelfDamage",1,0,AAPTR_TARGET)
+        TNT1 A 0 A_Explode(96,288,0)
+        TNT1 A 0 A_BFGSpray("SamsaraDoomguyStrBFGExtra",20,12)
 */
-		TNT1 A 0 A_Explode(128,192)
-	DeathFinish:
-		DBFE G 3 Bright Light("BFGBALL_X1p")
-		DBFE H 3 Bright Light("BFGBALL_X2p")
-		DBFE I 3 Bright Light("BFGBALL_X3p")
-		DBFE J 3 Bright Light("BFGBALL_X1p")
-		DBFE K 3 Bright Light("BFGBALL_X4p")
-		DBFE L 3 Bright Light("BFGBALL_X5p")
-		stop
-	}
+        TNT1 A 0 A_Explode(128,192)
+    DeathFinish:
+        DBFE G 3 Bright Light("BFGBALL_X1p")
+        DBFE H 3 Bright Light("BFGBALL_X2p")
+        DBFE I 3 Bright Light("BFGBALL_X3p")
+        DBFE J 3 Bright Light("BFGBALL_X1p")
+        DBFE K 3 Bright Light("BFGBALL_X4p")
+        DBFE L 3 Bright Light("BFGBALL_X5p")
+        stop
+    }
 }
 
 actor SamsaraDoomguyStrPowerBFGBallCoop : SamsaraDoomguyStrPowerBFGBall
 {
-	Species "Player"
-	+THRUSPECIES
+    Species "Player"
+    +THRUSPECIES
 }
 
 actor SamsaraDoomguyStrPowerBFGBallSoundDE : SamsaraDoomguyStrPowerBFGBall
 {
-	SeeSound "doomguy/demoneclipse/powerbfgfire"
-	DeathSound "doomguy/demoneclipse/powerbfgexplode"
+    SeeSound "doomguy/demoneclipse/powerbfgfire"
+    DeathSound "doomguy/demoneclipse/powerbfgexplode"
 }
 
 actor SamsaraDoomguyStrPowerBFGBallCoopSoundDE : SamsaraDoomguyStrPowerBFGBallSoundDE
 {
-	Species "Player"
-	+THRUSPECIES
+    Species "Player"
+    +THRUSPECIES
 }
 
 actor SamsaraDoomguyStrPowerBFGBallNoAim : SamsaraDoomguyStrPowerBFGBall
 {
-	SeeSound ""
-	DeathSound ""
-	+NOTIMEFREEZE
-	States
-	{
-	Spawn:
-		DBFS C 0 Bright NoDelay Light("BFGBALLp") A_PlaySound("doomguy/stronghold/powerbfgfire",CHAN_VOICE)
-		TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
-		TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
-		goto Super::Spawn
+    SeeSound ""
+    DeathSound ""
+    +NOTIMEFREEZE
+    States
+    {
+    Spawn:
+        DBFS C 0 Bright NoDelay Light("BFGBALLp") A_PlaySound("doomguy/stronghold/powerbfgfire",CHAN_VOICE)
+        TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
+        TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
+        goto Super::Spawn
 
-	Death:
-		TNT1 A 0 A_JumpIfInventory("SamsaraProjectileSpawnInit",1,"DeathStart")
-		TNT1 A 0 A_PlaySound("doomguy/stronghold/powerbfgfire",CHAN_VOICE)
-		TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
-	DeathStart:
-		TNT1 A 0 A_PlaySound("doomguy/stronghold/powerbfgexplode",CHAN_VOICE)
-		TNT1 A 0 A_Explode(128,192)
-		TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
-		goto DeathFinish
-	}
+    Death:
+        TNT1 A 0 A_JumpIfInventory("SamsaraProjectileSpawnInit",1,"DeathStart")
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/powerbfgfire",CHAN_VOICE)
+        TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
+    DeathStart:
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/powerbfgexplode",CHAN_VOICE)
+        TNT1 A 0 A_Explode(128,192)
+        TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
+        goto DeathFinish
+    }
 }
 
 actor SamsaraDoomguyStrPowerBFGBallNoAimCoop : SamsaraDoomguyStrPowerBFGBallNoAim
 {
-	Species "Player"
-	+THRUSPECIES
+    Species "Player"
+    +THRUSPECIES
 }
 
 actor SamsaraDoomguyStrPowerBFGBallNoAimSoundDE : SamsaraDoomguyStrPowerBFGBallNoAim
 {
-	States
-	{
-	Spawn:
-		DBFS C 0 Bright NoDelay Light("BFGBALLp") A_PlaySound("doomguy/demoneclipse/powerbfgfire",CHAN_VOICE)
-		TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
-		TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
-		goto SamsaraDoomguyStrPowerBFGBall::Spawn
+    States
+    {
+    Spawn:
+        DBFS C 0 Bright NoDelay Light("BFGBALLp") A_PlaySound("doomguy/demoneclipse/powerbfgfire",CHAN_VOICE)
+        TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
+        TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
+        goto SamsaraDoomguyStrPowerBFGBall::Spawn
 
-	Death:
-		TNT1 A 0 A_JumpIfInventory("SamsaraProjectileSpawnInit",1,"DeathStart")
-		TNT1 A 0 A_PlaySound("doomguy/demoneclipse/powerbfgfire",CHAN_VOICE)
-		TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
-	DeathStart:
-		TNT1 A 0 A_PlaySound("doomguy/demoneclipse/powerbfgexplode",CHAN_VOICE)
-		TNT1 A 0 A_Explode(128,192)
-		TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
-		goto DeathFinish
-	}
+    Death:
+        TNT1 A 0 A_JumpIfInventory("SamsaraProjectileSpawnInit",1,"DeathStart")
+        TNT1 A 0 A_PlaySound("doomguy/demoneclipse/powerbfgfire",CHAN_VOICE)
+        TNT1 A 0 A_GiveInventory("SamsaraProjectileSpawnInit")
+    DeathStart:
+        TNT1 A 0 A_PlaySound("doomguy/demoneclipse/powerbfgexplode",CHAN_VOICE)
+        TNT1 A 0 A_Explode(128,192)
+        TNT1 A 0 A_ChangeFlag("NOTIMEFREEZE",false)
+        goto DeathFinish
+    }
 }
 
 actor SamsaraDoomguyStrPowerBFGBallNoAimCoopSoundDE : SamsaraDoomguyStrPowerBFGBallNoAimSoundDE
 {
-	Species "Player"
-	+THRUSPECIES
+    Species "Player"
+    +THRUSPECIES
 }
 
 actor SamsaraDoomguyComBFG9500AttackHandler : Trigger
@@ -1446,49 +1447,49 @@ actor SamsaraDoomguyComBFG9500AttackHandler : Trigger
 
 actor ComplexDoom_BFG9500Ball : BFGBall
 {
-	Obituary "%o was obliterated by %k's BFG9500 ball."
-	DeathSound "complexdoom/BFG9K/Explode"
-	DamageType "DoomDamageTypeBFG"
-	Decal "ComplexDoom_BFG9500Lightning"
-	-BLOODSPLATTER
-	+DONTREFLECT
-	States
-	{
-	Spawn:
-		CD23 "]]]" 1 Bright Light("COMPLEXBFGBALL") A_SpawnItemEx("ComplexDoom_BFGTrailParticleGreen",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
-		CD24 AAA 1 Bright Light("COMPLEXBFGBALL") A_SpawnItemEx("ComplexDoom_BFGTrailParticleGreen",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
-		Loop
-	Death:
-		TNT1 A 0
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGShockwave", 0, 0, 0, 0, 0, 0, 0, 128)
-		TNT1 AAAAAA 0 A_CustomMissile("ComplexDoom_BFGExplosion", 0, 0, random(0,360), 2, random(0,360))
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
-		CD23 F 8 Bright Light("COMPLEXBFGBALLEX1")
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
-		CD23 G 8 Bright Light("COMPLEXBFGBALLEX2")
-		TNT1 A 0 A_BFGSpray("ComplexDoom_BFGSpray")
-		CD23 H 8 Bright Light("COMPLEXBFGBALLEX3")
-		CD23 I 8 Bright Light("COMPLEXBFGBALLEX4")
-		CD23 J 8 Bright Light("COMPLEXBFGBALLEX5")
-		CD23 K 8 Bright Light("COMPLEXBFGBALLEX6")
-		Stop    
+    Obituary "%o was obliterated by %k's BFG9500 ball."
+    DeathSound "complexdoom/BFG9K/Explode"
+    DamageType "DoomDamageTypeBFG"
+    Decal "ComplexDoom_BFG9500Lightning"
+    -BLOODSPLATTER
+    +DONTREFLECT
+    States
+    {
+    Spawn:
+        CD23 "]]]" 1 Bright Light("COMPLEXBFGBALL") A_SpawnItemEx("ComplexDoom_BFGTrailParticleGreen",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
+        CD24 AAA 1 Bright Light("COMPLEXBFGBALL") A_SpawnItemEx("ComplexDoom_BFGTrailParticleGreen",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
+        Loop
+    Death:
+        TNT1 A 0
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGShockwave", 0, 0, 0, 0, 0, 0, 0, 128)
+        TNT1 AAAAAA 0 A_CustomMissile("ComplexDoom_BFGExplosion", 0, 0, random(0,360), 2, random(0,360))
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
+        CD23 F 8 Bright Light("COMPLEXBFGBALLEX1")
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
+        CD23 G 8 Bright Light("COMPLEXBFGBALLEX2")
+        TNT1 A 0 A_BFGSpray("ComplexDoom_BFGSpray")
+        CD23 H 8 Bright Light("COMPLEXBFGBALLEX3")
+        CD23 I 8 Bright Light("COMPLEXBFGBALLEX4")
+        CD23 J 8 Bright Light("COMPLEXBFGBALLEX5")
+        CD23 K 8 Bright Light("COMPLEXBFGBALLEX6")
+        Stop
     }
 }
 
 actor ComplexDoom_BFG9500BallCoop : ComplexDoom_BFG9500Ball
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		TNT1 A 0
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGShockwave", 0, 0, 0, 0, 0, 0, 0, 128)
-		TNT1 AAAAAA 0 A_CustomMissile("ComplexDoom_BFGExplosion", 0, 0, random(0,360), 2, random(0,360))
-		CD23 FG 8 Bright A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
-		CD23 H 8 Bright A_BFGSpray("ComplexDoom_BFGSprayCoop")
-		CD23 IJK 8 Bright
-		Stop    
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        TNT1 A 0
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGShockwave", 0, 0, 0, 0, 0, 0, 0, 128)
+        TNT1 AAAAAA 0 A_CustomMissile("ComplexDoom_BFGExplosion", 0, 0, random(0,360), 2, random(0,360))
+        CD23 FG 8 Bright A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
+        CD23 H 8 Bright A_BFGSpray("ComplexDoom_BFGSprayCoop")
+        CD23 IJK 8 Bright
+        Stop
     }
 }
 
@@ -1496,43 +1497,43 @@ actor ComplexDoom_BFG9500BallImproved : ComplexDoom_BFG9500Ball { Damage (800) }
 
 actor ComplexDoom_BFG9500BallImprovedCoop : ComplexDoom_BFG9500BallImproved
 {
-	Species "Player"
-	+THRUSPECIES
-	States
-	{
-	Death:
-		TNT1 A 0
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGShockwave", 0, 0, 0, 0, 0, 0, 0, 128)
-		TNT1 AAAAAA 0 A_CustomMissile("ComplexDoom_BFGExplosion", 0, 0, random(0,360), 2, random(0,360))
-		CD23 FG 8 Bright A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
-		CD23 H 8 Bright A_BFGSpray("ComplexDoom_BFGSprayCoop")
-		CD23 IJK 8 Bright
-		Stop    
+    Species "Player"
+    +THRUSPECIES
+    States
+    {
+    Death:
+        TNT1 A 0
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGShockwave", 0, 0, 0, 0, 0, 0, 0, 128)
+        TNT1 AAAAAA 0 A_CustomMissile("ComplexDoom_BFGExplosion", 0, 0, random(0,360), 2, random(0,360))
+        CD23 FG 8 Bright A_SpawnItemEx("ComplexDoom_BFGParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
+        CD23 H 8 Bright A_BFGSpray("ComplexDoom_BFGSprayCoop")
+        CD23 IJK 8 Bright
+        Stop
     }
 }
 
 actor ComplexDoom_BFGSpray
 {
-	+NOBLOCKMAP
-	+NOGRAVITY
-	+ACTIVATEPCROSS
-	+ACTIVATEIMPACT
-	+NOTELEPORT
-	+DROPOFF
-	+EXTREMEDEATH
-	RENDERSTYLE ADD
-	DamageType "DoomDamageTypeBFG"
-	Radius 1
-	Height 1
-	States
-	{
-	Spawn:
-		CD23 B 0 Bright Light("COMPLEXBFGSPRAY1")
-		CD23 B 6 Bright Light("COMPLEXBFGSPRAY1") A_SpawnItemEx("ComplexDoom_BFGSprayParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
-		CD23 C 6 Bright Light("COMPLEXBFGSPRAY2")
-		CD23 D 6 Bright Light("COMPLEXBFGSPRAY3")
-		CD23 E 6 Bright Light("COMPLEXBFGSPRAY4")
-		Stop
+    +NOBLOCKMAP
+    +NOGRAVITY
+    +ACTIVATEPCROSS
+    +ACTIVATEIMPACT
+    +NOTELEPORT
+    +DROPOFF
+    +EXTREMEDEATH
+    RENDERSTYLE ADD
+    DamageType "DoomDamageTypeBFG"
+    Radius 1
+    Height 1
+    States
+    {
+    Spawn:
+        CD23 B 0 Bright Light("COMPLEXBFGSPRAY1")
+        CD23 B 6 Bright Light("COMPLEXBFGSPRAY1") A_SpawnItemEx("ComplexDoom_BFGSprayParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
+        CD23 C 6 Bright Light("COMPLEXBFGSPRAY2")
+        CD23 D 6 Bright Light("COMPLEXBFGSPRAY3")
+        CD23 E 6 Bright Light("COMPLEXBFGSPRAY4")
+        Stop
    }
 }
 
@@ -1540,24 +1541,24 @@ actor ComplexDoom_BFGSprayCoop : ComplexDoom_BFGSpray { +MTHRUSPECIES }
 
 actor ComplexDoom_BFGSprayParticleSpawner
 {
-	+CLIENTSIDEONLY
-	+NOGRAVITY
-	+NOBLOCKMAP
-	+NOTELEPORT
-	+DONTSPLASH
-	States
-	{
-	Spawn:
-		TNT1 A 0
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle1",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle2",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle3",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle4",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle5",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
-		TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle6",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
-		TNT1 A 1
-		Stop
-	}
+    +CLIENTSIDEONLY
+    +NOGRAVITY
+    +NOBLOCKMAP
+    +NOTELEPORT
+    +DONTSPLASH
+    States
+    {
+    Spawn:
+        TNT1 A 0
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle1",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle2",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle3",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle4",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle5",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
+        TNT1 A 0 A_SpawnItemEx("ComplexDoom_BFGSprayParticle6",0,0,0,Random(4,-4),Random(4,-4),Random(4,-4),0,128)
+        TNT1 A 1
+        Stop
+    }
 }
 
 actor ComplexDoom_BFGSprayParticle1 : ComplexDoom_BFGParticle { Scale 0.04 }
@@ -1571,171 +1572,171 @@ actor ComplexDoom_BFGSprayParticle6 : ComplexDoom_BFGParticle { Scale 0.015 }
 
 actor "B.F.G. 2704" : BFG9000
 {
-	//Weapon.SlotNumber 7
-	Weapon.SlotPriority 1
-	Weapon.AmmoGive 0 // 40
-	Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_1"
-	Inventory.RestrictedTo "DoomguyPlayer"
-	Tag "B.F.G. 2704"
-	+UNDROPPABLE
-	+WEAPON.BFG
-	States
-	{
-	Spawn:
-		DBXB M -1
-		stop
+    //Weapon.SlotNumber 7
+    Weapon.SlotPriority 1
+    Weapon.AmmoGive 0 // 40
+    Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_1"
+    Inventory.RestrictedTo "DoomguyPlayer"
+    Tag "B.F.G. 2704"
+    +UNDROPPABLE
+    +WEAPON.BFG
+    States
+    {
+    Spawn:
+        DBXB M -1
+        stop
 
-	Ready:
-		DBXB P 1 A_WeaponReady
-		loop
+    Ready:
+        DBXB P 1 A_WeaponReady
+        loop
 
-	Deselect:
-		DBXB P 1 A_Lower
-		loop
+    Deselect:
+        DBXB P 1 A_Lower
+        loop
 
-	Select:
-		DBXB P 1 A_Raise
-		loop
+    Select:
+        DBXB P 1 A_Raise
+        loop
 
-	Fire:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyBFG9000PreFireSoundPlayer")
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireSmooth")
-	FireVanilla:
-		DBXB P 10 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireVanillaRage")
-		DBXB Q 0 Bright A_GunFlash
-		DBXB QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 20 A_ReFire
-		goto Ready
+    Fire:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyBFG9000PreFireSoundPlayer")
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireSmooth")
+    FireVanilla:
+        DBXB P 10 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireVanillaRage")
+        DBXB Q 0 Bright A_GunFlash
+        DBXB QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 20 A_ReFire
+        goto Ready
 
-	FireVanillaRage:
-		DBXB P 10
-		DBXB Q 0 Bright A_GunFlash
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 20 A_ReFire
-		goto Ready
+    FireVanillaRage:
+        DBXB P 10
+        DBXB Q 0 Bright A_GunFlash
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 20 A_ReFire
+        goto Ready
 
-	FireSmooth:
-		DBXB P 10 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage")
-		DBXB Q 0 Bright A_GunFlash("FlashSmooth")
-		DBXB QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 2 A_ReFire
-		DBXB O 2
-		DBXB O 2 offset(0,31)
-		DBXB O 2 offset(0,30)
-		DBXB O 2 offset(0,29)
-		DBXB N 2 offset(0,28)
-		DBXB N 2 offset(0,27)
-		DBXB P 2 offset(0,28)
-		DBXB P 2 offset(0,30)
-		DBXB P 2 offset(0,32)
-		goto Ready
+    FireSmooth:
+        DBXB P 10 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage")
+        DBXB Q 0 Bright A_GunFlash("FlashSmooth")
+        DBXB QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 2 A_ReFire
+        DBXB O 2
+        DBXB O 2 offset(0,31)
+        DBXB O 2 offset(0,30)
+        DBXB O 2 offset(0,29)
+        DBXB N 2 offset(0,28)
+        DBXB N 2 offset(0,27)
+        DBXB P 2 offset(0,28)
+        DBXB P 2 offset(0,30)
+        DBXB P 2 offset(0,32)
+        goto Ready
 
-	FireSmoothRage:
-		DBXB P 10
-		DBXB Q 0 Bright A_GunFlash("FlashSmoothRage")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
-		DBXB Q 2 A_ReFire
-		DBXB O 2
-		DBXB O 2 offset(0,31)
-		DBXB O 2 offset(0,30)
-		DBXB O 2 offset(0,29)
-		DBXB N 2 offset(0,28)
-		DBXB N 2 offset(0,27)
-		DBXB P 2 offset(0,28)
-		DBXB P 2 offset(0,30)
-		DBXB P 2 offset(0,32)
-		goto Ready
+    FireSmoothRage:
+        DBXB P 10
+        DBXB Q 0 Bright A_GunFlash("FlashSmoothRage")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 0 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 1 Bright A_GiveInventory("SamsaraDoomguyBFG2704AttackHandler")
+        DBXB Q 2 A_ReFire
+        DBXB O 2
+        DBXB O 2 offset(0,31)
+        DBXB O 2 offset(0,30)
+        DBXB O 2 offset(0,29)
+        DBXB N 2 offset(0,28)
+        DBXB N 2 offset(0,27)
+        DBXB P 2 offset(0,28)
+        DBXB P 2 offset(0,30)
+        DBXB P 2 offset(0,32)
+        goto Ready
 
-	Flash:
-		DBXB RSRSRSRSRS 4 bright A_Light2
-		goto LightDone
+    Flash:
+        DBXB RSRSRSRSRS 4 bright A_Light2
+        goto LightDone
 
-	FlashSmooth:
-		DBXB RSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRS 1 bright A_Light2
-		goto LightDone
+    FlashSmooth:
+        DBXB RSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRSRS 1 bright A_Light2
+        goto LightDone
 
-	FlashSmoothRage:
-		DBXB RSRSRSRSRSRSRSRSRSRS 1 bright A_Light2
-		goto LightDone
-	}
+    FlashSmoothRage:
+        DBXB RSRSRSRSRSRSRSRSRSRS 1 bright A_Light2
+        goto LightDone
+    }
 }
 
 actor SamsaraDoomguyBFG2704AttackHandler : Trigger
@@ -1917,71 +1918,71 @@ actor SamsaraDoomguyBFG2704AttackHandler : Trigger
 
 actor DoomBFGPlasmaBall1 : PlasmaBall
 {
-	Damage 8
-	BounceType "Classic"
-	BounceFactor 1.0
-	Decal DoomBFGGreenPlasmaScorch
-	SeeSound ""
-	DeathSound "doomguy/plasmax"
-	Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_LOADOUT1"
-	DamageType "DoomDamageTypeBFG"
-	-BLOODSPLATTER
-	States
-	{
-	Spawn:
-		DBXB AB 6 Bright Light("DOOMPLASMABALL1")
-		loop
+    Damage 8
+    BounceType "Classic"
+    BounceFactor 1.0
+    Decal DoomBFGGreenPlasmaScorch
+    SeeSound ""
+    DeathSound "doomguy/plasmax"
+    Obituary "$SAMSARA_DOOMGUY_OB_SLOT7_LOADOUT1"
+    DamageType "DoomDamageTypeBFG"
+    -BLOODSPLATTER
+    States
+    {
+    Spawn:
+        DBXB AB 6 Bright Light("DOOMPLASMABALL1")
+        loop
 
-	Death:
-		TNT1 A 0 A_Explode(64,96,0)
-	DeathFinish:
-		DBXB C 4 Bright Light("DOOMPLASMA1_X1")
-		DBXB DE 4 Bright Light("DOOMPLASMA1_X2")
-		DBXB F 4 Bright Light("DOOMPLASMA1_X3")
-		DBXB G 4 Bright Light("DOOMPLASMA1_X4")
-		stop
-	}
+    Death:
+        TNT1 A 0 A_Explode(64,96,0)
+    DeathFinish:
+        DBXB C 4 Bright Light("DOOMPLASMA1_X1")
+        DBXB DE 4 Bright Light("DOOMPLASMA1_X2")
+        DBXB F 4 Bright Light("DOOMPLASMA1_X3")
+        DBXB G 4 Bright Light("DOOMPLASMA1_X4")
+        stop
+    }
 }
 
 actor DoomBFGPlasmaBall2 : DoomBFGPlasmaBall1
 {
-	Decal DoomBFGRedPlasmaScorch
-	States
-	{
-	Spawn:
-		DBXB HI 6 Bright Light("DOOMPLASMABALL2")
-		loop
+    Decal DoomBFGRedPlasmaScorch
+    States
+    {
+    Spawn:
+        DBXB HI 6 Bright Light("DOOMPLASMABALL2")
+        loop
 
-	Death:
-		TNT1 A 0 A_Explode(64,96,0)
-	DeathFinish:
-		DBXB J 4 Bright Light("DOOMPLASMA2_X1")
-		DBXB K 4 Bright Light("DOOMPLASMA2_X2")
-		DBXB L 4 Bright Light("DOOMPLASMA2_X3")
-		stop
-	}
+    Death:
+        TNT1 A 0 A_Explode(64,96,0)
+    DeathFinish:
+        DBXB J 4 Bright Light("DOOMPLASMA2_X1")
+        DBXB K 4 Bright Light("DOOMPLASMA2_X2")
+        DBXB L 4 Bright Light("DOOMPLASMA2_X3")
+        stop
+    }
 }
 
 actor DoomBFGPlasmaBall1Improved : DoomBFGPlasmaBall1
-{ 
-	Damage (44)
-	States
-	{
-	Death:
-		TNT1 A 0 A_Explode(96,96,0)
-		goto DeathFinish
-	}
+{
+    Damage (44)
+    States
+    {
+    Death:
+        TNT1 A 0 A_Explode(96,96,0)
+        goto DeathFinish
+    }
 }
 
 actor DoomBFGPlasmaBall2Improved : DoomBFGPlasmaBall2
-{ 
-	Damage (44)
-	States
-	{
-	Death:
-		TNT1 A 0 A_Explode(96,96,0)
-		goto DeathFinish
-	}
+{
+    Damage (44)
+    States
+    {
+    Death:
+        TNT1 A 0 A_Explode(96,96,0)
+        goto DeathFinish
+    }
 }
 
 actor DoomBFGPlasmaBall1Coop : DoomBFGPlasmaBall1 { +THRUSPECIES Species "Player" }
@@ -2532,4 +2533,364 @@ actor SamsaraDoomguyCalamityBladeProjectileCoopSoundPerkristan : SamsaraDoomguyC
 {
     Species "Player"
     +THRUSPECIES
+}
+
+// Soul Reaver
+
+actor Stronghold_SoulReaver : Weapon
+{
+    Inventory.RestrictedTo "DoomguyPlayer"
+    //Weapon.SlotNumber 7
+    Weapon.SlotPriority 1
+    Weapon.SelectionOrder 60
+    Weapon.AmmoType "Cell"
+    //Weapon.AmmoGive 40
+    Weapon.AmmoUse 40
+    Obituary "%k sent a pack of souls to devour %o."
+    Tag "Soul Reaver"
+    +BFG
+    +STAFF2_KICKBACK
+    +UNDROPPABLE
+    States
+    {
+      Spawn:
+        WSUL A -1
+        stop
+
+      Ready:
+        SULG ABCB 3 A_WeaponReady
+        loop
+
+      Deselect:
+        TNT1 A 0 A_Lower
+        SULG A 1 A_Lower
+        loop
+
+      Select:
+        TNT1 A 0 A_Raise
+        SULG A 1 A_Raise
+        loop
+
+      Fire:
+        SULG H 5 Bright A_Playsound("doomguy/stronghold/justfi",CHAN_WEAPON)
+        SULG IJ 4 Bright
+        SULG G 10 Bright A_GiveInventory("SamsaraDoomguyStrSoulReaverAttackHandler")
+        SULG FED 4 Bright
+        goto Ready
+    }
+}
+
+actor SamsaraDoomguyStrSoulReaverAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Cell",40,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Cell",40)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"PickupAttackPowered")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"PickupAttackPowered")
+      // Unpowered
+      PickupAttackUnpowered:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackUnpoweredCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackUnpoweredCoop")
+      PickupAttackUnpoweredDM:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",-3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",-8,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",8,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM2",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM3",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM4",0,false)
+        goto PickupFinish
+
+      PickupAttackUnpoweredCoop:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",-3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",-8,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",8,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolyMissileCoop",0,false)
+        goto PickupFinish
+
+      // Powered
+      PickupAttackPowered:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackPoweredCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackPoweredCoop")
+      PickupAttackPoweredDM:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",-5,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",-10,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",5,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBall",10,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM",-3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM2",-3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM3",-3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM4",-3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM",3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM2",3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM3",3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM4",3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM2",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM3",0,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolySpiritDM4",0,false)
+        goto PickupFinish
+
+      PickupAttackPoweredCoop:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",-5,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",-10,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",5,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrSoulBallCoop",10,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolyMissileCoop",-3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolyMissileCoop",3,false)
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrDEHolyMissileCoop",0,false)
+        goto PickupFinish
+
+      // Finishing stuff
+      PickupFinish:
+        TNT1 A 0 A_JumpIfInventory("WeaponFlashesAreDisabled",1,"PickupStop")
+        TNT1 A 0 A_SetBlend("FF FF FF",0.50,22)
+        stop
+    }
+}
+
+actor SamsaraHolySpiritCalledFromSoulReaver : Counter {}
+actor SamsaraHolySpiritIsFromSoulReaver : Boolean {}
+
+actor SamsaraDoomguyStrDEHolyMissileCoop : HolyMissile
+{
+    DamageType "DoomDamageTypeSoul"
+    Species "Player"
+    -BLOODSPLATTER
+    +THRUSPECIES
+    States
+    {
+      Spawn:
+        SRVS PPPP 3 Bright A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+      Death:
+        TNT1 A 0 A_GiveInventory("SamsaraHolySpiritCalledFromSoulReaver",4,AAPTR_TARGET) // +1 for each spirit; gets cleared from owner's inventory by each spirit
+        SRVS P 1 Bright A_CHolyAttack2
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrDEHolySpiritDM //: HolySpirit // copied in its entirety since this file comes before hexen1/slot7.dec, therefore inheritance won't work
+{
+    Projectile
+    Radius 10
+    Height 6
+    Speed 20 // Previously 12
+    Damage 5
+    DamageType "DoomDamageTypeSoul"
+    BounceType "Hexen"
+    BounceFactor 0.9
+    WallBounceFactor 0.9
+    //RenderStyle Translucent
+    //Alpha 0.5
+    DeathSound "doomguy/stronghold/suldth"
+    Obituary "%k sent a pack of souls to devour %o."
+    -ALLOWBOUNCEONACTORS
+    -BLOODSPLATTER
+    -BOUNCEONACTORS
+    +CANBLAST
+    +EXPLODEONWATER
+    +EXTREMEDEATH
+    +FOILINVUL
+    +LOOKALLAROUND
+    +NOEXPLODEFLOOR
+    +RIPPER
+    +SEEKERMISSILE
+    //+SKULLFLY
+    +SKYEXPLODE
+    States
+    {
+      Spawn:
+        SRVS PPPP 3 Bright A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_Explode(128,128,0)
+      SpawnSpiritInit:
+        TNT1 A 0 A_SetTranslucent(0.5,0)
+        TNT1 A 0 A_SetAngle(-67.5)
+        TNT1 A 0 ThrustThing(angle*256/360,6,0,0)
+      SpawnSpiritStart:
+        SRVS A 2 Bright // do nothing at this state, as per engine behavior of ignoring most code pointers on first tic
+        TNT1 A 0 A_Jump(256,"SpawnSpiritLoop2") // for actors inheriting from this actor
+        goto SpawnSpiritLoop2
+
+      SpawnSpiritLoop1:
+        TNT1 A 0 A_ChangeFlag("PAINLESS",false)
+        TNT1 A 0 A_Explode(random(1,8),32,0)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,-6,0,0,0,0,SXF_CLIENTSIDE) //ThrustThing(angle*256/360,4,0,0)
+        TNT1 A 0 A_Weave(random(0,4),random(0,4),2,1)
+        SRVS A 2 Bright A_SeekerMissile(2,10,SMF_LOOK) //A_CHolySeek
+        goto SpawnSpiritLoop2
+
+      SpawnSpiritLoop2:
+        TNT1 A 0 A_ChangeFlag("PAINLESS",true)
+        TNT1 A 0 A_Explode(random(1,8),32,0)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,-6,0,0,0,0,SXF_CLIENTSIDE) //ThrustThing(angle*256/360,4,0,0)
+        TNT1 A 0 A_Weave(random(0,4),random(0,4),2,1)
+        SRVS A 2 Bright A_SeekerMissile(2,10,SMF_LOOK) //A_CHolySeek
+        goto SpawnSpiritLoop3
+
+      SpawnSpiritLoop3:
+        TNT1 A 0 A_Explode(random(1,8),32,0)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,-6,0,0,0,0,SXF_CLIENTSIDE) //ThrustThing(angle*256/360,4,0,0)
+        TNT1 A 0 A_Weave(random(0,4),random(0,4),2,1)
+        SRVS B 2 Bright A_SeekerMissile(2,10,SMF_LOOK) //A_CHolySeek
+        goto SpawnSpiritLoop4
+
+      SpawnSpiritLoop4:
+        TNT1 A 0 A_Jump(20,1)
+        goto SpawnSpiritLoop4NoclipCheck
+        TNT1 A 0 A_PlaySound("SpiritActive",CHAN_VOICE)
+        goto SpawnSpiritLoop4NoclipCheck
+
+      SpawnSpiritLoop4NoclipCheck:
+        TNT1 A 0 A_JumpIfTargetInLOS(2,180,JLOSF_PROJECTILE)
+        TNT1 A 0 A_ChangeFlag("NOCLIP",false)
+        goto SpawnSpiritLoop4Start
+        TNT1 A 0 A_ChangeFlag("NOCLIP",true)
+        goto SpawnSpiritLoop4Start
+
+      SpawnSpiritLoop4Start:
+        TNT1 A 0 A_Explode(random(1,8)*random(1,2),32,0)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,-6,0,0,0,0,SXF_CLIENTSIDE) //ThrustThing(angle*256/360,4,0,0)
+        TNT1 A 0 A_Weave(random(0,4),random(0,4),2,1)
+        SRVS B 2 Bright A_SeekerMissile(2,10,SMF_LOOK) //A_CHolyCheckScream
+        TNT1 A 0 A_JumpIfInventory("SamsaraHexenWraithvergeGhostTimer",0,"TimeOut")
+        TNT1 A 0 A_GiveInventory("SamsaraHexenWraithvergeGhostTimer")
+        goto SpawnSpiritLoop1
+
+      TimeOut:
+        TNT1 A 0 A_ScaleVelocity(0.25)
+        SRVS D 4 Bright A_SetTics(random(1,4))
+        goto DeathFinish
+
+      Death:
+        SRVS D 4 Bright
+      DeathFinish:
+        SRVS E 4 Bright A_Scream
+        SRVS FGHI 4 Bright
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrDEHolySpiritDM2 : SamsaraDoomguyStrDEHolySpiritDM
+{
+    States
+    {
+      Spawn:
+        TNT1 AAAA 3 //Bright A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+      SpawnSpiritInit:
+        TNT1 A 0 A_SetTranslucent(0.5,0)
+        TNT1 A 0 A_SetAngle(67.5)
+        TNT1 A 0 ThrustThing(angle*256/360,6,0,0)
+        goto SpawnSpiritStart
+    }
+}
+
+actor SamsaraDoomguyStrDEHolySpiritDM3 : SamsaraDoomguyStrDEHolySpiritDM
+{
+    States
+    {
+      Spawn:
+        TNT1 AAAA 3 //Bright A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+      SpawnSpiritInit:
+        TNT1 A 0 A_SetTranslucent(0.5,0)
+        TNT1 A 0 A_SetAngle(-135)
+        TNT1 A 0 ThrustThing(angle*256/360,6,0,0)
+        goto SpawnSpiritStart
+    }
+}
+
+actor SamsaraDoomguyStrDEHolySpiritDM4 : SamsaraDoomguyStrDEHolySpiritDM
+{
+    States
+    {
+      Spawn:
+        TNT1 AAAA 3 //Bright A_SpawnItemEx("SamsaraDoomguyStrHolyMissilePuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+      SpawnSpiritInit:
+        TNT1 A 0 A_SetTranslucent(0.5,0)
+        TNT1 A 0 A_SetAngle(135)
+        TNT1 A 0 ThrustThing(angle*256/360,6,0,0)
+        goto SpawnSpiritStart
+    }
+}
+
+actor SamsaraDoomguyStrHolyMissilePuff : HolyMissilePuff
+{
+    +CLIENTSIDEONLY
+    +NOINTERACTION
+    States
+    {
+      Spawn:
+        SRVS QRSTU 3
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrSoulBall
+{
+    Projectile
+    Radius 8
+    Height 12
+    Speed 25
+    Damage 25
+    DamageType "DoomDamageTypeSoul"
+    RenderStyle "Add"
+    Alpha 0.67
+    DeathSound "doomguy/stronghold/sulexp"
+    +EXTREMEDEATH
+    +SEEKERMISSILE
+    States
+    {
+      Spawn:
+        SRBA ABCD 3 Bright A_SpawnItemEx("SamsaraDoomguyStrDESoulPuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+      SpawnLoop:
+        SRBA A 3 Bright A_SpawnItemEx("SamsaraDoomguyStrDESoulPuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_SeekerMissile(15,20)
+        SRBA B 3 Bright A_SpawnItemEx("SamsaraDoomguyStrDESoulPuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_SeekerMissile(15,20)
+        SRBA C 3 Bright A_SpawnItemEx("SamsaraDoomguyStrDESoulPuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_SeekerMissile(15,20)
+        SRBA D 3 Bright A_SpawnItemEx("SamsaraDoomguyStrDESoulPuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_SeekerMissile(15,20)
+        loop
+
+      Death:
+        SRBA E 3 Bright
+        SRBA F 3 Bright A_Explode(160,128,0)
+        SRBA GHIJ 3 Bright
+        SRBA J 3 Bright A_FadeOut(0.1)
+        wait
+    }
+}
+
+actor SamsaraDoomguyStrSoulBallCoop : SamsaraDoomguyStrSoulBall
+{
+    Species "Player"
+    +THRUSPECIES
+}
+
+actor SamsaraDoomguyStrDESoulPuff
+{
+    Projectile
+    Radius 0
+    Height 1
+    RenderStyle "Add"
+    Alpha 0.67
+    +CLIENTSIDEONLY
+    States
+    {
+      Spawn:
+        TNT1 A 3
+        WSMK ABCDE 3 Bright
+        stop
+    }
 }
