@@ -2274,6 +2274,7 @@ Script "Samsara_ResetInventory" (int takexp)
 			TakeInventory("Super Shotgun", INTMAX);
 			TakeInventory("SamsaraDoomguyComSSGFired", INTMAX);
 			TakeInventory("SamsaraDoomguyComSSGAlternate", INTMAX);
+			TakeInventory("Stronghold_DemonShredder", INTMAX);
 			TakeInventory("ComplexDoom_AssaultShotgun", INTMAX);
 			TakeInventory("Automatic Shotgun", INTMAX);
 			TakeInventory(" Chaingun ", INTMAX);
@@ -4602,6 +4603,11 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomStrongholdLoadoutSlot2"), 1); }
                 break;
 
+              case SLOT_SUPERSHOTGUN:
+                if (startmode != 0) { loadoutchoice = middle(0, cond(GetCVar("samsara_doomguystr_slot3a") > 0, GetCVar("samsara_doomguystr_slot3a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot3a")), 1); }
+                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomStrongholdLoadoutSlot3A"), 1); }
+                break;
+
               case SLOT_CHAINGUN:
                 if (startmode != 0) { loadoutchoice = middle(0, cond(GetCVar("samsara_doomguystr_slot4a") > 0, GetCVar("samsara_doomguystr_slot4a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot4a")), 1); }
                 else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A"), 1); }
@@ -5679,17 +5685,37 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 break;
 
               case SLOT_SUPERSHOTGUN:
-                if (!CheckInventory("Super Shotgun"))
+                hasweapon = CheckInventory("Super Shotgun") || CheckInventory("Stronghold_DemonShredder");
+
+                if (loadoutchoice == 0 || completeloadout) // Super Shotgun
                 {
-                    GiveInventory("Super Shotgun", 1);
-                    GiveInventory("Shell", cond(dmextraammo, 8 / tossedammo * 5 / 2, 8 / tossedammo));
-                    result = 1;
-                } else if (CheckInventory("Shell") < GetAmmoCapacity("Shell") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
-                    GiveInventory("Shell", 8 / tossedammo);
-                    result = 1;
+                    if (!hasweapon)
+                    {
+                        GiveInventory("Super Shotgun", 1);
+                        GiveInventory("Shell", cond(dmextraammo, 8 / tossedammo * 5 / 2, 8 / tossedammo));
+                        result = 1;
+                    } else if (CheckInventory("Shell") < GetAmmoCapacity("Shell") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                        GiveInventory("Shell", 8 / tossedammo);
+                        result = 1;
+                    }
+
+                    if (startmode <= -1 || startmode >= 2) { GiveInventory("Shell", GetAmmoCapacity("Shell")); }
                 }
 
-                if (startmode <= -1 || startmode >= 2) { GiveInventory("Shell", GetAmmoCapacity("Shell")); }
+                if (loadoutchoice == 1 || completeloadout) // Demon Shredder
+                {
+                    if (!hasweapon)
+                    {
+                        GiveInventory("Stronghold_DemonShredder", 1);
+                        GiveInventory("Shell", cond(dmextraammo, 8 / tossedammo * 5 / 2, 8 / tossedammo));
+                        result = 1;
+                    } else if (CheckInventory("Shell") < GetAmmoCapacity("Shell") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                        GiveInventory("Shell", 8 / tossedammo);
+                        result = 1;
+                    }
+
+                    if (startmode <= -1 || startmode >= 2) { GiveInventory("Shell", GetAmmoCapacity("Shell")); }
+                }
 
                 if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0)
                 {
@@ -15208,6 +15234,8 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot3a", false);
+		SetCVar("samsara_cl_doomguystr_slot4a", false);
 		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_slot6a", false);
 		SetCVar("samsara_cl_doomguystr_slot7a", false);
@@ -15399,6 +15427,8 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot3a", false);
+		SetCVar("samsara_cl_doomguystr_slot4a", false);
 		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_slot6a", false);
 		SetCVar("samsara_cl_doomguystr_slot7a", false);
@@ -15590,6 +15620,8 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot3a", false);
+		SetCVar("samsara_cl_doomguystr_slot4a", false);
 		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_slot6a", false);
 		SetCVar("samsara_cl_doomguystr_slot7a", false);
@@ -15782,6 +15814,8 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot3a", false);
+		SetCVar("samsara_cl_doomguystr_slot4a", false);
 		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_slot6a", false);
 		SetCVar("samsara_cl_doomguystr_slot7a", false);
@@ -15973,6 +16007,8 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot3a", false);
+		SetCVar("samsara_cl_doomguystr_slot4a", false);
 		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_slot6a", false);
 		SetCVar("samsara_cl_doomguystr_slot7a", false);
@@ -16441,6 +16477,8 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot3a", 0);
+		SetCVar("samsara_doomguystr_slot4a", 0);
 		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_slot6a", 0);
 		SetCVar("samsara_doomguystr_slot7a", 0);
@@ -16901,6 +16939,8 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot3a", 0);
+		SetCVar("samsara_doomguystr_slot4a", 0);
 		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_slot6a", 0);
 		SetCVar("samsara_doomguystr_slot7a", 0);
@@ -17361,6 +17401,8 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot3a", 0);
+		SetCVar("samsara_doomguystr_slot4a", 0);
 		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_slot6a", 0);
 		SetCVar("samsara_doomguystr_slot7a", 0);
@@ -17822,6 +17864,8 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot3a", 0);
+		SetCVar("samsara_doomguystr_slot4a", 0);
 		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_slot6a", 0);
 		SetCVar("samsara_doomguystr_slot7a", 0);
@@ -18288,6 +18332,8 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot3a", 0);
+		SetCVar("samsara_doomguystr_slot4a", 0);
 		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_slot6a", 0);
 		SetCVar("samsara_doomguystr_slot7a", 0);
