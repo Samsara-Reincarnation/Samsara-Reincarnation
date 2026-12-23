@@ -1,5 +1,10 @@
+// Tokens
+
 actor DGHasRocketLauncher : Boolean {}
 actor DGStrHasRocketLauncher : Boolean {}
+actor SamsaraDoomStrongholdLoadoutSlot5A : Counter {}
+
+// Rocket Launcher
 
 actor "Rocket Launcher" : RocketLauncher
 {
@@ -1052,4 +1057,235 @@ actor ComplexDoom_MissileTrail
 		CD30 ABCDEFGHIJKL 1 A_FadeOut(0.05)
 		Stop
 	}
+}
+
+// Hellstaff
+
+actor Stronghold_Hellstaff : Weapon
+{
+    Inventory.RestrictedTo "DoomguyPlayer"
+	Weapon.SlotNumber 5
+    Weapon.SelectionOrder 75
+    Weapon.AmmoType "RocketAmmo"
+    //Weapon.AmmoGive 2
+    Weapon.AmmoUse 1
+    Obituary "%o felt %k's hatred from the hellstaff."
+    Tag "Hellstaff"
+    +EXPLOSIVE
+    +NOALERT
+    +UNDROPPABLE
+    States
+    {
+      Spawn:
+        WHEL A -1
+        stop
+
+      Ready:
+        HELL ABCDEF 3 A_WeaponReady
+        loop
+
+      Deselect:
+        TNT1 A 0 A_Lower
+        HELL A 1 A_Lower
+        loop
+
+      Select:
+        TNT1 A 0 A_Raise
+        HELL A 1 A_Raise
+        loop
+
+      // Unpowered
+      Fire:
+        TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"FirePowered")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"FirePowered")
+      FireUnpowered:
+        HELL G 5 Bright A_AlertMonsters
+        TNT1 A 0 A_GunFlash
+        HELL H 5 Bright A_PlaySound("doomguy/stronghold/hellfi2",CHAN_WEAPON)
+        HELL I 5 Bright A_GiveInventory("SamsaraDoomguyStrHellstaffAttackHandler")
+        HELL J 5 Bright
+        TNT1 A 0 A_ReFire
+        goto Ready
+
+      // Powered
+      FirePowered:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",2,1)
+        goto NoAmmoSwitch
+        HELL G 6 Bright A_AlertMonsters
+        TNT1 A 0 A_GunFlash
+        HELL H 7 Bright A_PlaySound("doomguy/stronghold/hellfi2",CHAN_WEAPON)
+        HELL I 6 Bright A_GiveInventory("SamsaraDoomguyStrHellstaffPoweredAttackHandler")
+        HELL J 6 Bright
+        TNT1 A 0 A_CheckReload // normal switch if we have exactly 0 rockets. otherwise, do the alternate switch check
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",2,1)
+        goto NoAmmoSwitch
+        TNT1 A 0 A_ReFire
+        goto Ready
+
+      // "No ammo" switch
+      NoAmmoSwitch:
+        TNT1 A 0 A_ClearReFire
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomStrongholdLoadoutFallbackRanged",1,2)
+        TNT1 A 0 A_SelectWeapon(" Pistol ")
+        goto Deselect
+        TNT1 A 0 A_SelectWeapon("Stronghold_GargoyleWand")
+        goto Deselect
+    }
+}
+
+actor SamsaraDoomguyStrHellstaffAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrHellShot",0,false)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrHellShotCoop",0,false)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrHellstaffPoweredAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("RocketAmmo",2,1)
+        stop
+        TNT1 A 0 A_TakeInventory("RocketAmmo",2)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackCoop")
+      PickupAttackDM:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrHellShot2",0,false)
+        stop
+
+      PickupAttackCoop:
+        TNT1 A 0 A_FireCustomMissile("SamsaraDoomguyStrHellShot2Coop",0,false)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrHellShot
+{
+    Projectile
+    Radius 8
+    Height 12
+    Speed 25
+    Damage 20
+    DamageType "DoomDamageTypeFireExplosive"
+    RenderStyle "Add"
+    Alpha 0.95
+    DeathSound "doomguy/stronghold/hellex2"
+    Decal "Scorch"
+    -BLOODSPLATTER
+    States
+    {
+      Spawn:
+        HBAL ABCD 3 Bright A_SpawnItemEx("SamsaraDoomguyStrRedPuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        loop
+
+      Death:
+        HBAL EF 3 Bright
+        HBAL G 3 Bright A_Explode // now deals self-damage
+        HBAL HI 3 Bright
+        stop
+   }
+}
+
+actor SamsaraDoomguyStrHellShotCoop : SamsaraDoomguyStrHellShot
+{
+    Species "Player"
+    +THRUSPECIES
+}
+
+actor SamsaraDoomguyStrHellShot2 : SamsaraDoomguyStrHellShot
+{
+    Damage 40
+    States
+    {
+      Spawn:
+        HEPA ABCDEF 3 Bright A_SpawnItemEx("SamsaraDoomguyStrRedPuff",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        loop
+
+      Death:
+        HELX A 3 Bright
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,0,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,45,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,90,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,135,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,180,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,225,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,270,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrHellBoom",0,0,315,CMF_AIMDIRECTION|CMF_TRACKOWNER)
+        TNT1 A 0 A_Explode
+      DeathFinish:
+        HELX BCDEFGHIJ 3 Bright
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrHellShot2Coop : SamsaraDoomguyStrHellShot2
+{
+    Species "Player"
+    +THRUSPECIES
+}
+
+actor SamsaraDoomguyStrHellBoom
+{
+    Projectile
+    Radius 8
+    Height 8
+    Speed 6
+    RenderStyle "Add"
+    Alpha 0.8
+    SeeSound "doomguy/stronghold/firex32"
+    +THRUACTORS
+    +BLOODLESSIMPACT
+    States
+    {
+      Spawn:
+        TNT1 A 6
+        TNT1 AAAA 6 A_SpawnItemEx("SamsaraDoomguyStrHellFX",0,0,0,0,0,0,0,SXF_TRANSFERPOINTERS)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrHellFX
+{
+    Projectile
+    Radius 5
+    Height 5
+    DamageType "DoomDamageTypeFireExplosive"
+    RenderStyle "Add"
+    Alpha 0.8
+    States
+    {
+      Spawn:
+        HELX A 3 Bright NoDelay A_PlaySound("doomguy/stronghold/firex32",CHAN_VOICE)
+        HELX B 3 Bright A_Explode(96,96) // now deals self-damage
+        HELX CDEFGHIJ 3 Bright
+        stop
+    }
 }

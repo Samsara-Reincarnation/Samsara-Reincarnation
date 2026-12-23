@@ -2282,6 +2282,7 @@ Script "Samsara_ResetInventory" (int takexp)
 			TakeInventory(" Flamer ", INTMAX);
 			TakeInventory(" Minigun ", INTMAX);
 			TakeInventory("Rocket Launcher", INTMAX);
+			TakeInventory("Stronghold_Hellstaff", INTMAX);
 			TakeInventory("Land Mine Layer", INTMAX);
 			TakeInventory( " GrenadeLauncher ", INTMAX);
 			TakeInventory("Plasma Rifle", INTMAX);
@@ -4585,7 +4586,7 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
               case SLOT_CHAINSAW:
                 if (startmode != 0) { loadoutchoice = middle(0, cond(GetCVar("samsara_doomguystr_slot1") > 0, GetCVar("samsara_doomguystr_slot1") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot1")), 1); }
-                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomguyStrongholdLoadoutSlot1"), 1); }
+                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomStrongholdLoadoutSlot1"), 1); }
                 break;
 
               case SLOT_PISTOL:
@@ -4595,7 +4596,12 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
               case SLOT_SHOTGUN:
                 if (startmode != 0) { loadoutchoice = middle(0, cond(GetCVar("samsara_doomguystr_slot2") > 0, GetCVar("samsara_doomguystr_slot2") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot2")), 1); }
-                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomguyStrongholdLoadoutSlot2"), 1); }
+                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomStrongholdLoadoutSlot2"), 1); }
+                break;
+
+              case SLOT_ROCKETLAUNCHER:
+                if (startmode != 0) { loadoutchoice = middle(0, cond(GetCVar("samsara_doomguystr_slot5a") > 0, GetCVar("samsara_doomguystr_slot5a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot5a")), 1); }
+                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomStrongholdLoadoutSlot5A"), 1); }
                 break;
             }
             break;
@@ -4608,7 +4614,7 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
 
               case SLOT_SUPERSHOTGUN:
                 if (startmode != 0) { loadoutchoice = middle(0, cond(GetCVar("samsara_doomguycom_slot3") > 0, GetCVar("samsara_doomguycom_slot3") - 1, GetUserCVar(pln, "samsara_cl_doomguycom_slot3")), 1); }
-                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomguyComplexLoadoutSlot3"), 1); }
+                else { loadoutchoice = middle(0, CheckInventory("SamsaraDoomComplexLoadoutSlot3"), 1); }
                 break;
             }
             break;
@@ -5073,10 +5079,10 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (!CheckInventory("Rocket Launcher"))
                 {
                     GiveInventory("Rocket Launcher", 1);
-                    GiveInventory("RocketAmmo", cond(dmextraammo, 2 * 5 / 2, 2));
+                    GiveInventory("RocketAmmo", cond(dmextraammo, 2 / tossedammo * 5 / 2, 2 / tossedammo));
                     result = 1;
-                } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") / tosseddiv && (dropped >= 1 || startmode != 0 || !weaponstay)) {
-                    GiveInventory("RocketAmmo", 2);
+                } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                    GiveInventory("RocketAmmo", 2 / tossedammo);
                     result = 1;
                 }
 
@@ -5381,10 +5387,10 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (!CheckInventory("Rocket Launcher"))
                 {
                     GiveInventory("Rocket Launcher", 1);
-                    GiveInventory("RocketAmmo", cond(dmextraammo, 2 * 5 / 2, 2));
+                    GiveInventory("RocketAmmo", cond(dmextraammo, 2 / tossedammo * 5 / 2, 2 / tossedammo));
                     result = 1;
-                } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") / tosseddiv && (dropped >= 1 || startmode != 0 || !weaponstay)) {
-                    GiveInventory("RocketAmmo", 2);
+                } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                    GiveInventory("RocketAmmo", 2 / tossedammo);
                     result = 1;
                 }
 
@@ -5753,14 +5759,36 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 break;
 
               case SLOT_ROCKETLAUNCHER:
-                if (!CheckInventory("Rocket Launcher"))
+                hasweapon = CheckInventory("Rocket Launcher") || CheckInventory("Stronghold_Hellstaff");
+
+                if (loadoutchoice == 0 || completeloadout) // Rocket Launcher
                 {
-                    GiveInventory("Rocket Launcher", 1);
-                    GiveInventory("RocketAmmo", cond(dmextraammo, 2 * 5 / 2, 2));
-                    result = 1;
-                } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") / tosseddiv && (dropped >= 1 || startmode != 0 || !weaponstay)) {
-                    GiveInventory("RocketAmmo", 2);
-                    result = 1;
+                    if (!hasweapon)
+                    {
+                        GiveInventory("Rocket Launcher", 1);
+                        GiveInventory("RocketAmmo", cond(dmextraammo, 2 / tossedammo * 5 / 2, 2 / tossedammo));
+                        result = 1;
+                    } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                        GiveInventory("RocketAmmo", 2 / tossedammo);
+                        result = 1;
+                    }
+
+                    if (startmode <= -1 || startmode >= 2) { GiveInventory("RocketAmmo", GetAmmoCapacity("RocketAmmo")); }
+                }
+
+                if (loadoutchoice == 1 || completeloadout) // Hellstaff
+                {
+                    if (!hasweapon)
+                    {
+                        GiveInventory("Stronghold_Hellstaff", 1);
+                        GiveInventory("RocketAmmo", cond(dmextraammo, 2 / tossedammo * 5 / 2, 2 / tossedammo));
+                        result = 1;
+                    } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                        GiveInventory("RocketAmmo", 2 / tossedammo);
+                        result = 1;
+                    }
+
+                    if (startmode <= -1 || startmode >= 2) { GiveInventory("RocketAmmo", GetAmmoCapacity("RocketAmmo")); }
                 }
 
                 if (!CheckInventory("SamsaraDoomguyStrInStronghold") || startmode != 0)
@@ -6095,10 +6123,10 @@ script "Samsara_GiveCustomSlot" (int slot, int dropped, int startmode)
                 if (!CheckInventory("Rocket Launcher"))
                 {
                     GiveInventory("Rocket Launcher", 1);
-                    GiveInventory("RocketAmmo", cond(dmextraammo, 6 * 5 / 2, 6));
+                    GiveInventory("RocketAmmo", cond(dmextraammo, 6 / tossedammo * 5 / 2, 6 / tossedammo));
                     result = 1;
-                } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") / tosseddiv && (dropped >= 1 || startmode != 0 || !weaponstay)) {
-                    GiveInventory("RocketAmmo", 6);
+                } else if (CheckInventory("RocketAmmo") < GetAmmoCapacity("RocketAmmo") && (dropped >= 1 || startmode != 0 || !weaponstay)) {
+                    GiveInventory("RocketAmmo", 6 / tossedammo);
                     result = 1;
                 }
 
@@ -15102,6 +15130,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
@@ -15290,6 +15319,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
@@ -15478,6 +15508,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
@@ -15667,6 +15698,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", false);
@@ -15855,6 +15887,7 @@ script "SamsaraClientSidePresetSelection" (void)
 		SetCVar("samsara_cl_doomguystr_fallbackranged", false);
 		SetCVar("samsara_cl_doomguystr_slot1", false);
 		SetCVar("samsara_cl_doomguystr_slot2", false);
+		SetCVar("samsara_cl_doomguystr_slot5a", false);
 		SetCVar("samsara_cl_doomguystr_unique2", false);
 		SetCVar("samsara_cl_doomguycom_slot3", false);
 		SetCVar("samsara_cl_chex_fallbackranged", true);
@@ -16320,6 +16353,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
@@ -16777,6 +16811,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
@@ -17234,6 +17269,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
@@ -17692,6 +17728,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);
@@ -18155,6 +18192,7 @@ script "SamsaraServerSidePresetSelection" (void)
 		SetCVar("samsara_doomguystr_fallbackranged", 0);
 		SetCVar("samsara_doomguystr_slot1", 0);
 		SetCVar("samsara_doomguystr_slot2", 0);
+		SetCVar("samsara_doomguystr_slot5a", 0);
 		SetCVar("samsara_doomguystr_unique2", 0);
 		SetCVar("samsara_doomguycom_slot3", 0);
 		SetCVar("samsara_chex_fallbackranged", 0);

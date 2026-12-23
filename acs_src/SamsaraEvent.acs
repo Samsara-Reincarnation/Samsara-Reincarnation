@@ -973,6 +973,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         loadoutPrevValue[pln][SLOT_CHAINGUN] = 0;
                     }
 
+                    if (loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_ROCKETLAUNCHER, 0, pln);
+                        loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] = 0;
+                    }
+
                     if (loadoutPrevValue[pln][SLOT_PLASMARIFLE] != 0)
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_PLASMARIFLE, 0, pln);
@@ -1055,6 +1061,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         SetInventory(" Machine Gun ", 0);
                     }
 
+                    if (CheckInventory("Stronghold_Hellstaff"))
+                    {
+                        if (CheckInventory("DGHasRocketLauncher")) { SetInventory("Rocket Launcher", 1); }
+
+                        if (CheckWeapon("Stronghold_Hellstaff") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot5")) { SetWeapon("Rocket Launcher"); }
+
+                        SetInventory("Stronghold_Hellstaff", 0);
+                    }
+
                     if (CheckInventory(" Incinerator "))
                     {
                         if (CheckInventory("DGHasPlasmaRifle")) { SetInventory("Plasma Rifle", 1); }
@@ -1077,6 +1092,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot1", middle(0, cond(GetCVar("samsara_doomguystr_slot1") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot1") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot1")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutFallbackRanged", middle(0, cond(GetCVar("samsara_doomguystr_fallbackranged") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_fallbackranged") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_fallbackranged")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot2", middle(0, cond(GetCVar("samsara_doomguystr_slot2") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot2") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot2")), 1));
+                    SetInventory("SamsaraDoomStrongholdLoadoutSlot5A", middle(0, cond(GetCVar("samsara_doomguystr_slot5a") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot5a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot5a")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutUnique2", middle(0, cond(GetCVar("samsara_doomguystr_unique2") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_unique2") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_unique2")), 1));
 
                     if (loadoutPrevValue[pln][SLOT_CHAINSAW] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot1"))
@@ -1107,6 +1123,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINGUN, 0, pln);
                         loadoutPrevValue[pln][SLOT_CHAINGUN] = 0;
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot5A"))
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_ROCKETLAUNCHER, CheckInventory("SamsaraDoomStrongholdLoadoutSlot5A"), pln);
+                        loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] = CheckInventory("SamsaraDoomStrongholdLoadoutSlot5A");
                     }
 
                     if (loadoutPrevValue[pln][SLOT_PLASMARIFLE] != 0)
@@ -1234,6 +1256,33 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         SetInventory(" Machine Gun ", 0);
                     }
 
+                    if (CheckInventory("Rocket Launcher") || CheckInventory("Stronghold_Hellstaff"))
+                    {
+                        if (CheckInventory("SamsaraHasAllLoadoutEquipment"))
+                        {
+                            if (CheckInventory("DGStrHasRocketLauncher"))
+                            {
+                                SetInventory("Rocket Launcher", 1);
+                                SetInventory("Stronghold_Hellstaff", 1);
+                            }
+                        } else {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutSlot5A"))
+                            {
+                                if (CheckInventory("DGStrHasRocketLauncher")) { SetInventory("Rocket Launcher", 1); }
+
+                                if (CheckWeapon("Stronghold_Hellstaff") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot5")) { SetWeapon("Rocket Launcher"); }
+
+                                SetInventory("Stronghold_Hellstaff", 0);
+                            } else if (CheckInventory("SamsaraDoomStrongholdLoadoutSlot5A")) {
+                                if (CheckInventory("DGStrHasRocketLauncher")) { SetInventory("Stronghold_Hellstaff", 1); }
+
+                                if (CheckWeapon("Rocket Launcher") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot5")) { SetWeapon("Stronghold_Hellstaff"); }
+
+                                SetInventory("Rocket Launcher", 0);
+                            }
+                        }
+                    }
+
                     if (CheckInventory(" Incinerator "))
                     {
                         if (CheckInventory("DGStrHasPlasmaRifle")) { SetInventory("Plasma Rifle", 1); }
@@ -1261,29 +1310,38 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         if (CheckInventory("SamsaraHasAllLoadoutEquipment"))
                         {
-                            storedammopriname = "Cell", storedammopri = CheckInventory(storedammopriname);
-                            SetInventory("Plasma Repeater", 1);
-                            SetInventory(storedammopriname, storedammopri);
-
-                            storedammopriname = "Cell", storedammopri = CheckInventory(storedammopriname);
-                            SetInventory("Stronghold_DemonSkull", 1);
-                            SetInventory(storedammopriname, storedammopri);
-                        } else {
-                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutUnique2"))
+                            if (CheckInventory("DGStrHasPlasmaRepeater"))
                             {
                                 storedammopriname = "Cell", storedammopri = CheckInventory(storedammopriname);
                                 SetInventory("Plasma Repeater", 1);
                                 SetInventory(storedammopriname, storedammopri);
 
-                                if (CheckWeapon("Stronghold_DemonSkull")) { SetWeapon("Plasma Repeater"); }
-
-                                SetInventory("Stronghold_DemonSkull", 0);
-                            } else if (CheckInventory("SamsaraDoomStrongholdLoadoutUnique2")) {
                                 storedammopriname = "Cell", storedammopri = CheckInventory(storedammopriname);
                                 SetInventory("Stronghold_DemonSkull", 1);
                                 SetInventory(storedammopriname, storedammopri);
+                            }
+                        } else {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutUnique2"))
+                            {
+                                if (CheckInventory("DGStrHasPlasmaRepeater"))
+                                {
+                                    storedammopriname = "Cell", storedammopri = CheckInventory(storedammopriname);
+                                    SetInventory("Plasma Repeater", 1);
+                                    SetInventory(storedammopriname, storedammopri);
+                                }
 
-                                if (CheckWeapon("Plasma Repeater")) { SetWeapon("Stronghold_DemonSkull"); }
+                                if (CheckWeapon("Stronghold_DemonSkull") || CheckInventory("SamsaraAltClassWeaponSwitchHackUnique2")) { SetWeapon("Plasma Repeater"); }
+
+                                SetInventory("Stronghold_DemonSkull", 0);
+                            } else if (CheckInventory("SamsaraDoomStrongholdLoadoutUnique2")) {
+                                if (CheckInventory("DGStrHasPlasmaRepeater"))
+                                {
+                                    storedammopriname = "Cell", storedammopri = CheckInventory(storedammopriname);
+                                    SetInventory("Stronghold_DemonSkull", 1);
+                                    SetInventory(storedammopriname, storedammopri);
+                                }
+
+                                if (CheckWeapon("Plasma Repeater") || CheckInventory("SamsaraAltClassWeaponSwitchHackUnique2")) { SetWeapon("Stronghold_DemonSkull"); }
 
                                 SetInventory("Plasma Repeater", 0);
                             }
@@ -1318,6 +1376,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINGUN, 0, pln);
                         loadoutPrevValue[pln][SLOT_CHAINGUN] = 0;
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_ROCKETLAUNCHER, 0, pln);
+                        loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] = 0;
                     }
 
                     if (loadoutPrevValue[pln][SLOT_PLASMARIFLE] != 0)
@@ -1384,6 +1448,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         SetInventory(" Machine Gun ", 0);
                     }
 
+                    if (CheckInventory("Stronghold_Hellstaff"))
+                    {
+                        if (CheckInventory("DGHasRocketLauncher")) { SetInventory("Rocket Launcher", 1); }
+
+                        if (CheckWeapon("Stronghold_Hellstaff") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot5")) { SetWeapon("Rocket Launcher"); }
+
+                        SetInventory("Stronghold_Hellstaff", 0);
+                    }
+
                     if (CheckInventory(" Incinerator "))
                     {
                         if (CheckInventory("DGHasPlasmaRifle")) { SetInventory("Plasma Rifle", 1); }
@@ -1440,6 +1513,12 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINGUN, CheckInventory("SamsaraDoomOriginalLoadoutSlot4"), pln);
                         loadoutPrevValue[pln][SLOT_CHAINGUN] = CheckInventory("SamsaraDoomOriginalLoadoutSlot4");
+                    }
+
+                    if (loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] != 0)
+                    {
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_ROCKETLAUNCHER, 0, pln);
+                        loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] = 0;
                     }
 
                     if (loadoutPrevValue[pln][SLOT_PLASMARIFLE] != CheckInventory("SamsaraDoomOriginalLoadoutSlot6"))
@@ -1550,6 +1629,15 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                                 SetInventory(" Chaingun ", 0);
                             }
                         }
+                    }
+
+                    if (CheckInventory("Stronghold_Hellstaff"))
+                    {
+                        if (CheckInventory("DGHasRocketLauncher")) { SetInventory("Rocket Launcher", 1); }
+
+                        if (CheckWeapon("Stronghold_Hellstaff") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot5")) { SetWeapon("Rocket Launcher"); }
+
+                        SetInventory("Stronghold_Hellstaff", 0);
                     }
 
                     if (CheckInventory("Plasma Rifle") || CheckInventory(" Incinerator "))
