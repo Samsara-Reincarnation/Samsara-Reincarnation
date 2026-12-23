@@ -1139,6 +1139,134 @@ actor SamsaraDoomguyStrVorpalBladeAttackHandler : Trigger
     }
 }
 
+actor SamsaraDoomguyStrBladePuff1
+{
+    Radius 0
+    Height 1
+    DamageType "DoomDamageType"
+    RenderStyle "Translucent"
+    Alpha 0.5
+    +NOBLOCKMAP
+    +NOGRAVITY
+    +NOTIMEFREEZE
+    +PUFFONACTORS
+    +PUFFGETSOWNER
+    States
+    {
+      Spawn:
+        VFX2 A 0
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhit")
+        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
+      SpawnFinish:
+        VFX2 A 3 A_ChangeFlag("NOTIMEFREEZE",false)
+        VFX2 BCDE 3
+        stop
+
+      Crash:
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblwal")
+        goto SpawnFinish
+    }
+}
+
+actor SamsaraDoomguyStrBladePuff1Coop : SamsaraDoomguyStrBladePuff1 { +MTHRUSPECIES }
+
+actor SamsaraDoomguyStrBladePuff2 : SamsaraDoomguyStrBladePuff1
+{
+    RenderStyle "Add"
+    Alpha 0.85
+    States
+    {
+      Spawn:
+        VFX3 A 0 Bright
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhi2")
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrVorpalBladeHealthGiver1",1,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
+      SpawnFinish:
+        VFX3 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        VFX3 BCDEFGHIJ 3 Bright
+        stop
+
+      Crash:
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblwa2")
+      CrashFinish:
+        VFX1 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        VFX1 BCDEFG 3 Bright
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrBladePuff2Coop : SamsaraDoomguyStrBladePuff2 { +MTHRUSPECIES }
+
+actor SamsaraDoomguyStrVorpalBladeHealthGiver1 : Trigger
+{
+    States
+    {
+      Pickup:
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 5)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrBladePuff3 : SamsaraDoomguyStrBladePuff2
+{
+    States
+    {
+      Spawn:
+        VFX6 A 0 Bright
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhi3")
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrVorpalBladeHealthGiver2",1,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
+      SpawnFinish:
+        VFX6 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        VFX6 BCDE 3 Bright
+        stop
+
+      Crash:
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblwa2")
+      CrashFinish:
+        VFX5 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        VFX5 BCDEFG 3 Bright
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrBladePuff3Coop : SamsaraDoomguyStrBladePuff3 { +MTHRUSPECIES }
+
+actor SamsaraDoomguyStrVorpalBladeHealthGiver2 : Trigger
+{
+    States
+    {
+      Pickup:
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 25)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrBladePuff4 : SamsaraDoomguyStrBladePuff3
+{
+    States
+    {
+      Spawn:
+        VFX6 A 0 Bright
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhi3")
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrVorpalBladeHealthGiver3",1,AAPTR_TARGET)
+        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
+        goto SpawnFinish
+    }
+}
+
+actor SamsaraDoomguyStrBladePuff4Coop : SamsaraDoomguyStrBladePuff4 { +MTHRUSPECIES }
+
+actor SamsaraDoomguyStrVorpalBladeHealthGiver3 : Trigger
+{
+    States
+    {
+      Pickup:
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 50)
+        stop
+    }
+}
+
 actor SamsaraDoomguyStrBladeSlash
 {
     Projectile
@@ -1206,134 +1334,6 @@ actor SamsaraDoomguyStrSlashTrail
         TNT1 A 1
         VFX4 A 2 Bright A_FadeOut(0.1)
         wait
-    }
-}
-
-actor SamsaraDoomguyStrBladePuff1
-{
-    Radius 0
-    Height 1
-    DamageType "DoomDamageType"
-    RenderStyle "Translucent"
-    Alpha 0.5
-    +NOBLOCKMAP
-    +NOGRAVITY
-    +NOTIMEFREEZE
-    +PUFFONACTORS
-    +PUFFGETSOWNER
-    States
-    {
-      Spawn:
-        VFX2 A 0
-        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhit")
-        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
-      SpawnFinish:
-        VFX2 A 3 A_ChangeFlag("NOTIMEFREEZE",false)
-        VFX2 BCDE 3
-        stop
-
-      Crash:
-        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblwal")
-        goto SpawnFinish
-    }
-}
-
-actor SamsaraDoomguyStrBladePuff1Coop : SamsaraDoomguyStrBladePuff1 { +MTHRUSPECIES }
-
-actor SamsaraDoomguyStrBladePuff2 : SamsaraDoomguyStrBladePuff1
-{
-    RenderStyle "Add"
-    Alpha 0.85
-    States
-    {
-      Spawn:
-        VFX3 A 0 Bright
-        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhi2")
-        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrVorpalBladeHealthGiver1",1,AAPTR_TARGET)
-        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
-      SpawnFinish:
-        VFX3 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
-        VFX3 BCDEFGHIJ 3 Bright
-        stop
-
-      Crash:
-        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblwa2")
-      CrashFinish:
-        VFX1 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
-        VFX1 BCDEFG 3 Bright
-        stop
-    }
-}
-
-actor SamsaraDoomguyStrBladePuff2Coop : SamsaraDoomguyStrBladePuff2 { +MTHRUSPECIES }
-
-actor SamsaraDoomguyStrBladePuff3 : SamsaraDoomguyStrBladePuff2
-{
-    States
-    {
-      Spawn:
-        VFX6 A 0 Bright
-        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhi3")
-        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrVorpalBladeHealthGiver2",1,AAPTR_TARGET)
-        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
-      SpawnFinish:
-        VFX6 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
-        VFX6 BCDE 3 Bright
-        stop
-
-      Crash:
-        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblwa2")
-      CrashFinish:
-        VFX5 A 3 Bright A_ChangeFlag("NOTIMEFREEZE",false)
-        VFX5 BCDEFG 3 Bright
-        stop
-    }
-}
-
-actor SamsaraDoomguyStrBladePuff3Coop : SamsaraDoomguyStrBladePuff3 { +MTHRUSPECIES }
-
-actor SamsaraDoomguyStrBladePuff4 : SamsaraDoomguyStrBladePuff3
-{
-    States
-    {
-      Spawn:
-        VFX6 A 0 Bright
-        TNT1 A 0 A_PlaySound("doomguy/stronghold/vblhi3")
-        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrVorpalBladeHealthGiver3",1,AAPTR_TARGET)
-        TNT1 A 0 A_GiveInventory("DoomguyStrBladeCharge",10,AAPTR_TARGET)
-        goto SpawnFinish
-    }
-}
-
-actor SamsaraDoomguyStrBladePuff4Coop : SamsaraDoomguyStrBladePuff4 { +MTHRUSPECIES }
-
-actor SamsaraDoomguyStrVorpalBladeHealthGiver1 : Trigger
-{
-    States
-    {
-      Pickup:
-        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 5)
-        stop
-    }
-}
-
-actor SamsaraDoomguyStrVorpalBladeHealthGiver2 : Trigger
-{
-    States
-    {
-      Pickup:
-        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 25)
-        stop
-    }
-}
-
-actor SamsaraDoomguyStrVorpalBladeHealthGiver3 : Trigger
-{
-    States
-    {
-      Pickup:
-        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 50)
-        stop
     }
 }
 

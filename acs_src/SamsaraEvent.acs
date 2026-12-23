@@ -1052,13 +1052,14 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         }
                     }
 
-                    if (CheckInventory(" Machine Gun "))
+                    if (CheckInventory(" Machine Gun ") || CheckInventory("Stronghold_SoulLeech"))
                     {
                         if (CheckInventory("DGHasChaingun")) { SetInventory(" Chaingun ", 1); }
 
-                        if (CheckWeapon(" Machine Gun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
+                        if (CheckWeapon(" Machine Gun ") || CheckWeapon("Stronghold_SoulLeech") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
 
                         SetInventory(" Machine Gun ", 0);
+                        SetInventory("Stronghold_SoulLeech", 0);
                     }
 
                     if (CheckInventory("Stronghold_Hellstaff"))
@@ -1084,7 +1085,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     {
                         if (CheckInventory("DGHasBFG9000")) { SetInventory("B.F.G. 9000", 1); }
 
-                        if (CheckWeapon("B.F.G. 2704") || CheckWeapon("Calamity Blade") || CheckInventory("Stronghold_SoulReaver") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot7")) { SetWeapon("B.F.G. 9000"); }
+                        if (CheckWeapon("B.F.G. 2704") || CheckWeapon("Calamity Blade") || CheckWeapon("Stronghold_SoulReaver") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot7")) { SetWeapon("B.F.G. 9000"); }
 
                         SetInventory("B.F.G. 2704", 0);
                         SetInventory("Calamity Blade", 0);
@@ -1094,6 +1095,7 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot1", middle(0, cond(GetCVar("samsara_doomguystr_slot1") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot1") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot1")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutFallbackRanged", middle(0, cond(GetCVar("samsara_doomguystr_fallbackranged") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_fallbackranged") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_fallbackranged")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot2", middle(0, cond(GetCVar("samsara_doomguystr_slot2") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot2") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot2")), 1));
+                    SetInventory("SamsaraDoomStrongholdLoadoutSlot4A", middle(0, cond(GetCVar("samsara_doomguystr_slot4a") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot4a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot4a")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot5A", middle(0, cond(GetCVar("samsara_doomguystr_slot5a") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot5a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot5a")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot6A", middle(0, cond(GetCVar("samsara_doomguystr_slot6a") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot6a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot6a")), 1));
                     SetInventory("SamsaraDoomStrongholdLoadoutSlot7A", middle(0, cond(GetCVar("samsara_doomguystr_slot7a") > 0 && !CheckInventory("SamsaraHasAllLoadoutEquipment"), GetCVar("samsara_doomguystr_slot7a") - 1, GetUserCVar(pln, "samsara_cl_doomguystr_slot7a")), 1));
@@ -1123,10 +1125,10 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         loadoutPrevValue[pln][SLOT_SUPERSHOTGUN] = 0;
                     }
 
-                    if (loadoutPrevValue[pln][SLOT_CHAINGUN] != 0)
+                    if (loadoutPrevValue[pln][SLOT_CHAINGUN] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A"))
                     {
-                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINGUN, 0, pln);
-                        loadoutPrevValue[pln][SLOT_CHAINGUN] = 0;
+                        ACS_NamedExecuteAlways("SAMSARA_CLIENT_CLASSLOADOUT", 0, SLOT_CHAINGUN, CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A"), pln);
+                        loadoutPrevValue[pln][SLOT_CHAINGUN] = CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A");
                     }
 
                     if (loadoutPrevValue[pln][SLOT_ROCKETLAUNCHER] != CheckInventory("SamsaraDoomStrongholdLoadoutSlot5A"))
@@ -1253,11 +1255,46 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
 
                     if (CheckInventory(" Machine Gun "))
                     {
-                        if (CheckInventory("DGStrHasChaingun")) { SetInventory(" Chaingun ", 1); }
+                        if (CheckInventory("DGStrHasChaingun"))
+                        {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory(" Chaingun ", 1); }
+                            if (CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory("Stronghold_SoulLeech", 1); }
+                        }
 
-                        if (CheckWeapon(" Machine Gun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
+                        if (CheckWeapon(" Machine Gun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4"))
+                        {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A")) { SetWeapon(" Chaingun "); }
+                            else if (CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A")) { SetWeapon("Stronghold_SoulLeech"); }
+                        }
 
                         SetInventory(" Machine Gun ", 0);
+                    }
+
+                    if (CheckInventory(" Chaingun ") || CheckInventory("Stronghold_SoulLeech"))
+                    {
+                        if (CheckInventory("SamsaraHasAllLoadoutEquipment"))
+                        {
+                            if (CheckInventory("DGStrHasChaingun"))
+                            {
+                                SetInventory(" Chaingun ", 1);
+                                SetInventory("Stronghold_SoulLeech", 1);
+                            }
+                        } else {
+                            if (!CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A"))
+                            {
+                                if (CheckInventory("DGStrHasChaingun")) { SetInventory(" Chaingun ", 1); }
+
+                                if (CheckWeapon("Stronghold_SoulLeech") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
+
+                                SetInventory("Stronghold_SoulLeech", 0);
+                            } else if (CheckInventory("SamsaraDoomStrongholdLoadoutSlot4A")) {
+                                if (CheckInventory("DGStrHasChaingun")) { SetInventory("Stronghold_SoulLeech", 1); }
+
+                                if (CheckWeapon(" Chaingun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon("Stronghold_SoulLeech"); }
+
+                                SetInventory(" Chaingun ", 0);
+                            }
+                        }
                     }
 
                     if (CheckInventory("Rocket Launcher") || CheckInventory("Stronghold_Hellstaff"))
@@ -1509,13 +1546,14 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         SetInventory("ComplexDoom_AssaultShotgun", 0);
                     }
 
-                    if (CheckInventory(" Machine Gun "))
+                    if (CheckInventory(" Machine Gun ") || CheckInventory("Stronghold_SoulLeech"))
                     {
                         if (CheckInventory("DGHasChaingun")) { SetInventory(" Chaingun ", 1); }
 
-                        if (CheckWeapon(" Machine Gun ") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
+                        if (CheckWeapon(" Machine Gun ") || CheckWeapon("Stronghold_SoulLeech") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4")) { SetWeapon(" Chaingun "); }
 
                         SetInventory(" Machine Gun ", 0);
+                        SetInventory("Stronghold_SoulLeech", 0);
                     }
 
                     if (CheckInventory("Stronghold_Hellstaff"))
@@ -1674,6 +1712,23 @@ script "SamsaraSpawn" (int respawning) //624 -- SAMSARA_SPAWN
                         if (CheckWeapon("ComplexDoom_AssaultShotgun") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot3")) { SetWeapon("Super Shotgun"); }
 
                         SetInventory("ComplexDoom_AssaultShotgun", 0);
+                    }
+
+                    if (CheckInventory("Stronghold_SoulLeech"))
+                    {
+                        if (CheckInventory("DGHasChaingun"))
+                        {
+                            if (!CheckInventory("SamsaraDoomOriginalLoadoutSlot4") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory(" Chaingun ", 1); }
+                            if (CheckInventory("SamsaraDoomOriginalLoadoutSlot4") || CheckInventory("SamsaraHasAllLoadoutEquipment")) { SetInventory(" Machine Gun ", 1); }
+                        }
+
+                        if (CheckWeapon("Stronghold_SoulLeech") || CheckInventory("SamsaraAltClassWeaponSwitchHackSlot4"))
+                        {
+                            if (!CheckInventory("SamsaraDoomOriginalLoadoutSlot4")) { SetWeapon(" Chaingun "); }
+                            else if (CheckInventory("SamsaraDoomOriginalLoadoutSlot4")) { SetWeapon(" Machine Gun "); }
+                        }
+
+                        SetInventory("Stronghold_SoulLeech", 0);
                     }
 
                     if (CheckInventory(" Chaingun ") || CheckInventory(" Machine Gun "))

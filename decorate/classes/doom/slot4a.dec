@@ -3,6 +3,7 @@
 actor DGHasChaingun : Boolean {}
 actor DGStrHasChaingun : Boolean {}
 actor SamsaraDoomOriginalLoadoutSlot4 : Counter {}
+actor SamsaraDoomStrongholdLoadoutSlot4A : Counter {}
 
 // Chaingun
 
@@ -12,502 +13,502 @@ actor SamsaraDoomguyStrChaingunPoweredAttackAmount : Counter { Inventory.MaxAmou
 
 actor " Chaingun " : Weapon
 {
-	Weapon.SelectionOrder 700
-	Weapon.AmmoUse 1
-	Weapon.AmmoGive 0
-	Weapon.AmmoType "Clip"
-	Weapon.SlotNumber 4
-	Tag "Chaingun"
-	Inventory.PickupMessage "You got the Chaingun!"
-	//+ALT_USES_BOTH
-	+AMMO_OPTIONAL
-	+UNDROPPABLE
-	+NOALERT
-	Obituary "$SAMSARA_DOOMGUY_OB_SLOT4"
-	Inventory.RestrictedTo "DoomguyPlayer"
-	States
-	{
-	Spawn:
-		WCGN A -1
-		stop
+    Weapon.SelectionOrder 700
+    Weapon.AmmoUse 1
+    Weapon.AmmoGive 0
+    Weapon.AmmoType "Clip"
+    Weapon.SlotNumber 4
+    Tag "Chaingun"
+    Inventory.PickupMessage "You got the Chaingun!"
+    //+ALT_USES_BOTH
+    +AMMO_OPTIONAL
+    +UNDROPPABLE
+    +NOALERT
+    Obituary "$SAMSARA_DOOMGUY_OB_SLOT4"
+    Inventory.RestrictedTo "DoomguyPlayer"
+    States
+    {
+    Spawn:
+        WCGN A -1
+        stop
 
-	// Original
-	Ready:
-		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunFiringSoundCheck")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"ReadyCom")
-	ReadyActual:
-		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunFiringSoundCheck")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"ReadyActualCom")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"ReadyActualStr")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"ReadyActual64")
-		DCHG A 1 A_WeaponReady
-		loop
+    // Original
+    Ready:
+        TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunFiringSoundCheck")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"ReadyCom")
+    ReadyActual:
+        TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunFiringSoundCheck")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"ReadyActualCom")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"ReadyActualStr")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"ReadyActual64")
+        DCHG A 1 A_WeaponReady
+        loop
 
-	Deselect:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectCom")
-	DeselectActual:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectActualCom")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"DeselectActualStr")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"DeselectActual64")
-		DCHG A 1 A_Lower
-		loop
+    Deselect:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectCom")
+    DeselectActual:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"DeselectActualCom")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"DeselectActualStr")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"DeselectActual64")
+        DCHG A 1 A_Lower
+        loop
 
-	Select:
-		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunFiringSoundCheck")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"SelectCom")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"SelectStr")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Select64")
-		DCHG A 1 A_Raise
-		loop
+    Select:
+        TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunFiringSoundCheck")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"SelectCom")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"SelectStr")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Select64")
+        DCHG A 1 A_Raise
+        loop
 
-	Fire:
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"FireCom")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+    Fire:
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"FireCom")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
         goto Nothing
-		TNT1 A 0 A_AlertMonsters
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"FireStr")
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Fire64")
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireSmooth")
-	FireVanilla:
-		TNT1 A 0 A_GunFlash
-		DCHG A 4 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireVanilla2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireVanilla2Attack")
-		goto FireVanilla2
+        TNT1 A 0 A_AlertMonsters
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"FireStr")
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,"Fire64")
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireSmooth")
+    FireVanilla:
+        TNT1 A 0 A_GunFlash
+        DCHG A 4 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireVanilla2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireVanilla2Attack")
+        goto FireVanilla2
 
-	FireVanilla2Attack:
-		TNT1 A 0 A_GunFlash("Flash2")
-	FireVanilla2:
-		DCHG B 4 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
-	FireFinish:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+    FireVanilla2Attack:
+        TNT1 A 0 A_GunFlash("Flash2")
+    FireVanilla2:
+        DCHG B 4 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
+    FireFinish:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
         goto Nothing
-		TNT1 A 0 A_ReFire
-		goto ReadyActual
+        TNT1 A 0 A_ReFire
+        goto ReadyActual
 
-	FireSmooth:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage")
-		TNT1 A 0 A_GunFlash("FlashSmooth")
-		PKCG A 1 offset(0,38) A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
-		PKCG BCD 1
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireSmooth2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireSmooth2Attack")
-		goto FireSmooth2
+    FireSmooth:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage")
+        TNT1 A 0 A_GunFlash("FlashSmooth")
+        PKCG A 1 offset(0,38) A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
+        PKCG BCD 1
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireSmooth2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireSmooth2Attack")
+        goto FireSmooth2
 
-	FireSmoothRage:
-		TNT1 A 0 A_GunFlash("FlashSmoothRage")
-		PKCG A 1 offset(0,38) A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
-		PKCG C 1
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireSmooth2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireSmooth2Attack")
-		goto FireSmoothRage2
+    FireSmoothRage:
+        TNT1 A 0 A_GunFlash("FlashSmoothRage")
+        PKCG A 1 offset(0,38) A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
+        PKCG C 1
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireSmooth2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireSmooth2Attack")
+        goto FireSmoothRage2
 
-	FireSmooth2Attack:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage2Attack")
-		TNT1 A 0 A_GunFlash("FlashSmooth2")
-	FireSmooth2:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
-		PKCG A 1 offset(0,38)
-		PKCG BCD 1
-		goto FireFinishSmoosh
-	FireFinishSmoosh:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+    FireSmooth2Attack:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasDoubleFiringSpeed",1,"FireSmoothRage2Attack")
+        TNT1 A 0 A_GunFlash("FlashSmooth2")
+    FireSmooth2:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
+        PKCG A 1 offset(0,38)
+        PKCG BCD 1
+        goto FireFinishSmoosh
+    FireFinishSmoosh:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
         goto Nothing
-		TNT1 A 0 A_ReFire
-		PKCG A 1 A_WeaponReady
-		PKCG B 2 A_WeaponReady
-		PKCG CD 3 A_weaponReady
-		goto ReadyActual
+        TNT1 A 0 A_ReFire
+        PKCG A 1 A_WeaponReady
+        PKCG B 2 A_WeaponReady
+        PKCG CD 3 A_weaponReady
+        goto ReadyActual
 
-	FireSmoothRage2Attack:
-		TNT1 A 0 A_GunFlash("FlashSmoothRage2")
-	FireSmoothRage2:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
-		PKCG B 1 offset(0,38)
-		PKCG D 1
-		goto FireFinish
+    FireSmoothRage2Attack:
+        TNT1 A 0 A_GunFlash("FlashSmoothRage2")
+    FireSmoothRage2:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyChaingunAttackHandler")
+        PKCG B 1 offset(0,38)
+        PKCG D 1
+        goto FireFinish
 
-	Flash:
-		DCHF A 4 Bright A_Light1
-		goto LightDone
+    Flash:
+        DCHF A 4 Bright A_Light1
+        goto LightDone
 
-	Flash2:
-		DCHF B 4 Bright A_Light2
-		goto LightDone
-		
-	FlashSmooth:
-		PKCF A 1 Bright A_Light2
-		PKCF B 1 Bright A_Light1
-		goto LightDone
+    Flash2:
+        DCHF B 4 Bright A_Light2
+        goto LightDone
 
-	FlashSmoothRage:
-		PKCF A 1 Bright A_Light2
-		PKCF B 0 Bright A_Light1
-		goto LightDone
+    FlashSmooth:
+        PKCF A 1 Bright A_Light2
+        PKCF B 1 Bright A_Light1
+        goto LightDone
 
-	FlashSmooth2:
-		PKCF C 1 Bright A_Light2
-		PKCF D 1 Bright A_Light1
-		goto LightDone
+    FlashSmoothRage:
+        PKCF A 1 Bright A_Light2
+        PKCF B 0 Bright A_Light1
+        goto LightDone
 
-	FlashSmoothRage2:
-		PKCF C 1 Bright A_Light2
-		PKCF D 0 Bright A_Light1
-		goto LightDone
+    FlashSmooth2:
+        PKCF C 1 Bright A_Light2
+        PKCF D 1 Bright A_Light1
+        goto LightDone
 
-	// Doom 64 (fires slightly faster and has recoil visual)
-	ReadyActual64:
-		64CG A 1 A_WeaponReady
-		goto ReadyActual
+    FlashSmoothRage2:
+        PKCF C 1 Bright A_Light2
+        PKCF D 0 Bright A_Light1
+        goto LightDone
 
-	DeselectActual64:
-		64CG A 1 A_Lower
-		goto DeselectActual
+    // Doom 64 (fires slightly faster and has recoil visual)
+    ReadyActual64:
+        64CG A 1 A_WeaponReady
+        goto ReadyActual
 
-	Select64:
-		64CG A 1 A_Raise
-		goto Select
+    DeselectActual64:
+        64CG A 1 A_Lower
+        goto DeselectActual
 
-	Fire64:
-		TNT1 A 0 A_GunFlash("Flash64")
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"Fire64Smooth")
-	Fire64Vanilla:
-		64CG A 4 offset(-2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Vanilla2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Vanilla2Attack")
-		goto Fire64Vanilla2
+    Select64:
+        64CG A 1 A_Raise
+        goto Select
 
-	Fire64Vanilla2Attack:
-		TNT1 A 0 A_GunFlash("Flash64_2")
-	Fire64Vanilla2:
-		64CG C 3 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		goto Fire64Finish
-		
-	Fire64Finish:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+    Fire64:
+        TNT1 A 0 A_GunFlash("Flash64")
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"Fire64Smooth")
+    Fire64Vanilla:
+        64CG A 4 offset(-2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Vanilla2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Vanilla2Attack")
+        goto Fire64Vanilla2
+
+    Fire64Vanilla2Attack:
+        TNT1 A 0 A_GunFlash("Flash64_2")
+    Fire64Vanilla2:
+        64CG C 3 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        goto Fire64Finish
+
+    Fire64Finish:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
         goto Nothing
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,2)
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",1,2)
-		TNT1 A 0 A_ReFire
-		goto ReadyActual
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,2)
-		TNT1 A 0 A_ReFire("Fire64Vanilla3Attack")
-		goto ReadyActual
-		TNT1 A 0 A_ReFire("Fire64Smooth3Attack")
-		goto ReadyActual
-	
-	Fire64Vanilla3Attack:
-		TNT1 A 0 A_GunFlash("Flash64")
-	Fire64Vanilla3:
-		64CG A 4 offset(2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Vanilla4Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Vanilla4Attack")
-		goto Fire64Vanilla4
-		
-	Fire64Vanilla4Attack:
-		TNT1 A 0 A_GunFlash("Flash64_2")
-	Fire64Vanilla4:
-		64CG C 3 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		goto FireFinish
+        TNT1 A 0 A_ReFire
+        goto ReadyActual
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,2)
+        TNT1 A 0 A_ReFire("Fire64Vanilla3Attack")
+        goto ReadyActual
+        TNT1 A 0 A_ReFire("Fire64Smooth3Attack")
+        goto ReadyActual
 
-	Fire64Smooth:
-		64CG A 2 offset(-2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		64CG B 2 offset(-1, 34)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Smooth2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Smooth2Attack")
-		goto Fire64Smooth2
+    Fire64Vanilla3Attack:
+        TNT1 A 0 A_GunFlash("Flash64")
+    Fire64Vanilla3:
+        64CG A 4 offset(2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Vanilla4Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Vanilla4Attack")
+        goto Fire64Vanilla4
 
-	Fire64Smooth2Attack:
-		TNT1 A 0 A_GunFlash("Flash64_2")
-	Fire64Smooth2:
-		64CG C 2 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		64CG D 1 offset(1, 34)
-		goto Fire64Finish
+    Fire64Vanilla4Attack:
+        TNT1 A 0 A_GunFlash("Flash64_2")
+    Fire64Vanilla4:
+        64CG C 3 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        goto FireFinish
 
-	Fire64Smooth3Attack:
-		TNT1 A 0 A_GunFlash("Flash64")
-	Fire64Smooth3:
-		64CG A 2 offset(2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		64CG B 2 offset(1, 34)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Smooth4Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Smooth4Attack")
-		goto Fire64Smooth4
-		
-	Fire64Smooth4Attack:
-		TNT1 A 0 A_GunFlash("Flash64_2")
-	Fire64Smooth4:
-		64CG C 2 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
-		64CG D 1 offset(-1, 34)
-		goto FireFinish
+    Fire64Smooth:
+        64CG A 2 offset(-2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        64CG B 2 offset(-1, 34)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Smooth2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Smooth2Attack")
+        goto Fire64Smooth2
 
-	Flash64:
-		64CM A 3 Bright A_Light1
-		goto LightDone
+    Fire64Smooth2Attack:
+        TNT1 A 0 A_GunFlash("Flash64_2")
+    Fire64Smooth2:
+        64CG C 2 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        64CG D 1 offset(1, 34)
+        goto Fire64Finish
 
-	Flash64_2:
-		64CM B 2 Bright A_Light2
-		goto LightDone
+    Fire64Smooth3Attack:
+        TNT1 A 0 A_GunFlash("Flash64")
+    Fire64Smooth3:
+        64CG A 2 offset(2, 35) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        64CG B 2 offset(1, 34)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"Fire64Smooth4Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"Fire64Smooth4Attack")
+        goto Fire64Smooth4
 
-	// Stronghold
-	// Unpowered
-	ReadyActualStr:
-		//TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"ReadyActualStrPowered")
-		//TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"ReadyActualStrPowered")
-		DCHG H 1 A_WeaponReady
-		goto ReadyActual
+    Fire64Smooth4Attack:
+        TNT1 A 0 A_GunFlash("Flash64_2")
+    Fire64Smooth4:
+        64CG C 2 offset(0, 33) A_GiveInventory("SamsaraDoomguy64ChaingunAttackHandler")
+        64CG D 1 offset(-1, 34)
+        goto FireFinish
 
-	DeselectActualStr:
-		TNT1 A 0 A_Lower
-		DCHG H 1 A_Lower
-		goto DeselectActual
+    Flash64:
+        64CM A 3 Bright A_Light1
+        goto LightDone
 
-	SelectStr:
-		TNT1 A 0 A_Raise
-		DCHG H 1 A_Raise
-		goto Select
+    Flash64_2:
+        64CM B 2 Bright A_Light2
+        goto LightDone
 
-	FireStr:
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"FireStrPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"FireStrPowered")
-		TNT1 A 0 A_JumpIfInventory("SamsaraImprovedBalance",1,"FireStrImproved")
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireStrSmooth")
-	FireStrVanilla:
-		TNT1 A 0 A_GunFlash("FlashStr")
-		DCHG J 2 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG K 2 offset(0,32) Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackVanilla")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackVanilla")
-		goto FireStr2Vanilla
+    // Stronghold
+    // Unpowered
+    ReadyActualStr:
+        //TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"ReadyActualStrPowered")
+        //TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"ReadyActualStrPowered")
+        DCHG H 1 A_WeaponReady
+        goto ReadyActual
 
-	FireStr2AttackVanilla:
-		TNT1 A 0 A_GunFlash("FlashStr")
-	FireStr2Vanilla:
-		DCHG L 2 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG M 2 offset(0,32) Bright
-	FireStrFinish:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+    DeselectActualStr:
+        TNT1 A 0 A_Lower
+        DCHG H 1 A_Lower
+        goto DeselectActual
+
+    SelectStr:
+        TNT1 A 0 A_Raise
+        DCHG H 1 A_Raise
+        goto Select
+
+    FireStr:
+        TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"FireStrPowered")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"FireStrPowered")
+        TNT1 A 0 A_JumpIfInventory("SamsaraImprovedBalance",1,"FireStrImproved")
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireStrSmooth")
+    FireStrVanilla:
+        TNT1 A 0 A_GunFlash("FlashStr")
+        DCHG J 2 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG K 2 offset(0,32) Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackVanilla")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackVanilla")
+        goto FireStr2Vanilla
+
+    FireStr2AttackVanilla:
+        TNT1 A 0 A_GunFlash("FlashStr")
+    FireStr2Vanilla:
+        DCHG L 2 offset(0,32) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG M 2 offset(0,32) Bright
+    FireStrFinish:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
         goto Nothing
-		TNT1 A 0 A_ReFire
+        TNT1 A 0 A_ReFire
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringEndSoundPlayer")
-		goto ReadyActual
+        goto ReadyActual
 
-	FireStrSmooth:
-		TNT1 A 0 A_GunFlash("FlashStr")
-		DCHG J 1 offset(0,38) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG P 1 offset(0,36) Bright
-		DCHG K 1 offset(0,34) Bright
-		DCHG Q 1 offset(0,32) Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackSmooth")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackSmooth")
-		goto FireStr2Smooth
+    FireStrSmooth:
+        TNT1 A 0 A_GunFlash("FlashStr")
+        DCHG J 1 offset(0,38) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG P 1 offset(0,36) Bright
+        DCHG K 1 offset(0,34) Bright
+        DCHG Q 1 offset(0,32) Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackSmooth")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackSmooth")
+        goto FireStr2Smooth
 
-	FireStr2AttackSmooth:
-		TNT1 A 0 A_GunFlash("FlashStr")
-	FireStr2Smooth:
-		DCHG J 1 offset(0,38) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG P 1 offset(0,36) Bright
-		DCHG K 1 offset(0,34) Bright
-		DCHG Q 1 offset(0,32) Bright
-		goto FireStrFinish
+    FireStr2AttackSmooth:
+        TNT1 A 0 A_GunFlash("FlashStr")
+    FireStr2Smooth:
+        DCHG J 1 offset(0,38) Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG P 1 offset(0,36) Bright
+        DCHG K 1 offset(0,34) Bright
+        DCHG Q 1 offset(0,32) Bright
+        goto FireStrFinish
 
-	FlashStr:
-		TNT1 A 2 Bright A_Light1
-		TNT1 A 2 Bright A_Light2
-		goto LightDone
+    FlashStr:
+        TNT1 A 2 Bright A_Light1
+        TNT1 A 2 Bright A_Light2
+        goto LightDone
 
-	FireStrImproved:
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireStrImprovedSmooth")
-		TNT1 A 0 A_GunFlash("FlashStrImproved")
-		DCHG J 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG K 1 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackImproved")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackImproved")
-		goto FireStr2Improved
+    FireStrImproved:
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireStrImprovedSmooth")
+        TNT1 A 0 A_GunFlash("FlashStrImproved")
+        DCHG J 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG K 1 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackImproved")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackImproved")
+        goto FireStr2Improved
 
-	FireStr2AttackImproved:
-		TNT1 A 0 A_GunFlash("FlashStrImproved")
-	FireStr2Improved:
-		DCHG L 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG M 1 Bright
-		goto FireStrFinish
-		
-	FireStrImprovedSmooth:
-		TNT1 A 0 A_GunFlash("FlashStrImproved")
-		DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG P 1 Bright offset(0,35)
-		DCHG K 1 Bright offset(0,32)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackImprovedSmooth")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackImprovedSmooth")
-		goto FireStr2ImprovedSmooth
+    FireStr2AttackImproved:
+        TNT1 A 0 A_GunFlash("FlashStrImproved")
+    FireStr2Improved:
+        DCHG L 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG M 1 Bright
+        goto FireStrFinish
 
-	FireStr2AttackImprovedSmooth:
-		TNT1 A 0 A_GunFlash("FlashStrImproved")
-	FireStr2ImprovedSmooth:
-		DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
-		DCHG P 1 Bright offset(0,35)
-		DCHG K 1 Bright offset(0,32)
-		goto FireStrFinish
+    FireStrImprovedSmooth:
+        TNT1 A 0 A_GunFlash("FlashStrImproved")
+        DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG P 1 Bright offset(0,35)
+        DCHG K 1 Bright offset(0,32)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStr2AttackImprovedSmooth")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStr2AttackImprovedSmooth")
+        goto FireStr2ImprovedSmooth
 
-	FlashStrImproved:
-		TNT1 A 2 Bright A_Light1
-		TNT1 A 1 Bright A_Light2
-		goto LightDone
+    FireStr2AttackImprovedSmooth:
+        TNT1 A 0 A_GunFlash("FlashStrImproved")
+    FireStr2ImprovedSmooth:
+        DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunAttackHandler")
+        DCHG P 1 Bright offset(0,35)
+        DCHG K 1 Bright offset(0,32)
+        goto FireStrFinish
 
-	// Powered
+    FlashStrImproved:
+        TNT1 A 2 Bright A_Light1
+        TNT1 A 1 Bright A_Light2
+        goto LightDone
+
+    // Powered
 /*
-	ReadyActualStrPowered:
-		DCHG H 1 A_WeaponReady
-		goto ReadyActual
+    ReadyActualStrPowered:
+        DCHG H 1 A_WeaponReady
+        goto ReadyActual
 */
 
-	FireStrPowered:
-		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount") // reset
-	FireStrPoweredLoop:
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireStrPoweredLoopSmooth")
-	FireStrPoweredLoopVanilla:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopVanilla1Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopVanilla1Attack")
-		goto FireStrPoweredLoopVanilla1
+    FireStrPowered:
+        TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount") // reset
+    FireStrPoweredLoop:
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"FireStrPoweredLoopSmooth")
+    FireStrPoweredLoopVanilla:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopVanilla1Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopVanilla1Attack")
+        goto FireStrPoweredLoopVanilla1
 
-	FireStrPoweredLoopVanilla1Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	FireStrPoweredLoopVanilla1:
-		TNT1 A 0 A_TakeInventory("SamsaraTakingAmmo")
-		DCHG J 1 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
-		DCHG K 1 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopVanilla2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopVanilla2Attack")
-		goto FireStrPoweredLoopVanilla2
+    FireStrPoweredLoopVanilla1Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    FireStrPoweredLoopVanilla1:
+        TNT1 A 0 A_TakeInventory("SamsaraTakingAmmo")
+        DCHG J 1 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
+        DCHG K 1 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopVanilla2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopVanilla2Attack")
+        goto FireStrPoweredLoopVanilla2
 
-	FireStrPoweredLoopVanilla2Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	FireStrPoweredLoopVanilla2:
-		TNT1 A 0 A_GiveInventory("SamsaraTakingAmmo")
-		DCHG L 1 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
-		DCHG M 1 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"FireStrFinish")
-		goto FireStrPoweredLoopVanilla
+    FireStrPoweredLoopVanilla2Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    FireStrPoweredLoopVanilla2:
+        TNT1 A 0 A_GiveInventory("SamsaraTakingAmmo")
+        DCHG L 1 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
+        DCHG M 1 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"FireStrFinish")
+        goto FireStrPoweredLoopVanilla
 
-	FireStrPoweredLoopSmooth:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopSmooth1Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopSmooth1Attack")
-		goto FireStrPoweredLoopSmooth1
+    FireStrPoweredLoopSmooth:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopSmooth1Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopSmooth1Attack")
+        goto FireStrPoweredLoopSmooth1
 
-	FireStrPoweredLoopSmooth1Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	FireStrPoweredLoopSmooth1:
-		TNT1 A 0 A_TakeInventory("SamsaraTakingAmmo")
-		DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
-		//DCHG P 1 Bright offset(0,35)
-		DCHG M 1 Bright offset(0,32)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopSmooth2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopSmooth2Attack")
-		goto FireStrPoweredLoopSmooth2
+    FireStrPoweredLoopSmooth1Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    FireStrPoweredLoopSmooth1:
+        TNT1 A 0 A_TakeInventory("SamsaraTakingAmmo")
+        DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
+        //DCHG P 1 Bright offset(0,35)
+        DCHG M 1 Bright offset(0,32)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireStrPoweredLoopSmooth2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireStrPoweredLoopSmooth2Attack")
+        goto FireStrPoweredLoopSmooth2
 
-	FireStrPoweredLoopSmooth2Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	FireStrPoweredLoopSmooth2:
-		TNT1 A 0 A_GiveInventory("SamsaraTakingAmmo")
-		DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
-		//DCHG P 1 Bright offset(0,35)
-		DCHG M 1 Bright offset(0,32)
-		TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"FireStrFinish")
-		goto FireStrPoweredLoopSmooth
+    FireStrPoweredLoopSmooth2Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    FireStrPoweredLoopSmooth2:
+        TNT1 A 0 A_GiveInventory("SamsaraTakingAmmo")
+        DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredPrimaryAttackHandler")
+        //DCHG P 1 Bright offset(0,35)
+        DCHG M 1 Bright offset(0,32)
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"FireStrFinish")
+        goto FireStrPoweredLoopSmooth
 
 /*
-	AltFire:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+    AltFire:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
         goto Nothing
         TNT1 A 0 A_AlertMonsters
-		TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount") // reset
-	AltFireLoop:
-		TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"AltFireLoopSmooth")
-	AltFireLoopVanilla:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopVanilla1Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopVanilla1Attack")
-		goto AltFireLoopVanilla1
+        TNT1 A 0 A_TakeInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount") // reset
+    AltFireLoop:
+        TNT1 A 0 A_JumpIfInventory("SamsaraUsingSmoothAnims",1,"AltFireLoopSmooth")
+    AltFireLoopVanilla:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopVanilla1Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopVanilla1Attack")
+        goto AltFireLoopVanilla1
 
-	AltFireLoopVanilla1Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	AltFireLoopVanilla1:
-		DCHG J 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
-		DCHG K 1 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopVanilla2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopVanilla2Attack")
-		goto AltFireLoopVanilla2
+    AltFireLoopVanilla1Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    AltFireLoopVanilla1:
+        DCHG J 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
+        DCHG K 1 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopVanilla2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopVanilla2Attack")
+        goto AltFireLoopVanilla2
 
-	AltFireLoopVanilla2Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	AltFireLoopVanilla2:
-		DCHG L 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
-		DCHG M 1 Bright
-		TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"AltFireFinish")
-		goto AltFireLoopVanilla
+    AltFireLoopVanilla2Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    AltFireLoopVanilla2:
+        DCHG L 2 Bright A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
+        DCHG M 1 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"AltFireFinish")
+        goto AltFireLoopVanilla
 
-	AltFireLoopSmooth:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopSmooth1Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopSmooth1Attack")
-		goto AltFireLoopSmooth1
+    AltFireLoopSmooth:
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopSmooth1Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopSmooth1Attack")
+        goto AltFireLoopSmooth1
 
-	AltFireLoopSmooth1Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	AltFireLoopSmooth1:
-		DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
-		DCHG P 1 Bright offset(0,35)
-		DCHG K 1 Bright offset(0,32)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopSmooth2Attack")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopSmooth2Attack")
-		goto AltFireLoopSmooth2
+    AltFireLoopSmooth1Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    AltFireLoopSmooth1:
+        DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
+        DCHG P 1 Bright offset(0,35)
+        DCHG K 1 Bright offset(0,32)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"AltFireLoopSmooth2Attack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"AltFireLoopSmooth2Attack")
+        goto AltFireLoopSmooth2
 
-	AltFireLoopSmooth2Attack:
-		TNT1 A 0 A_GunFlash("FlashStrPowered")
-	AltFireLoopSmooth2:
-		DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
-		DCHG P 1 Bright offset(0,35)
-		DCHG K 1 Bright offset(0,32)
-		TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"AltFireFinish")
-		goto AltFireLoopSmooth
+    AltFireLoopSmooth2Attack:
+        TNT1 A 0 A_GunFlash("FlashStrPowered")
+    AltFireLoopSmooth2:
+        DCHG J 1 Bright offset(0,38) A_GiveInventory("SamsaraDoomguyStrChaingunPoweredSecondaryAttackHandler")
+        DCHG P 1 Bright offset(0,35)
+        DCHG K 1 Bright offset(0,32)
+        TNT1 A 0 A_JumpIfInventory("SamsaraDoomguyStrChaingunPoweredAttackAmount",0,"AltFireFinish")
+        goto AltFireLoopSmooth
 
-	AltFireFinish:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+    AltFireFinish:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
         goto Nothing
-		TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"AltFireFinishReFire")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"AltFireFinishReFire")
-		//TNT1 A 0 A_CheckReload
+        TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"AltFireFinishReFire")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"AltFireFinishReFire")
+        //TNT1 A 0 A_CheckReload
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringEndSoundPlayer")
-		goto ReadyActual
+        goto ReadyActual
 
-	AltFireFinishReFire:
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,2)
-		TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"FireStrFinish")
-		//TNT1 A 0 A_CheckReload
+    AltFireFinishReFire:
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,2)
+        TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"FireStrFinish")
+        //TNT1 A 0 A_CheckReload
         TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringEndSoundPlayer")
-		goto ReadyActual
+        goto ReadyActual
 */
 
-	FlashStrPowered:
-		TNT1 A 2 Bright A_Light1
-		TNT1 A 1 Bright A_Light2
-		goto LightDone
+    FlashStrPowered:
+        TNT1 A 2 Bright A_Light1
+        TNT1 A 1 Bright A_Light2
+        goto LightDone
 
-	// Complex Doom (Assault Rifle)
+    // Complex Doom (Assault Rifle)
     ReadyCom:
-		CD11 H 1 A_PlayWeaponSound("complexdoom/items/assaultrifle")
-		CD11 IJKLM 1
+        CD11 H 1 A_PlayWeaponSound("complexdoom/items/assaultrifle")
+        CD11 IJKLM 1
         Goto ReadyActual
 
     ReadyActualCom:
@@ -534,16 +535,16 @@ actor " Chaingun " : Weapon
         goto Select
 
     FireCom:
-		TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
-		TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireComReloadable")
-	FireComNonReloadable:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireComStart")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"FireComStart")
-		goto FireComEmpty
+        TNT1 A 0 A_GiveInventory("SamsaraDoomguyStrChaingunFiringSoundStopper")
+        TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,"FireComReloadable")
+    FireComNonReloadable:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireComStart")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireComStart")
+        goto FireComEmpty
 
-	FireComReloadable:
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,"FireComStart")
-		TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",1,"FireComStart")
+    FireComReloadable:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,"FireComStart")
+        TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",1,"FireComStart")
         goto FireComEmpty
 
     FireComEmpty:
@@ -557,12 +558,12 @@ actor " Chaingun " : Weapon
         CD11 N 2 Bright A_Light1
         CD11 O 1 A_Light0
         CD11 P 1
-		TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,3)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireComStart2")
-	    TNT1 A 0 A_JumpIfInventory("Clip",1,"FireComStart2")
+        TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,3)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"FireComStart2")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"FireComStart2")
         goto ReadyActual
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,"FireComStart2")
-	    TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",1,"FireComStart2")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,"FireComStart2")
+        TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",1,"FireComStart2")
         goto ReadyActual
 
     FireComStart2:
@@ -575,78 +576,78 @@ actor " Chaingun " : Weapon
         TNT1 A 0 A_ReFire
         goto ReadyActual
 
-	FlashCom:
-		TNT1 A 0
-		stop
+    FlashCom:
+        TNT1 A 0
+        stop
 
-	Reload:
-		TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,1)
-		goto ReadyActual
-		TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",0,"ReadyActual")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"ReloadStart")
-		TNT1 A 0 A_JumpIfInventory("Clip",1,"ReloadStart")
-		Goto ReadyActual
+    Reload:
+        TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,1)
+        goto ReadyActual
+        TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",0,"ReadyActual")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"ReloadStart")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,"ReloadStart")
+        Goto ReadyActual
 
-	ReloadStart:
-		TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",1,"ReloadStartLoaded")
-	    CD11 R 1 A_PlayWeaponSound("complexdoom/weapons/arreload")
- 	    CD11 STU 1
-	    CD11 V 1 A_SpawnItemEx("ComplexDoom_AREmptyMag",2,0,-12,1,0,0,Random(-100,-110),128)
-	    CD11 W 1
-		CD11 X 8
-		CD11 "YZ[\" 1
-	    CD11 "]" 8	
-		CD12 AB 2
-		CD12 CD 1
-		CD11 B 1
-		CD11 C 3
-		CD11 D 4 A_PlayWeaponSound("complexdoom/weapons/arclick")
-		CD11 E 3
-		CD11 FG 2
-		TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,"ReloadAmmo")
-		goto ReadyActual
-
-	ReloadAmmo:
-		TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",0,"ReadyActual")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
-		goto ReadyActual
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_TakeInventory("Clip",1)
-		TNT1 A 0 A_GiveInventory("ComplexDoom_ARMagazine")
-		loop
-
-	ReloadStartLoaded:
-	    CD11 R 1 A_PlayWeaponSound("complexdoom/weapons/arreload")
- 	    CD11 STU 1
-	    CD11 V 1 A_SpawnItemEx("ComplexDoom_AREmptyMag",2,0,-12,1,0,0,Random(-100,-110),128)
-	    CD11 W 1
+    ReloadStart:
+        TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",1,"ReloadStartLoaded")
+        CD11 R 1 A_PlayWeaponSound("complexdoom/weapons/arreload")
+         CD11 STU 1
+        CD11 V 1 A_SpawnItemEx("ComplexDoom_AREmptyMag",2,0,-12,1,0,0,Random(-100,-110),128)
+        CD11 W 1
         CD11 X 8
-		CD11 "YZ[\" 1
-		TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,"ReloadAmmoLoaded")
-	ReloadFinishLoaded:
-	    CD11 "]" 8	
-		CD12 AB 2
-		CD12 CDEFG 1
-	    CD11 Q 2
-		Goto ReadyActual
+        CD11 "YZ[\" 1
+        CD11 "]" 8
+        CD12 AB 2
+        CD12 CD 1
+        CD11 B 1
+        CD11 C 3
+        CD11 D 4 A_PlayWeaponSound("complexdoom/weapons/arclick")
+        CD11 E 3
+        CD11 FG 2
+        TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,"ReloadAmmo")
+        goto ReadyActual
 
-	ReloadAmmoLoaded:
-		TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",0,"ReloadFinishLoaded")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
-		goto ReloadFinishLoaded
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_TakeInventory("Clip",1)
-		TNT1 A 0 A_GiveInventory("ComplexDoom_ARMagazine")
-		loop
+    ReloadAmmo:
+        TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",0,"ReadyActual")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto ReadyActual
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        TNT1 A 0 A_GiveInventory("ComplexDoom_ARMagazine")
+        loop
 
-	Nothing:
+    ReloadStartLoaded:
+        CD11 R 1 A_PlayWeaponSound("complexdoom/weapons/arreload")
+         CD11 STU 1
+        CD11 V 1 A_SpawnItemEx("ComplexDoom_AREmptyMag",2,0,-12,1,0,0,Random(-100,-110),128)
+        CD11 W 1
+        CD11 X 8
+        CD11 "YZ[\" 1
+        TNT1 A 0 A_JumpIfInventory("SamsaraReloadMode",2,"ReloadAmmoLoaded")
+    ReloadFinishLoaded:
+        CD11 "]" 8
+        CD12 AB 2
+        CD12 CDEFG 1
+        CD11 Q 2
+        Goto ReadyActual
+
+    ReloadAmmoLoaded:
+        TNT1 A 0 A_JumpIfInventory("ComplexDoom_ARMagazine",0,"ReloadFinishLoaded")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto ReloadFinishLoaded
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",0,2)
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        TNT1 A 0 A_GiveInventory("ComplexDoom_ARMagazine")
+        loop
+
+    Nothing:
         TNT1 A 0 A_ClearReFire
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",3,"NothingCom")
         TNT1 A 0 A_JumpIfInventory("DoomClassMode",2,"NothingStr")
@@ -657,12 +658,12 @@ actor " Chaingun " : Weapon
         TNT1 A 0 A_SelectWeapon(" Rifle ")
         goto Deselect
 
-	Nothing64:
-	NothingStr:
-	NothingCom:
+    Nothing64:
+    NothingStr:
+    NothingCom:
         TNT1 A 0 A_SelectWeapon(" Pistol ")
         goto Deselect
-	}
+    }
 }
 
 actor SamsaraDoomguyChaingunAttackHandler : Trigger
@@ -1031,63 +1032,63 @@ actor SamsaraDoomguyComAssaultRifleAttackHandler : Trigger
 
 actor ComplexDoom_ARMagazine : Ammo
 {
-	Inventory.MaxAmount 40
-	Tag "Assault Rifle Magazine"
-	+IGNORESKILL
-	+UNTOSSABLE
+    Inventory.MaxAmount 40
+    Tag "Assault Rifle Magazine"
+    +IGNORESKILL
+    +UNTOSSABLE
 }
 
 // Machine Gun
 
 actor " Machine Gun " : Weapon
 {
-	Weapon.SelectionOrder 700
-	Weapon.AmmoUse 1
-	Weapon.AmmoGive 0
-	Weapon.AmmoType "Clip"
-	Weapon.SlotNumber 4
-	Tag "Machine Gun"
-	Inventory.PickupMessage "You got the Machine Gun!"
-	+UNDROPPABLE
-	Obituary "$SAMSARA_DOOMGUY_OB_SLOT4"
-	Inventory.RestrictedTo "DoomguyPlayer"
-	States
-	{
-	Spawn:
-		DMCG Z -1
-		stop
+    Weapon.SelectionOrder 700
+    Weapon.AmmoUse 1
+    Weapon.AmmoGive 0
+    Weapon.AmmoType "Clip"
+    Weapon.SlotNumber 4
+    Tag "Machine Gun"
+    Inventory.PickupMessage "You got the Machine Gun!"
+    +UNDROPPABLE
+    Obituary "$SAMSARA_DOOMGUY_OB_SLOT4"
+    Inventory.RestrictedTo "DoomguyPlayer"
+    States
+    {
+    Spawn:
+        DMCG Z -1
+        stop
 
-	Ready:
-		DMCG A 1 A_WeaponReady
-		loop
+    Ready:
+        DMCG A 1 A_WeaponReady
+        loop
 
-	Deselect:
-		DMCG A 1 A_Lower
-		loop
+    Deselect:
+        DMCG A 1 A_Lower
+        loop
 
-	Select:
-		DMCG A 1 A_Raise
-		loop
+    Select:
+        DMCG A 1 A_Raise
+        loop
 
-	Fire:
-		TNT1 A 0 A_GunFlash
-		DMCG A 4 Bright A_GiveInventory("SamsaraDoomguyMachineGunAttackHandler")
-		TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
-		TNT1 A 0 A_JumpIfInventory("Clip",1,1)
-		goto Fire2
+    Fire:
+        TNT1 A 0 A_GunFlash
+        DMCG A 4 Bright A_GiveInventory("SamsaraDoomguyMachineGunAttackHandler")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto Fire2
         TNT1 A 0 A_GunFlash
         goto Fire2
 
-	Fire2:
-		DMCG A 4 Bright A_GiveInventory("SamsaraDoomguyMachineGunAttackHandler")
-		TNT1 A 0 A_ReFire
-		goto Ready
+    Fire2:
+        DMCG A 4 Bright A_GiveInventory("SamsaraDoomguyMachineGunAttackHandler")
+        TNT1 A 0 A_ReFire
+        goto Ready
 
-	Flash:
-		DMCG B 2 Bright A_Light1
-		DMCG C 2 Bright A_Light1
-		goto LightDone
-	}
+    Flash:
+        DMCG B 2 Bright A_Light1
+        DMCG C 2 Bright A_Light1
+        goto LightDone
+    }
 }
 
 actor SamsaraDoomguyMachineGunAttackHandler : Trigger
@@ -1154,6 +1155,329 @@ actor SamsaraDoomguyMachineGunAttackHandler : Trigger
         TNT1 A 0 A_FireBullets(5.6,0,1,random(2,4)*5,"DoomBulletPuffPlayerThruGhost_Coop",FBF_NORANDOM|FBF_NOFLASH)
         stop
         TNT1 A 0 A_FireBullets(5.6,3.5,1,random(2,4)*5,"DoomBulletPuffPlayerThruGhost_Coop",FBF_NORANDOM|FBF_NOFLASH)
+        stop
+    }
+}
+
+// Soul Leech
+
+actor Stronghold_SoulLeech : Weapon
+{
+    Inventory.RestrictedTo "DoomguyPlayer"
+    Weapon.SlotNumber 4
+    Weapon.SelectionOrder 150
+    Weapon.AmmoType "Clip"
+    //Weapon.AmmoGive 20
+    Weapon.AmmoUse 1
+    Obituary "%k drained all of %o's life."
+    Tag "Soul Leech"
+    +UNDROPPABLE
+    States
+    {
+      Spawn:
+        WLEC A -1 Bright
+        stop
+
+      Ready:
+        LEEG ABCD 5 A_WeaponReady
+        loop
+
+      Deselect:
+        TNT1 A 0 A_Lower
+        LEEG A 1 A_Lower
+        loop
+
+      Select:
+        TNT1 A 0 A_Raise
+        LEEG A 1 A_Raise
+        loop
+
+      Fire:
+        LEEG E 4 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto Fire1
+        TNT1 A 0 A_GunFlash
+        goto Fire1
+
+      Fire1:
+        LEEG F 2 Bright A_GiveInventory("SamsaraDoomguyStrSoulLeechAttackHandler")
+        LEEG G 2 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto Fire2
+        TNT1 A 0 A_GunFlash
+        goto Fire2
+
+      Fire2:
+        LEEG H 2 Bright A_GiveInventory("SamsaraDoomguyStrSoulLeechAttackHandler")
+        LEEG I 2 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto Fire3
+        TNT1 A 0 A_GunFlash
+        goto Fire3
+
+      Fire3:
+        LEEG J 2 Bright A_GiveInventory("SamsaraDoomguyStrSoulLeechAttackHandler")
+        LEEG K 4 Bright
+      FireFinish:
+        LEEG L 4 Bright A_Refire
+        goto Ready
+
+      Hold:
+        TNT1 A 0 A_GunFlash
+        LEEG F 2 Bright A_GiveInventory("SamsaraDoomguyStrSoulLeechAttackHandler")
+        LEEG G 2 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto Hold2
+        TNT1 A 0 A_GunFlash
+        goto Hold2
+
+      Hold2:
+        LEEG H 2 Bright A_GiveInventory("SamsaraDoomguyStrSoulLeechAttackHandler")
+        LEEG I 2 Bright
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,2)
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        goto Hold3
+        TNT1 A 0 A_GunFlash
+        goto Hold3
+
+      Hold3:
+        LEEG J 2 Bright A_GiveInventory("SamsaraDoomguyStrSoulLeechAttackHandler")
+        LEEG K 2 Bright
+        goto FireFinish
+    }
+}
+
+actor SamsaraDoomguyStrSoulLeechAttackHandler : Trigger
+{
+    States
+    {
+      // Ammo checking/taking stuff
+      Pickup:
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasInfiniteAmmo",1,"PickupAttack")
+        TNT1 A 0 A_JumpIfInventory("Clip",1,1)
+        stop
+        TNT1 A 0 A_TakeInventory("Clip",1)
+        goto PickupAttack
+
+      // Attack stuff
+      PickupAttack:
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/gnthit",CHAN_WEAPON)
+        TNT1 A 0 A_JumpIfInventory("PowerSamsaraDoomguyStrWeaponPower",1,"PickupAttackPowered")
+        TNT1 A 0 A_JumpIfInventory("SamsaraHasPermaWeaponLevel2",1,"PickupAttackPowered")
+      // Unpowered
+      PickupAttackUnpowered:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackUnpoweredCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackUnpoweredCoop")
+      PickupAttackUnpoweredDM:
+        TNT1 A 0 A_FireBullets(4,3,1,5,"SamsaraDoomguyStrLeechPuff1",FBF_NOFLASH)
+        stop
+
+      PickupAttackUnpoweredCoop:
+        TNT1 A 0 A_FireBullets(4,3,1,5,"SamsaraDoomguyStrLeechPuff1Coop",FBF_NOFLASH)
+        stop
+
+      // Powered
+      PickupAttackPowered:
+        TNT1 A 0 A_JumpIfInventory("SPModeOn",1,"PickupAttackPoweredCoop")
+        TNT1 A 0 A_JumpIfInventory("CoopModeOn",1,"PickupAttackPoweredCoop")
+      PickupAttackPoweredDM:
+        TNT1 A 0 A_FireBullets(4,3,1,10,"SamsaraDoomguyStrLeechPuff2",FBF_NOFLASH)
+        stop
+
+      PickupAttackPoweredCoop:
+        TNT1 A 0 A_FireBullets(4,3,1,10,"SamsaraDoomguyStrLeechPuff2Coop",FBF_NOFLASH)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechPuff1
+{
+    Radius 3
+    Height 3
+    DamageType "DoomDamageType"
+    RenderStyle "Add"
+    Alpha 0.75
+    Scale 0.67
+    +ALWAYSPUFF
+    +NOGRAVITY
+    +NOTIMEFREEZE
+    +PUFFONACTORS
+    +THRUGHOST
+    States
+    {
+      Spawn:
+        LBA1 H 0 Bright NoDelay A_SpawnItemEx("SamsaraDoomguyStrLeechGiver1",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/leechh")
+        LBA1 H 4 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        LBA1 IJK 4 Bright
+        LBA1 K 4 A_FadeOut(0.1)
+        wait
+
+      Crash:
+        LBA1 C 4 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        LBA1 DEFG 4 Bright
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechPuff1Coop : SamsaraDoomguyStrLeechPuff1 { +MTHRUSPECIES }
+
+actor SamsaraDoomguyStrLeechGiver1
+{
+    Radius 0
+    Height 1
+    +LOOKALLAROUND
+    +NOTIMEFREEZE
+    States
+    {
+      Spawn:
+        TNT1 A 1 NoDelay A_Look
+        loop
+
+      See:
+        TNT1 A 0 A_FaceTarget
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrLeechBall1",0)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechBall1 : CustomInventory
+{
+    Radius 8
+    Height 12
+    Speed 20
+    ReactionTime 35
+    RenderStyle "Add"
+    Alpha 0.75
+    Scale 0.67
+    //Inventory.PickupSound "misc/picku5"
+    //Inventory.Amount 1
+    SeeSound "doomguy/stronghold/leechb"
+    DeathSound "doomguy/stronghold/leechh"
+    +CANPASS
+    +DROPOFF
+    +NOBLOCKMONST
+    +NOGRAVITY
+    +QUIET
+    +SEEKERMISSILE
+    States
+    {
+      Spawn:
+        LBA1 A 1 Bright A_CStaffMissileSlither
+        LBA1 A 1 Bright A_SeekerMissile(15,25)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrLeechFX1",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        LBA1 B 1 Bright A_CStaffMissileSlither
+        LBA1 B 1 Bright A_SeekerMissile(15,25)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrLeechFX1",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_Countdown
+        loop
+
+      Pickup:
+        TNT1 A 0 A_JumpIfHealthLower(CallACS("SamsaraPlayerHealer", -1, 200), 1)
+        fail
+        TNT1 A 0 A_GiveInventory("SamsaraHealthPickupBlend")
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/picku5",CHAN_ITEM|CHAN_MAYBE_LOCAL)
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 1, 200)
+        stop
+
+      PickupFail:
+        TNT1 A 0
+        fail
+
+      Death:
+        TNT1 A 0
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechFX1
+{
+    Projectile
+    Radius 0
+    Height 1
+    RenderStyle "Add"
+    Alpha 0.75
+    Scale 0.67
+    +CLIENTSIDEONLY
+    States
+    {
+      Spawn:
+        TNT1 A 3
+        LBA1 CDEFG 4 Bright
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechPuff2 : SamsaraDoomguyStrLeechPuff1
+{
+    Scale 1
+    States
+    {
+      Spawn:
+        LBA2 H 0 Bright NoDelay A_SpawnItemEx("SamsaraDoomguyStrLeechGiver2",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/leechh")
+        LBA2 H 4 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        LBA2 IJK 4 Bright
+        LBA2 K 4 A_FadeOut(0.1)
+        wait
+
+      Crash:
+        LBA2 C 4 Bright A_ChangeFlag("NOTIMEFREEZE",false)
+        LBA2 DEFG 4 Bright
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechPuff2Coop : SamsaraDoomguyStrLeechPuff2 { +MTHRUSPECIES }
+
+actor SamsaraDoomguyStrLeechGiver2 : SamsaraDoomguyStrLeechGiver1
+{
+    States
+    {
+      See:
+        TNT1 A 0 A_FaceTarget
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrLeechBall2",0)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechBall2 : SamsaraDoomguyStrLeechBall1
+{
+    Scale 1
+    States
+    {
+      Spawn:
+        LBA2 A 1 Bright A_CStaffMissileSlither
+        LBA2 A 1 Bright A_SeekerMissile(15,25)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrLeechFX2",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        LBA2 B 1 Bright A_CStaffMissileSlither
+        LBA2 B 1 Bright A_SeekerMissile(15,25)
+        TNT1 A 0 A_SpawnItemEx("SamsaraDoomguyStrLeechFX2",0,0,0,0,0,0,0,SXF_CLIENTSIDE)
+        TNT1 A 0 A_Countdown
+        loop
+
+      Pickup:
+        TNT1 A 0 A_JumpIfHealthLower(CallACS("SamsaraPlayerHealer", -1, 200), 1)
+        fail
+        TNT1 A 0 A_GiveInventory("SamsaraHealthPickupBlend")
+        TNT1 A 0 A_PlaySound("doomguy/stronghold/picku5",CHAN_ITEM|CHAN_MAYBE_LOCAL)
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 3, 200)
+        stop
+   }
+}
+
+actor SamsaraDoomguyStrLeechFX2 : SamsaraDoomguyStrLeechFX1
+{
+    Scale 1
+    States
+    {
+      Spawn:
+        TNT1 A 3
+        LBA2 CDEFG 4 Bright
         stop
     }
 }
