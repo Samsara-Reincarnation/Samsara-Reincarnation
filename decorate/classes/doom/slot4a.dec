@@ -1305,12 +1305,14 @@ actor SamsaraDoomguyStrLeechPuff1
     +ALWAYSPUFF
     +NOGRAVITY
     +NOTIMEFREEZE
+    +PUFFGETSOWNER
     +PUFFONACTORS
     +THRUGHOST
     States
     {
       Spawn:
-        LBA1 H 0 Bright NoDelay A_SpawnItemEx("SamsaraDoomguyStrLeechGiver1",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+        LBA1 H 0 Bright NoDelay A_GiveInventory("SamsaraDoomguyStrLeechGiver1",1,AAPTR_TARGET)
+      SpawnFinish:
         TNT1 A 0 A_PlaySound("doomguy/stronghold/leechh")
         LBA1 H 4 Bright A_ChangeFlag("NOTIMEFREEZE",false)
         LBA1 IJK 4 Bright
@@ -1324,9 +1326,28 @@ actor SamsaraDoomguyStrLeechPuff1
     }
 }
 
-actor SamsaraDoomguyStrLeechPuff1Coop : SamsaraDoomguyStrLeechPuff1 { +MTHRUSPECIES }
+actor SamsaraDoomguyStrLeechPuff1Coop : SamsaraDoomguyStrLeechPuff1
+{
+    +MTHRUSPECIES
+    States
+    {
+      Spawn:
+        LBA1 H 0 Bright NoDelay A_SpawnItemEx("SamsaraDoomguyStrLeechGiver1Coop",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+        goto SpawnFinish
+    }
+}
 
-actor SamsaraDoomguyStrLeechGiver1
+actor SamsaraDoomguyStrLeechGiver1 : Trigger
+{
+    States
+    {
+      Pickup:
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 1)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechGiver1Coop
 {
     Radius 0
     Height 1
@@ -1340,12 +1361,12 @@ actor SamsaraDoomguyStrLeechGiver1
 
       See:
         TNT1 A 0 A_FaceTarget
-        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrLeechBall1",0)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrLeechBall1Coop",0)
         stop
     }
 }
 
-actor SamsaraDoomguyStrLeechBall1 : CustomInventory
+actor SamsaraDoomguyStrLeechBall1Coop : CustomInventory
 {
     Radius 8
     Height 12
@@ -1418,7 +1439,8 @@ actor SamsaraDoomguyStrLeechPuff2 : SamsaraDoomguyStrLeechPuff1
     States
     {
       Spawn:
-        LBA2 H 0 Bright NoDelay A_SpawnItemEx("SamsaraDoomguyStrLeechGiver2",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+        LBA2 H 0 Bright NoDelay A_GiveInventory("SamsaraDoomguyStrLeechGiver2",1,AAPTR_TARGET)
+      SpawnFinish:
         TNT1 A 0 A_PlaySound("doomguy/stronghold/leechh")
         LBA2 H 4 Bright A_ChangeFlag("NOTIMEFREEZE",false)
         LBA2 IJK 4 Bright
@@ -1432,20 +1454,39 @@ actor SamsaraDoomguyStrLeechPuff2 : SamsaraDoomguyStrLeechPuff1
     }
 }
 
-actor SamsaraDoomguyStrLeechPuff2Coop : SamsaraDoomguyStrLeechPuff2 { +MTHRUSPECIES }
+actor SamsaraDoomguyStrLeechPuff2Coop : SamsaraDoomguyStrLeechPuff2
+{
+    +MTHRUSPECIES
+    States
+    {
+      Spawn:
+        LBA2 H 0 Bright NoDelay A_SpawnItemEx("SamsaraDoomguyStrLeechGiver2Coop",0,0,0,0,0,0,0,SXF_NOCHECKPOSITION)
+        goto SpawnFinish
+    }
+}
 
-actor SamsaraDoomguyStrLeechGiver2 : SamsaraDoomguyStrLeechGiver1
+actor SamsaraDoomguyStrLeechGiver2 : Trigger
+{
+    States
+    {
+      Pickup:
+        TNT1 A 0 ACS_NamedExecuteWithResult("SamsaraPlayerHealer", 3)
+        stop
+    }
+}
+
+actor SamsaraDoomguyStrLeechGiver2Coop : SamsaraDoomguyStrLeechGiver1Coop
 {
     States
     {
       See:
         TNT1 A 0 A_FaceTarget
-        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrLeechBall2",0)
+        TNT1 A 0 A_CustomMissile("SamsaraDoomguyStrLeechBall2Coop",0)
         stop
     }
 }
 
-actor SamsaraDoomguyStrLeechBall2 : SamsaraDoomguyStrLeechBall1
+actor SamsaraDoomguyStrLeechBall2Coop : SamsaraDoomguyStrLeechBall1Coop
 {
     Scale 1
     States
