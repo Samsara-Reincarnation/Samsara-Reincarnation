@@ -210,3 +210,40 @@ Script "ScriptedBulletDamage" (int idamage, int type, int arg2)
     Thing_ChangeTid(newTid,myTid);
     Thing_ChangeTid(projTid,0);
 }
+
+script "SamsaraAttackDrainHealCheck" (void)
+{
+    // initialize tid
+
+    int attacktid = UniqueTID();
+
+    Thing_ChangeTID(0, attacktid);
+
+    // get owner's current team
+
+    int curteam;
+
+    if (isTeamGame())
+    {
+        SetActivator(attacktid, AAPTR_TARGET);
+
+        curteam = CheckInventory("SamsaraCurrentTeam");
+    }
+
+    // check if the shootable is eligible to give health
+
+    SetActivator(attacktid, AAPTR_TRACER);
+
+    bool playercheck = IsPlayerOrBot(0) && (isFreeForAll() || (isTeamGame() && CheckInventory("SamsaraCurrentTeam") != curteam) || GetCVar("teamdamage") > 0);
+    bool invulncheck = CheckFlag(0, "INVULNERABLE") || CheckFlag(0, "NODAMAGE") ||
+                       CheckInventory("PowerFakeInvulnerable") || CheckInventory("PowerFakeInvulnerableCleric") || CheckInventory("PowerFakeInvulnerableMage") ||
+                       CheckInventory("PowerFakeInvulnerableFighter") || CheckInventory("QuakePentagram") || CheckInventory("PowerGodProtection") ||
+                       CheckInventory("PowerDoggyMorph") || CheckInventory("Painkiller_IronWill_Protection") || CheckInventory("PainkillerDemonMorphInvulnerability");
+
+    if ((playercheck || CheckFlag(0, "ISMONSTER")) && !CheckFlag(0, "DORMANT") && !invulncheck) { SetResultValue(1); }
+    else { SetResultValue(0); }
+
+    // clear tid just in case
+
+    Thing_ChangeTID(attacktid, 0);
+}
