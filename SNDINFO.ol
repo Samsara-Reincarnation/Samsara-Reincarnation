@@ -64,3 +64,7 @@ Outlaws/Twirl        "Sounds/Outlaws/outlaws_TWIRL.FLAC"
 Outlaws/Secret "Sounds/Outlaws/outlaws_COOL.FLAC"
 
 Outlaws/YouDied "Sounds/Outlaws/outlaws_CASHOPEN.flac"
+
+DarkSideAI/Anderson/Taunt	silence
+DarkSideAI/Anderson/Pain	"Sounds/outlaws/player/outlaws_HIT.WAV"
+DarkSideAI/Anderson/Death	"Sounds/outlaws/player/outlaws_JADIE.FLAC"
