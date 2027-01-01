@@ -1170,7 +1170,7 @@ Script "RTCW_TeslaArcing" (int tx, int ty, int tz, int user) clientside
 	int newtid = UniqueTid();
 	int segments = (magI - abs(i)) / space;
 	int bendscale = random(1,segments / 2);
-	int bendcounter;
+	int bendCoefficient = 2; //Amplitude coefficient for arcing
 	int segnum = 1;
 	for (i = i; i < magI; i += space)
 	{
@@ -1180,21 +1180,10 @@ Script "RTCW_TeslaArcing" (int tx, int ty, int tz, int user) clientside
 		else
 			segnum = 1;
 
-		if(bendcounter <= bendscale)
-		{
-			angleoffset += bendinessX*64;
-			pitchoffset += bendinessY*64;
-		}
-		else if(bendcounter >= segments - bendscale)
-		{
-			angleoffset -= bendinessX*64;
-			pitchoffset -= bendinessY*64;
-		}
-		else
-		{
-			angleoffset = 0;
-			pitchoffset = 0;
-		}
+		//Square the ratio between the magnitude so the bend is sharper toward the start
+		int ratio = (magI - i) * 1.0 / magI;
+		angleoffset = bendinessX * bendCoefficient * FixedMul(ratio, ratio) / 360;
+		pitchoffset = bendinessY * bendCoefficient * FixedMul(ratio, ratio) / 360;
 
 		SetActorAngle(newtid, angle+angleoffset);
 		SetActorPitch(newtid, pitch+pitchoffset);
@@ -1204,7 +1193,6 @@ Script "RTCW_TeslaArcing" (int tx, int ty, int tz, int user) clientside
 		segmentz += sin(pitch+pitchoffset)*space;
 
 		Thing_ChangeTid(newtid,0);
-		bendcounter++;
 	}
 	SpawnForced("RTCW_TeslaLight", x+segmentx, y+segmenty, z+segmentz, 0);
 }
