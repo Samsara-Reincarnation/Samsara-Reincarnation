@@ -158,12 +158,15 @@ Script "SoF_Player" (void)
 				GiveInventory("SoF_EnablePain",1);
 				int DeathSine = sin(GetActorAngle(0));
 				//Do crouch death
-				if(currentplayeraction >= SOF_ACTION_CROUCH)
-					SetActorState(0,"CrouchDeath",true);
-				else if(DeathSine * currentSpeed >= 8.0)
-					SetActorState(0,"DeathBlowForward",true);
-				else if(DeathSine * currentSpeed <= -8.0)
-					SetActorState(0,"DeathBlowBack",true);
+				if(CheckInventory("SoF_DeathToken"))
+				{
+					if(currentplayeraction >= SOF_ACTION_CROUCH)
+						SetActorState(0,"CrouchDeath",true);
+					else if(DeathSine * currentSpeed >= 8.0)
+						SetActorState(0,"DeathBlowForward",true);
+					else if(DeathSine * currentSpeed <= -8.0)
+						SetActorState(0,"DeathBlowBack",true);
+				}
 					
 				//Do nothing, let the death animations take over for now
 				currentplayeraction = SOF_ACTION_NULL;
